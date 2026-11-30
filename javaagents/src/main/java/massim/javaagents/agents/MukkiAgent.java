@@ -9,11 +9,11 @@ import massim.javaagents.MailService;
  * Editable starting point for our task-solving agent.
  * Currently acknowledges each action request with skip; it does not score yet.
  */
-public class StarterAgent extends Agent {
+public class MukkiAgent extends Agent {
 
     private Integer lastActionId;
 
-    public StarterAgent(String name, MailService mailbox) {
+    public MukkiAgent(String name, MailService mailbox) {
         super(name, mailbox);
         say("StarterAgent loaded; scoring behavior is not implemented yet.");
     }
