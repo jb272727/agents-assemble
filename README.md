@@ -27,6 +27,10 @@ There also are (potentially unstable) [development snapshots](https://github.com
 Building MASSim
 ---------------
 
+For this checkout, see [Building and editing our agents](docs/development.md).
+The agent framework can be built from the repository root with
+`./mvnw.cmd clean package` on Windows or `sh ./mvnw clean package` on Ubuntu.
+
 The build requires Maven and some JDK >= 17.
 
 Run `mvn package` in the main directory. Maven should automatically

@@ -1,0 +1,97 @@
+# Building and editing our agents
+
+The repository now builds the Java agents and their two supporting modules
+(`protocol` and `eismassim`). Run the supplied server and monitor JARs separately.
+
+## Requirements
+
+- A JDK version 17 or newer. Check with `java -version` and `javac -version`.
+- Internet access for the first build to download Maven and dependencies.
+
+The Maven wrapper pins Maven 3.9.9, so a global Maven installation is unnecessary.
+Compilation targets Java 17, including when building with a newer JDK.
+
+## Build
+
+From the repository root in PowerShell:
+
+```powershell
+.\mvnw.cmd clean package
+```
+
+On Ubuntu:
+
+```sh
+sh ./mvnw clean package
+```
+
+The runnable agent JAR is:
+
+```text
+javaagents/target/javaagents-2022-1.1-jar-with-dependencies.jar
+```
+
+Always run this newly built JAR when testing source changes. The original JARs
+beside `javaagents/conf/` are the prebuilt release and do not change when building.
+Use the root build command so Maven builds all three modules in dependency order.
+
+## Run locally
+
+In one PowerShell terminal, starting at the repository root:
+
+```powershell
+cd server
+java -jar server-2022-1.1-jar-with-dependencies.jar -conf conf/SimplifiedConfig.json --monitor 8000
+```
+
+In a second terminal, starting at the repository root:
+
+```powershell
+cd javaagents
+java -jar target/javaagents-2022-1.1-jar-with-dependencies.jar conf/StarterAgents
+```
+
+Once the agents connect, press Enter in the server terminal. Open
+<http://localhost:8000/> to watch. This configuration runs 20 agents on team A
+against the single-team `SimplifiedConfig.json`; it is for development, not a
+competitive evaluation. Stop the agent process with Ctrl+C after the simulation.
+The same Java commands work on Ubuntu.
+
+## Where to implement behavior
+
+- `javaagents/src/main/java/massim/javaagents/agents/StarterAgent.java` is our
+  editable agent. `step()` answers each action request once. `chooseAction()`
+  currently returns `skip`, so this scaffold does not score.
+- `getPercepts()` exposes the current observations. Persistent map and task
+  memory should live in fields on the agent.
+- `javaagents/src/main/java/massim/javaagents/Scheduler.java` registers
+  `StarterAgent` alongside the original `BasicAgent`.
+- `javaagents/conf/StarterAgents/javaagentsconfig.json` selects the agent class,
+  team, and count.
+- `javaagents/conf/StarterAgents/eismassimconfig.json` selects the server host,
+  port, and connection credentials. The legacy scenario key `assemble2020` is
+  also used by the official 2022 starter configuration.
+
+The next behavior to implement is finding a role zone and adopting `worker`,
+followed by acquiring and submitting a block for a one-block task. The configured
+default role cannot request, attach, or submit blocks.
+
+## Source provenance
+
+The module source directories and module POMs were restored from the official
+[MASSim 2022 v1.1.1 release](https://github.com/agentcontest/massim_2022/tree/v1.1.1),
+commit `a213453d493c618e6a575af85a34edea5a8e9d0e`. That release declares
+`javaagents:2022-1.1`, `eismassim:4.5`, and `protocol:2.5`, matching the supplied
+JAR names. The root POM is a small local aggregator for these three modules.
+The module POMs use Java's release-17 compiler option, and the two assembly
+plugins are pinned to version 3.7.1. The scheduler registration and
+`StarterAgent` are local additions; other imported Java source is unchanged.
+The EIS dependency repository URL uses `raw.githubusercontent.com` in place of
+the obsolete `raw.github.com` hostname from the original POM.
+The existing `COPYING.txt` contains the project's AGPL license.
+
+The [Apache Maven wrapper](https://maven.apache.org/wrapper/) scripts were
+generated using wrapper plugin 3.3.2 with the `only-script` distribution.
+Runtime libraries are those already declared by the official MASSim modules.
+The assignment requires instructor approval before adding other external
+libraries or code bases to the agent.

@@ -1,0 +1,13 @@
+# Maven output and local IDE settings
+target/
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Local simulation output
+server/logs/
+server/replays/
+server/results/
