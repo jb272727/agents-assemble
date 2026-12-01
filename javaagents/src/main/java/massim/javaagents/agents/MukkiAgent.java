@@ -5,6 +5,7 @@ import massim.javaagents.MailService;
 
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Random-walking starting point for our task-solving agent.
@@ -41,13 +42,15 @@ public class MukkiAgent extends Agent {
                     int id = ((Numeral) param).getValue().intValue();
                     if (id > lastID) {
                         lastID = id;
-                        return new Action("move", new Identifier("n"));
+                        String randomDir = DIRECTIONS[ThreadLocalRandom.current().nextInt(DIRECTIONS.length)];
+                        return new Action("move", new Identifier(randomDir));
                     }
                 }
             }
         }
         return null;
     }
+
 
     private Action chooseAction() {
         String dir = DIRECTIONS[random.nextInt(DIRECTIONS.length)];
