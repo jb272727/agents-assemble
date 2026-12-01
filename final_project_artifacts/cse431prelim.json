@@ -1,0 +1,93 @@
+{
+  "server" : {
+    "tournamentMode" : "manual",
+    "teamsPerMatch" : 1,
+    "launch" : "key",
+    "port" : 12300,
+    "backlog" : 10000,
+    "agentTimeout" : 2000,
+    "resultPath" : "results",
+    "logLevel" : "normal",
+    "logPath" : "logs",
+    "replayPath" : "replays",
+    "maxPacketLength" : 65536,
+    "waitBetweenSimulations" : 5000
+  },
+
+  "manual-mode" : [
+    ["007"],
+    ["MukkiGames"],
+    ["BestTeam"],
+    ["V2"],
+    ["SwarmX"]
+  ],
+
+  "match" : [
+    {
+      "steps" : 400,
+      "randomSeed" : 17,
+      "randomFail" : 1,
+      "entities" : {"standard" : 10},
+      "clusterBounds" : [1,3],
+
+      "roles" : "$(sim/roles/standard.json)",
+
+      "clearEnergyCost" : 2,
+      "deactivatedDuration" : 10,
+      "maxEnergy" : 100,
+      "refreshEnergy" : 50,
+      "stepRecharge" : 1,
+      "clearDamage" : [32, 16, 8, 4, 2, 1],
+
+      "attachLimit" : 10,
+
+      "grid" : {
+        "height" : 50,
+        "width" : 50,
+        "instructions": [
+          ["cave", 0.5, 2, 5, 4]
+        ],
+        "goals": {
+          "number" : 4,
+          "size" : [1,3],
+          "moveProbability": 0.1
+        },
+        "roleZones" : {
+          "number" : 4,
+          "size" : [3, 5]
+        }
+      },
+
+      "blockTypes" : [3, 3],
+      "dispensers" : [8, 12],
+
+      "tasks" : {
+        "size" : [1, 3],
+        "concurrent" : 2,
+        "iterations" : [5, 10],
+        "maxDuration" : [300, 400]
+      },
+
+      "events" : {
+        "chance" : 5,
+        "radius" : [3, 5],
+        "warning" : 5,
+        "create" : [-3, 1],
+        "perimeter" : 2
+      },
+
+      "regulation" : "$(sim/norms/standard.json)",
+
+      "absolutePosition" : false
+    }
+  ],
+
+  "teams" : {
+    "007" : {"prefix" : "a", "password" : "1"},
+    "MukkiGames" : {"prefix" : "a", "password" : "1"},
+    "BestTeam" : {"prefix" : "a", "password" : "1"},
+    "V2" : {"prefix" : "a", "password" : "1"},
+    "SwarmX" : {"prefix" : "a", "password" : "1"},
+    "A" : {"prefix" : "agent", "password" : "1"}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "agents": [
+    {
+      "count": 20,
+      "start-index": 1,
+      "agent-prefix": "Mukki",
+      "entity-prefix": "connectionMukki",
+      "team": "A",
+      "class": "MukkiAgent"
+    }
+  ]
+}

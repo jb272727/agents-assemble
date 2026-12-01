@@ -48,7 +48,7 @@ In a second terminal, starting at the repository root:
 
 ```powershell
 cd javaagents
-java -jar target/javaagents-2022-1.1-jar-with-dependencies.jar conf/StarterAgents
+java -jar target/javaagents-2022-1.1-jar-with-dependencies.jar conf/MukkiLocal
 ```
 
 Once the agents connect, press Enter in the server terminal. Open
@@ -59,22 +59,28 @@ The same Java commands work on Ubuntu.
 
 ## Where to implement behavior
 
-- `javaagents/src/main/java/massim/javaagents/agents/StarterAgent.java` is our
+- `javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java` is our
   editable agent. `step()` answers each action request once. `chooseAction()`
-  currently returns `skip`, so this scaffold does not score.
+  currently chooses random movement, so this agent does not solve tasks yet.
 - `getPercepts()` exposes the current observations. Persistent map and task
   memory should live in fields on the agent.
 - `javaagents/src/main/java/massim/javaagents/Scheduler.java` registers
-  `StarterAgent` alongside the original `BasicAgent`.
-- `javaagents/conf/StarterAgents/javaagentsconfig.json` selects the agent class,
+  `MukkiAgent` alongside the original `BasicAgent`.
+- `javaagents/conf/MukkiLocal/javaagentsconfig.json` selects the agent class,
   team, and count.
-- `javaagents/conf/StarterAgents/eismassimconfig.json` selects the server host,
+- `javaagents/conf/MukkiLocal/eismassimconfig.json` selects the server host,
   port, and connection credentials. The legacy scenario key `assemble2020` is
   also used by the official 2022 starter configuration.
 
 The next behavior to implement is finding a role zone and adopting `worker`,
 followed by acquiring and submitting a block for a one-block task. The configured
 default role cannot request, attach, or submit blocks.
+
+## Preliminary competition server
+
+See [Running MukkiAgent through Guacamole](preliminary-server.md) for the
+10-agent `MukkiGames` configuration, Ubuntu transfer, and launch instructions.
+`MukkiAgents` connects to `debcse431-comp`; `MukkiLocal` connects to localhost.
 
 ## Source provenance
 
@@ -85,7 +91,7 @@ commit `a213453d493c618e6a575af85a34edea5a8e9d0e`. That release declares
 JAR names. The root POM is a small local aggregator for these three modules.
 The module POMs use Java's release-17 compiler option, and the two assembly
 plugins are pinned to version 3.7.1. The scheduler registration and
-`StarterAgent` are local additions; other imported Java source is unchanged.
+`MukkiAgent` are local additions; other imported Java source is unchanged.
 The EIS dependency repository URL uses `raw.githubusercontent.com` in place of
 the obsolete `raw.github.com` hostname from the original POM.
 The existing `COPYING.txt` contains the project's AGPL license.

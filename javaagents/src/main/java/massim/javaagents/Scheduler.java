@@ -99,7 +99,7 @@ public class Scheduler implements AgentListener, EnvironmentListener{
                 case "BasicAgent":
                     agent = new BasicAgent(agentConf.name, mailService);
                     break;
-                case "StarterAgent":
+                case "MukkiAgent":
                     agent = new MukkiAgent(agentConf.name, mailService);
                     break;
                 // [add further types here]

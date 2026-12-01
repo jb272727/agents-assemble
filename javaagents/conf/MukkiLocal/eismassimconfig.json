@@ -1,0 +1,21 @@
+{
+  "scenario": "assemble2020",
+  "host": "localhost",
+  "port": 12300,
+  "scheduling": false,
+  "timeout": 1500,
+  "notifications": false,
+  "queued": false,
+  "entities": [],
+  "multi-entities": [
+    {
+      "name-prefix": "connectionMukki",
+      "username-prefix": "agentA",
+      "password": "1",
+      "print-iilang": false,
+      "print-json": false,
+      "start-index": 1,
+      "count": 20
+    }
+  ]
+}
