@@ -78,6 +78,33 @@ default role cannot request, attach, or submit blocks.
 
 ## Preliminary competition server
 
+To run the preliminary scenario locally, build from the repository root:
+
+```powershell
+.\mvnw.cmd clean package
+```
+
+In one terminal, starting at the repository root:
+
+```powershell
+cd server
+java -jar server-2022-1.1-jar-with-dependencies.jar -conf conf/MukkiPrelimLocal.json --monitor 8000
+```
+
+In a second terminal, starting at the repository root:
+
+```powershell
+cd javaagents
+java -jar target/javaagents-2022-1.1-jar-with-dependencies.jar conf/MukkiPrelimLocal
+```
+
+After the 10 agents authenticate, press Enter in the server terminal and open
+<http://localhost:8000/>. `MukkiPrelimLocal.json` preserves the provided
+preliminary scenario settings (400 steps and 10 agents) and restricts its manual
+match schedule to `MukkiGames`. The agent profile uses the matching team and
+credentials with host `localhost`. This local match has one team, as specified
+in the supplied preliminary server configuration.
+
 See [Running MukkiAgent through Guacamole](preliminary-server.md) for the
 10-agent `MukkiGames` configuration, Ubuntu transfer, and launch instructions.
 `MukkiAgents` connects to `debcse431-comp`; `MukkiLocal` connects to localhost.
