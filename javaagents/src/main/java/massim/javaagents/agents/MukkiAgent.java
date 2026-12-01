@@ -1,21 +1,25 @@
 package massim.javaagents.agents;
 
 import eis.iilang.Action;
+import eis.iilang.Identifier;
 import eis.iilang.Numeral;
 import eis.iilang.Percept;
 import massim.javaagents.MailService;
 
+import java.util.Random;
+
 /**
- * Editable starting point for our task-solving agent.
- * Currently acknowledges each action request with skip; it does not score yet.
+ * Random-walking starting point for our task-solving agent.
  */
 public class MukkiAgent extends Agent {
 
+    private static final String[] DIRECTIONS = {"n", "s", "e", "w"};
+    private final Random random = new Random();
     private Integer lastActionId;
 
     public MukkiAgent(String name, MailService mailbox) {
         super(name, mailbox);
-        say("StarterAgent loaded; scoring behavior is not implemented yet.");
+        say("MukkiAgent loaded; performing random walk.");
     }
 
     @Override
@@ -30,7 +34,11 @@ public class MukkiAgent extends Agent {
 
     @Override
     public Action step() {
-        for (Percept percept : getPercepts()) {
+        var percepts = getPercepts();
+        if (getName().endsWith("1")) {
+            say("Percepts count: " + percepts.size() + " -> " + percepts);
+        }
+        for (Percept percept : percepts) {
             if (!percept.getName().equals("actionID")) continue;
             if (!(percept.getParameters().get(0) instanceof Numeral actionId)) continue;
 
@@ -44,7 +52,7 @@ public class MukkiAgent extends Agent {
     }
 
     private Action chooseAction() {
-        // TODO: perceive -> find a role zone -> adopt worker -> solve one-block tasks.
-        return new Action("skip");
+        String dir = DIRECTIONS[random.nextInt(DIRECTIONS.length)];
+        return new Action("move", new Identifier(dir));
     }
 }
