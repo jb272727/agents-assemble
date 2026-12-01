@@ -14,7 +14,7 @@
   "multi-entities": [
     {
       "name-prefix": "connectionA",
-      "username-prefix": "agentA",
+      "username-prefix": "agent",
       "password": "1",
       "print-iilang": false,
       "print-json": false,
@@ -23,7 +23,7 @@
     },
     {
       "name-prefix": "connectionB",
-      "username-prefix": "agentB",
+      "username-prefix": "agent",
       "password": "1",
       "print-iilang": false,
       "print-json": false,
