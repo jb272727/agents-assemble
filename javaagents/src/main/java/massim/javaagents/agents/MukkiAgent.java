@@ -1,11 +1,9 @@
 package massim.javaagents.agents;
 
-import eis.iilang.Action;
-import eis.iilang.Identifier;
-import eis.iilang.Numeral;
-import eis.iilang.Percept;
+import eis.iilang.*;
 import massim.javaagents.MailService;
 
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -15,7 +13,7 @@ public class MukkiAgent extends Agent {
 
     private static final String[] DIRECTIONS = {"n", "s", "e", "w"};
     private final Random random = new Random();
-    private Integer lastActionId;
+    private int lastID = -1;
 
     public MukkiAgent(String name, MailService mailbox) {
         super(name, mailbox);
@@ -34,21 +32,21 @@ public class MukkiAgent extends Agent {
 
     @Override
     public Action step() {
-        var percepts = getPercepts();
-        if (getName().endsWith("1")) {
-            say("Percepts count: " + percepts.size() + " -> " + percepts);
-        }
+        System.out.println("Running choose action!");
+        List<Percept> percepts = getPercepts();
         for (Percept percept : percepts) {
-            if (!percept.getName().equals("actionID")) continue;
-            if (!(percept.getParameters().get(0) instanceof Numeral actionId)) continue;
-
-            int currentId = actionId.getValue().intValue();
-            if (lastActionId != null && currentId == lastActionId) return null;
-
-            lastActionId = currentId;
-            return chooseAction();
+            if (percept.getName().equals("actionID")) {
+                Parameter param = percept.getParameters().get(0);
+                if (param instanceof Numeral) {
+                    int id = ((Numeral) param).getValue().intValue();
+                    if (id > lastID) {
+                        lastID = id;
+                        return new Action("move", new Identifier("n"));
+                    }
+                }
+            }
         }
-        return null; // No action request has arrived yet.
+        return null;
     }
 
     private Action chooseAction() {
