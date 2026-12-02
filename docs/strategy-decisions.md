@@ -38,6 +38,8 @@ The supplied [preliminary configuration](../server/conf/cse431prelim.json) start
 | D20 | Simulation lifecycle | Reset maps, tasks, states, role tracking, and action IDs for each new simulation. After reconnecting, rebuild local state from fresh percepts. |
 | D21 | Evidence and observability | Log step, agent, state, action/result, and score; include task or norm details when they cause a failure. Save a replay and confirm a successful submission on the supplied setup. Defer a benchmark dashboard. |
 
+For D10, worker and constructor have the same building actions, vision, and clearing capability in the [supplied roles](../server/conf/sim/roles/standard.json). Worker is configured to move two cells while empty, one with one or two attached things, and zero with three or more; constructor is configured for one cell at any permitted load. The supplied server JAR has a movement bug, verified in its bytecode: it attempts the first legal movement step before checking the speed limit, so even configured zero speed permits one step. The same behavior appears in the [pinned movement code](https://github.com/agentcontest/massim_2022/blob/v1.1.1/server/src/main/java/massim/game/GameState.java#L391). Verify the competition server before relying on constructor's intended advantage with larger loads.
+
 All attachment handling must follow the [assignment scenario](../final_project_artifacts/scenario.md): Carry limits count all attachable things. Verify adoption and attachment through percepts rather than assuming the command succeeded.
 
 ## Simple proposal for every saboteur choice
@@ -70,26 +72,52 @@ The completion check is concrete: all configured agents connect, the team record
 
 
 ACTUAL DESIGN DECISIONS FOR NOW:
-| Decision | Simple solution |
-|---|---|
-| D01 Coordination | Independent agents; share only role counts for norms. |
-| D02 Behavior | One small Java state machine. |
-| D03 Mapping | Separate local maps; align only a required cooperating pair. |
-| D04 Movement | Move one cell; update position after confirmed success. |
-| D05 Exploration | Different starting headings; prefer unvisited cells. |
-| D06 Navigation | Basic BFS; check the agent’s and block’s next cells. |
-| D07 Task complexity | One-block delivery first; add only the smallest necessary fallback shape. |
-| D08 Task selection | Choose the supported task with the shortest known delivery route. |
-| D09 Ownership | Keep the current task until completion or cancellation. |
-| D10 Staffing | Workers by default; constructors when required. |
-| D11 Acquisition | Collect only blocks needed for the current attempt. |
-| D12 Assembly | Orient or assemble directly at a goal. |
-| D13 Connections | Only implement connections if the required task needs a fixed pair. |
-| D14 Traffic | After repeated blockage, sidestep and recalculate the route. |
-| D15 Replanning | Retry failures; cancel invalid tasks and rediscover moved goals. |
-| D16 Hazards | Escape marked cells; rebuild inventory after deactivation. |
-| D17 Norms | Follow carrying and role limits using simple checks. |
-| D18 Opponents | Avoid occupied cells; defer combat behavior. |
-| D19 Action budget | One action per request; bounded searches and retries. |
-| D20 Lifecycle | Reset state between simulations. |
-| D21 Evaluation | Basic logs and a replay showing successful scoring. |
+
+| Decision | Simple solution | Your notes and responses |
+| --- | --- | --- |
+| D01 Coordination | Independent agents; share only role counts for norms. | fine |
+| D02 Behavior | One small Java state machine. | fine: go to get role -> go  to do task (go to get resource -> go to goal) |
+| D03 Mapping | Separate local maps; align only a required cooperating pair. | fine. fuck coordination |
+| D04 Movement | Move one cell; update position after confirmed success. | sure |
+| D05 Exploration | Different starting headings; prefer unvisited cells. | fine |
+| D06 Navigation | Basic BFS; check the agent’s and block’s next cells. | do A*? **Response:** Yes, A* is a reasonable choice. For our one-cell moves, use Manhattan distance to guide the search toward the destination. Each candidate move must fit the agent and its attached blocks; a route that fits only the agent can fail. Keep the search within the current turn's time budget. |
+| D07 Task complexity | One-block delivery first; add only the smallest necessary fallback shape. | fine |
+| D08 Task selection | Choose the supported task with the shortest known delivery route. | sure |
+| D09 Ownership | Keep the current task until completion or cancellation. | ok. can we just do first come first serve bid on a task. **Response:** Yes, we could use a shared first-come claim for one delivery attempt. That needs no bidding calculation; an auction would compare agents' proposed costs. This claim would coordinate our own agents only. The game allows repeated submissions of the same task, so avoid permanently reserving the entire task name for one agent. |
+| D10 Staffing | Workers by default; constructors when required. | I feel like it should be worker by default, digger by need because there's so many obstacles **Response:** That is an option. Workers already clear adjacent obstacles with a role-specific success chance of 30%; diggers clear up to five cells away with a role-specific chance of 100%. General random failures still apply. Switching requires reaching a role zone. A digger cannot request, attach, or submit blocks under these settings, so it must switch back to resume scoring. |
+| D11 Acquisition | Collect only blocks needed for the current attempt. | yes |
+| D12 Assembly | Orient or assemble directly at a goal. | what does this mean? **Response:** Bring the block to a goal, then arrange it in the position the task requires relative to the submitting agent. Example: the task needs a block south of you at `(0,1)`, but you are carrying it east at `(1,0)`. Stand on a goal cell, rotate it south, then submit on a later turn. For a larger task, "assemble at a goal" means a submitting agent waits there while helpers bring and connect blocks. Only the submitting agent needs to stand on goal terrain. [Submission rules](../final_project_artifacts/scenario.md#submit) |
+| D13 Connections | Only implement connections if the required task needs a fixed pair. | what does this mean? **Response:** A one-block task needs no `connect` action. To join blocks carried by two different agents, position the blocks beside each other and have both agents issue matching `connect(partnerName,x,y)` actions in the same simulation step. Each uses its own carried block's local coordinates. A "fixed pair" means preassigning one leader and one helper instead of choosing partners dynamically. After a successful connection, the helper detaches from its block and the leader keeps the joined structure. This is optional cooperation code if we support tasks that need it. [Connection rules](../final_project_artifacts/scenario.md#connect) |
+| D14 Traffic | After repeated blockage, sidestep and recalculate the route. | sure |
+| D15 Replanning | Retry failures; cancel invalid tasks and rediscover moved goals. | lets just not do this for now. |
+| D16 Hazards | Escape marked cells; rebuild inventory after deactivation. | sure, forget about rebuild inventory after deactivation. |
+| D17 Norms | Follow carrying and role limits using simple checks. | no |
+| D18 Opponents | Avoid occupied cells; defer combat behavior. | forget opponents entirely for now |
+| D19 Action budget | One action per request; bounded searches and retries. | what does this m,ean? **Response:** Each new server request has an `actionID`; choose and send one game action for that ID. If our scheduler calls `step()` again with the same ID, do not send another action. Pathfinding also needs a time or node limit so it returns before the server's deadline, currently 2,000 ms. Our ten agents are stepped sequentially in one client, so their combined planning must fit the request window. Communication can still accompany an action. The suggested retry limit means avoiding endless waiting; your D15 note defers that recovery policy, so this explanation does not add it back. [Action request protocol](protocol.md#request-action) |
+| D20 Lifecycle | Reset state between simulations. | yes? **Response:** Yes. When a genuinely new simulation starts, forget the previous world's map and selected task, reset the state machine, and reset action-request tracking. Otherwise the agent could navigate toward a dispenser from the previous map or ignore new requests. A reconnect during the same simulation is a separate case; reconnecting alone does not mean a new world was created. |
+| D21 Evaluation | Basic logs and a replay showing successful scoring. | just basic logs please. |
+
+
+
+| Role | No attachments | 1 attached thing | 2 attached things | 3+ attached things |
+| --- | ---: | ---: | ---: | ---: |
+| Default | 1 | 1 | 1 | 1 |
+| Worker | **2** | 1 | 1 | **0** |
+| Constructor | 1 | 1 | 1 | 1 |
+| Explorer | **3** | **0** | **0** | **0** |
+| Digger | 1 | **0** | **0** | **0** |
+
+| Role | Clear range | Role-specific success chance | Can damage agents? |
+| --- | ---: | ---: | --- |
+| Default | 1 cell | 30% | No |
+| Worker | 1 cell | 30% | No |
+| Constructor | 1 cell | 30% | No |
+| Explorer | 1 cell | 30% | No |
+| Digger | **5 cells** | **100%** | **Yes** |
+
+| Attached things | Worker movement per turn | Constructor movement per turn |
+| --- | ---: | ---: |
+| None | **2 cells** | 1 cell |
+| 1 | 1 cell | 1 cell |
+| 2 | 1 cell | 1 cell |
+| 3 or more | **0 cells** | **1 cell** |
