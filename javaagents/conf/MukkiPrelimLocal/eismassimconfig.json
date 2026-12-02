@@ -16,6 +16,42 @@
       "print-json": false,
       "start-index": 1,
       "count": 10
+    },
+    {
+      "name-prefix": "connectionDummy007_",
+      "username-prefix": "a007",
+      "password": "1",
+      "print-iilang": false,
+      "print-json": false,
+      "start-index": 1,
+      "count": 10
+    },
+    {
+      "name-prefix": "connectionDummyBestTeam_",
+      "username-prefix": "aBestTeam",
+      "password": "1",
+      "print-iilang": false,
+      "print-json": false,
+      "start-index": 1,
+      "count": 10
+    },
+    {
+      "name-prefix": "connectionDummyV2_",
+      "username-prefix": "aV2",
+      "password": "1",
+      "print-iilang": false,
+      "print-json": false,
+      "start-index": 1,
+      "count": 10
+    },
+    {
+      "name-prefix": "connectionDummySwarmX_",
+      "username-prefix": "aSwarmX",
+      "password": "1",
+      "print-iilang": false,
+      "print-json": false,
+      "start-index": 1,
+      "count": 10
     }
   ]
 }

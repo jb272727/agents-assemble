@@ -82,13 +82,14 @@ To run the preliminary scenario locally, build from the repository root:
 
 ```powershell
 .\mvnw.cmd clean package
+.\scripts\build-local-server.ps1
 ```
 
 In one terminal, starting at the repository root:
 
 ```powershell
 cd server
-java -jar server-2022-1.1-jar-with-dependencies.jar -conf conf/MukkiPrelimLocal.json --monitor 8000
+java -jar target/server-2022-1.1-local-fixed.jar -conf conf/cse431prelim.json --monitor 8000
 ```
 
 In a second terminal, starting at the repository root:
@@ -98,12 +99,27 @@ cd javaagents
 java -jar target/javaagents-2022-1.1-jar-with-dependencies.jar conf/MukkiPrelimLocal
 ```
 
-After the 10 agents authenticate, press Enter in the server terminal and open
-<http://localhost:8000/>. `MukkiPrelimLocal.json` preserves the provided
-preliminary scenario settings (400 steps and 10 agents) and restricts its manual
-match schedule to `MukkiGames`. The agent profile uses the matching team and
-credentials with host `localhost`. This local match has one team, as specified
-in the supplied preliminary server configuration.
+After the 50 clients authenticate, press Enter in the server terminal and open
+<http://localhost:8000/>. This runs the professor's `cse431prelim.json` unchanged.
+The local client profile starts 10 `MukkiAgent` clients for `MukkiGames`, plus
+10 stock `BasicAgent` clients for each other scheduled team (`007`, `BestTeam`,
+`V2`, and `SwarmX`). Those local stand-ins supply actions for the scheduled
+teams; they are not the other students' implementations. The server runs each
+team separately for 400 steps, starting with `007`, then `MukkiGames`.
+
+The supplied server JAR has a manual-schedule parsing bug: it uses the outer
+match index instead of the inner team index, so later single-team matches are
+skipped. `scripts/build-local-server.ps1` downloads `Server.java` from the
+official v1.1.1 commit, changes `teamList.optString(i, "")` to
+`teamList.optString(j, "")`, and compiles that class against the supplied server.
+It creates a separate JAR under `server/target/`. The original server JAR and
+the professor's server JSON remain unchanged. Use the fixed JAR for the full
+local schedule.
+
+All these clients connect to `localhost`. Restart the Java agent process after
+editing the JSON files; client configuration changes do not require a rebuild.
+The `MukkiAgents` profile for the remote competition server still creates only
+your 10 agents.
 
 See [Running MukkiAgent through Guacamole](preliminary-server.md) for the
 10-agent `MukkiGames` configuration, Ubuntu transfer, and launch instructions.

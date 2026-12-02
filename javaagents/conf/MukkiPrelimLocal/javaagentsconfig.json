@@ -7,6 +7,38 @@
       "entity-prefix": "connectionMukki",
       "team": "MukkiGames",
       "class": "MukkiAgent"
+    },
+    {
+      "count": 10,
+      "start-index": 1,
+      "agent-prefix": "Dummy007_",
+      "entity-prefix": "connectionDummy007_",
+      "team": "007",
+      "class": "BasicAgent"
+    },
+    {
+      "count": 10,
+      "start-index": 1,
+      "agent-prefix": "DummyBestTeam_",
+      "entity-prefix": "connectionDummyBestTeam_",
+      "team": "BestTeam",
+      "class": "BasicAgent"
+    },
+    {
+      "count": 10,
+      "start-index": 1,
+      "agent-prefix": "DummyV2_",
+      "entity-prefix": "connectionDummyV2_",
+      "team": "V2",
+      "class": "BasicAgent"
+    },
+    {
+      "count": 10,
+      "start-index": 1,
+      "agent-prefix": "DummySwarmX_",
+      "entity-prefix": "connectionDummySwarmX_",
+      "team": "SwarmX",
+      "class": "BasicAgent"
     }
   ]
 }
