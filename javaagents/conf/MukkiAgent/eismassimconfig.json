@@ -1,0 +1,20 @@
+{
+  "scenario": "assemble2022",
+  "host": "localhost",
+  "port": 12300,
+  "scheduling": true,
+  "timeout": 2000,
+  "notifications": false,
+  "exceptions": false,
+  "multi-entities": [
+    {
+      "name-prefix": "connectionM",
+      "username-prefix": "aMukkiGames",
+      "password": "1",
+      "print-iilang": true,
+      "print-json": false,
+      "count": 10,
+      "start-index": 1
+    }
+  ]
+}
