@@ -2,9 +2,9 @@
 
 Updated December 1, 2026. Scope: the preliminary test in 48 hours.
 
-These are **simplified proposals**, not accepted decisions or implemented behavior. The target is to connect the team, complete a task on the supplied preliminary setup, and keep running through the match. Tournament optimization can follow the preliminary test.
+The first sections preserve the earlier **simplified proposals**. The accepted decisions and current implementation are recorded under **ACTUAL DESIGN DECISIONS FOR NOW** below. Tournament optimization can follow the preliminary test.
 
-The current [MukkiAgent](../javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java) only chooses random moves. Use the existing Java client and add one small scoring routine:
+The original scoring proposal for [MukkiAgent](../javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java) was:
 
 `Explore -> adopt worker -> request and attach a matching block -> reach a goal -> rotate to the required offset -> submit -> repeat`
 
@@ -72,6 +72,20 @@ The completion check is concrete: all configured agents connect, the team record
 
 
 ACTUAL DESIGN DECISIONS FOR NOW:
+
+Implementation: all MukkiAgents seek a role zone and adopt **explorer**, overriding
+the worker/digger staffing suggestion below for now. Each agent keeps its own
+map, confirms successful one-cell movement, uses bounded A* with a Manhattan
+heuristic, prefers unvisited cells, sidesteps repeated blockage, and escapes
+clear-event markers. Deactivated agents skip. Only basic per-step logs are added.
+
+Each explorer independently attempts the one-block
+request/confirm/attach/goal/rotate/submit loop, relying on the reported explorer
+bug rather than filtering delivery actions by the advertised role capabilities
+or loaded speed. Multiple agents may select the same repeatable task. Shared
+task claims are disabled; no helper or worker role is used.
+Cooperation, norm handling, task cancellation, and inventory reconstruction
+after deactivation are deferred. No server role settings are changed.
 
 | Decision | Simple solution | Your notes and responses |
 | --- | --- | --- |

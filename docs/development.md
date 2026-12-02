@@ -60,8 +60,10 @@ The same Java commands work on Ubuntu.
 ## Where to implement behavior
 
 - `javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java` is our
-  editable agent. `step()` answers each action request once. `chooseAction()`
-  currently chooses random movement, so this agent does not solve tasks yet.
+  editable agent. `step()` answers each action request once. The strategy seeks
+  a role zone, adopts `explorer`, and independently attempts one-block deliveries.
+- `Observation.java` reads the current EIS snapshot. `LocalMap.java` keeps each
+  agent's private map and runs bounded A* over one-cell moves and block rotations.
 - `getPercepts()` exposes the current observations. Persistent map and task
   memory should live in fields on the agent.
 - `javaagents/src/main/java/massim/javaagents/Scheduler.java` registers
@@ -72,9 +74,34 @@ The same Java commands work on Ubuntu.
   port, and connection credentials. The legacy scenario key `assemble2020` is
   also used by the official 2022 starter configuration.
 
-The next behavior to implement is finding a role zone and adopting `worker`,
-followed by acquiring and submitting a block for a one-block task. The configured
-default role cannot request, attach, or submit blocks.
+Every MukkiAgent currently targets `explorer` via `PREFERRED_ROLE` in
+`MukkiAgent.java`. Each explorer selects its own one-block task, requests and
+confirms a block, attaches and confirms ownership, navigates to a goal, rotates
+to the required offset, and submits. Agents may attempt the same repeatable task;
+there are no shared task claims or helper agents. This policy relies on the
+reported explorer bug: delivery actions are attempted regardless of the role's
+advertised action list or loaded speed, and progress follows actual server
+results. Server role definitions are unchanged.
+
+Agents avoid occupied cells, escape clear-event markers, and clear adjacent
+obstacles only when trapped and energy permits. Norm compliance, task
+cancellation, inventory reconstruction after deactivation, and multi-agent
+assembly remain deferred according to the accepted strategy notes. Logs show
+step, state, role, local position, action, previous result, score, and task.
+
+Run the dependency-free regression checks in PowerShell:
+
+```powershell
+.\scripts\test-strategy.ps1
+```
+
+Maven compiles these check classes; the script explicitly runs them after the
+build. On Ubuntu, build with `sh ./mvnw package`, then run:
+
+```sh
+java -cp 'javaagents/target/test-classes:javaagents/target/javaagents-2022-1.1-jar-with-dependencies.jar' massim.javaagents.agents.MukkiAgentTest
+java -cp 'javaagents/target/test-classes:javaagents/target/javaagents-2022-1.1-jar-with-dependencies.jar' massim.javaagents.IndependentExplorerTest
+```
 
 ## Preliminary competition server
 
