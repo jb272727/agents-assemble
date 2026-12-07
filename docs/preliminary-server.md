@@ -9,8 +9,9 @@ credentials if they differ from this supplied configuration.
 
 The preliminary configuration runs 400 steps. The project PDF describes a
 500-step preliminary demonstration, so follow the instructor's live settings.
-MukkiAgent currently walks randomly; this setup validates connectivity, not
-the scoring requirement.
+The current MukkiAgent seeks the `worker` role and attempts independent
+one-block deliveries. Check authentication and actual match logs to verify
+connectivity and scoring separately.
 
 ## 1. Open the assigned Ubuntu desktop
 
@@ -40,9 +41,11 @@ From the `agents-assemble` repository root in PowerShell:
 .\scripts\package-prelim.ps1
 ```
 
-This builds the latest source and creates `target/mukki-prelim.zip`, containing
-the runnable JAR, connection configuration, and `run.sh`. Maven is not needed
-on Ubuntu when using this package.
+This builds the current source and creates `target/mukki-prelim.zip`, containing
+the source, Maven wrapper, connection profiles, `runMukki.sh`, and a prebuilt
+runnable JAR. A global Maven installation is unnecessary. Rebuilding on Debian
+requires a JDK 17+ and internet access for Maven and dependencies on the first
+build. Running the included JAR only requires Java 17+.
 
 ## 3. Transfer the ZIP to Ubuntu
 
@@ -62,6 +65,13 @@ scp .\target\mukki-prelim.zip cseuser@UBUNTU_IP:~/
 Enter the Ubuntu account password when SCP prompts. The Ubuntu login and the
 MASSim team credentials serve different purposes.
 
+If SSH is unavailable, upload `target/mukki-prelim.zip` through Guacamole's
+file transfer panel if your assigned connection exposes one. On connections
+with SFTP enabled, open the Guacamole menu with Ctrl+Alt+Shift, select the
+filesystem under Devices, and upload the ZIP to the home directory. If there
+is no transfer panel, ask for the assigned machine's supported upload method.
+See the [Guacamole file transfer documentation](https://guacamole.apache.org/doc/gug/using-guacamole.html#transferring-files).
+
 ## 4. Extract, check credentials, and launch on Ubuntu
 
 In the Ubuntu terminal:
@@ -70,7 +80,7 @@ In the Ubuntu terminal:
 cd ~
 unzip mukki-prelim.zip
 cd mukki-prelim
-nano conf/MukkiAgents/eismassimconfig.json
+nano javaagents/conf/MukkiAgents/eismassimconfig.json
 ```
 
 Check the `host`, `username-prefix`, `password`, `start-index`, and `count`
@@ -79,15 +89,20 @@ preliminary JSON; the host is `debcse431-comp` and count is `10`. Save any chang
 with Ctrl+O, Enter, then Ctrl+X. Finally:
 
 ```sh
-sh run.sh
+sh runMukki.sh
 ```
+
+The launcher compiles all three modules, then runs the newly built JAR. It
+works from any working directory and stops if compilation fails.
+Use `sh run.sh` or `sh runMukki.sh --skip-build` to run the prebuilt JAR without
+compiling. Use `sh runMukki.sh --build-only` to compile without connecting.
 
 The instructor controls the competition server and match start. Launching this
 agent does not start a match. Stop the agent with Ctrl+C when finished.
 
 ## Recognize a successful connection
 
-Startup should show `MukkiAgent loaded; performing random walk.` for 10 agents,
+Startup should show `MukkiAgent loaded; preferred role=worker` for 10 agents,
 followed by `authentication acknowledged` for each connection. Percepts begin
 when the server starts the team's simulation.
 

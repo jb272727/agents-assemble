@@ -10,7 +10,7 @@ import static massim.javaagents.agents.LocalMap.*;
 /** Dependency-free regression checks; run after Maven compiles test sources. */
 public final class MukkiAgentTest {
     public static void main(String[] args) {
-        headingsAndExplorerPolicy();
+        headingsAndWorkerPolicy();
         adoptionAndRequestIds();
         confirmedMovementAndLifecycle();
         mapRefreshAndPathfinding();
@@ -21,22 +21,22 @@ public final class MukkiAgentTest {
         System.out.println("MukkiAgent strategy checks passed.");
     }
 
-    private static void headingsAndExplorerPolicy() {
+    private static void headingsAndWorkerPolicy() {
         String[] directions = {"n", "e", "s", "w"};
         for (int i = 0; i < directions.length; i++) {
             Harness h = new Harness("Mukki" + (i + 1));
-            Action action = h.turn(0, 0, "explorer", "", "", List.of());
+            Action action = h.turn(0, 0, "worker", "", "", List.of());
             expect(action, "move", directions[i]);
         }
     }
 
     private static void adoptionAndRequestIds() {
         Harness h = new Harness("Mukki1");
-        expect(h.turn(10, 0, "default", "", "", List.of(), zone("roleZone", 0, 0)), "adopt", "explorer");
+        expect(h.turn(10, 0, "default", "", "", List.of(), zone("roleZone", 0, 0)), "adopt", "worker");
         check(h.agent.step() == null, "A request must only receive one action");
-        expect(h.turn(11, 1, "default", "adopt", "failed_random", List.of("explorer"),
-                zone("roleZone", 0, 0)), "adopt", "explorer");
-        expect(h.turn(12, 2, "explorer", "adopt", "success", List.of("explorer")), "move", "n");
+        expect(h.turn(11, 1, "default", "adopt", "failed_random", List.of("worker"),
+                zone("roleZone", 0, 0)), "adopt", "worker");
+        expect(h.turn(12, 2, "worker", "adopt", "success", List.of("worker")), "move", "n");
         check(h.agent.step() == null, "Persistent simStart must not reset action tracking");
     }
 
@@ -48,13 +48,13 @@ public final class MukkiAgentTest {
         expect(h.turn(52, 2, "default", "move", "success", List.of("e"),
                 zone("roleZone", 1, 0)), "move", "e");
         expect(h.turn(53, 3, "default", "move", "success", List.of("e"),
-                zone("roleZone", 0, 0)), "adopt", "explorer");
+                zone("roleZone", 0, 0)), "adopt", "worker");
         // A reconnect/start snapshot at a later step preserves the existing world.
-        expect(h.turn(54, 4, "default", "adopt", "failed_random", List.of("explorer"),
-                zone("roleZone", 0, 0)), "adopt", "explorer");
+        expect(h.turn(54, 4, "default", "adopt", "failed_random", List.of("worker"),
+                zone("roleZone", 0, 0)), "adopt", "worker");
         h.replace(List.of(new Percept("simEnd"), new Percept("score", new Numeral(0))));
         check(h.agent.step() == null, "Do not act after simulation end");
-        expect(h.turn(0, 0, "explorer", "", "", List.of()), "move", "e");
+        expect(h.turn(0, 0, "worker", "", "", List.of()), "move", "e");
         check(h.agent.step() == null, "A new simulation also deduplicates requests");
         // Confirm the old role-zone map was discarded: a fresh default agent should explore.
         expect(h.turn(1, 1, "default", "move", "success", List.of("e")), "move", "e");
@@ -108,33 +108,33 @@ public final class MukkiAgentTest {
         check(route != null && route.firstAction() != null, "Find an escape for the entire footprint");
 
         Harness trapped = new Harness("Mukki1");
-        expect(trapped.turn(0, 0, "explorer", "", "", List.of(),
+        expect(trapped.turn(0, 0, "worker", "", "", List.of(),
                 new Percept("energy", new Numeral(5)), thing(0, -1, "obstacle", ""),
                 thing(1, 0, "obstacle", ""), thing(0, 1, "obstacle", ""), thing(-1, 0, "obstacle", "")), "skip");
     }
 
     private static void oneBlockDelivery() {
-        Harness h = new Harness("ExplorerTest");
+        Harness h = new Harness("WorkerTest");
         Percept task = task("task0", 0, 1);
         Percept dispenser = thing(1, 0, "dispenser", "b0");
         Percept goal = zone("goalZone", 0, 0);
-        expect(h.turn(0, 0, "explorer", "", "", List.of(), task, dispenser, goal), "request", "e");
+        expect(h.turn(0, 0, "worker", "", "", List.of(), task, dispenser, goal), "request", "e");
         // Even a reported success is insufficient until the requested block is visible.
-        expect(h.turn(1, 1, "explorer", "request", "success", List.of("e"), task, dispenser, goal), "request", "e");
+        expect(h.turn(1, 1, "worker", "request", "success", List.of("e"), task, dispenser, goal), "request", "e");
         Percept blockEast = thing(1, 0, "block", "b0");
-        expect(h.turn(2, 2, "explorer", "request", "success", List.of("e"), task, dispenser, goal, blockEast), "attach", "e");
-        expect(h.turn(3, 3, "explorer", "attach", "failed_random", List.of("e"),
+        expect(h.turn(2, 2, "worker", "request", "success", List.of("e"), task, dispenser, goal, blockEast), "attach", "e");
+        expect(h.turn(3, 3, "worker", "attach", "failed_random", List.of("e"),
                 task, dispenser, goal, blockEast), "attach", "e");
-        expect(h.turn(4, 4, "explorer", "attach", "success", List.of("e"),
+        expect(h.turn(4, 4, "worker", "attach", "success", List.of("e"),
                 task, dispenser, goal, blockEast, zone("attached", 1, 0)), "rotate", "cw");
-        expect(h.turn(5, 5, "explorer", "rotate", "failed_random", List.of("cw"),
+        expect(h.turn(5, 5, "worker", "rotate", "failed_random", List.of("cw"),
                 task, dispenser, goal, blockEast, zone("attached", 1, 0)), "rotate", "cw");
         Percept blockSouth = thing(0, 1, "block", "b0");
-        expect(h.turn(6, 6, "explorer", "rotate", "success", List.of("cw"),
+        expect(h.turn(6, 6, "worker", "rotate", "success", List.of("cw"),
                 task, dispenser, goal, blockSouth, zone("attached", 0, 1)), "submit", "task0");
-        expect(h.turn(7, 7, "explorer", "submit", "failed_random", List.of("task0"),
+        expect(h.turn(7, 7, "worker", "submit", "failed_random", List.of("task0"),
                 task, dispenser, goal, blockSouth, zone("attached", 0, 1)), "submit", "task0");
-        expect(h.turn(8, 8, "explorer", "submit", "success", List.of("task0"),
+        expect(h.turn(8, 8, "worker", "submit", "success", List.of("task0"),
                 task, dispenser, goal), "request", "e");
     }
 
@@ -143,37 +143,38 @@ public final class MukkiAgentTest {
         Percept task = task("task0", 1, 0);
         Percept block = thing(1, 0, "block", "b0");
         Percept attached = zone("attached", 1, 0);
-        // Explorer's advertised actions omit request/submit and its loaded speed is zero.
-        // The client must still attempt the whole solo delivery using server action results.
-        expect(h.turn(0, 0, "explorer", "", "", List.of(), task,
+        // A worker must move with an attached block and confirm each server result.
+        expect(h.turn(0, 0, "worker", "", "", List.of(), task,
                 thing(1, 0, "dispenser", "b0"), zone("goalZone", 0, 2)), "request", "e");
-        expect(h.turn(1, 1, "explorer", "request", "success", List.of("e"), task, block,
+        expect(h.turn(1, 1, "worker", "request", "success", List.of("e"), task, block,
                 thing(1, 0, "dispenser", "b0"), zone("goalZone", 0, 2)), "attach", "e");
-        expect(h.turn(2, 2, "explorer", "attach", "success", List.of("e"), task, block, attached,
+        expect(h.turn(2, 2, "worker", "attach", "success", List.of("e"), task, block, attached,
                 thing(1, 0, "dispenser", "b0"), zone("goalZone", 0, 2)), "move", "s");
-        expect(h.turn(3, 3, "explorer", "move", "success", List.of("s"), task, block, attached,
+        expect(h.turn(3, 3, "worker", "move", "success", List.of("s"), task, block, attached,
                 thing(1, -1, "dispenser", "b0"), zone("goalZone", 0, 1)), "move", "s");
-        expect(h.turn(4, 4, "explorer", "move", "success", List.of("s"), task, block, attached,
+        expect(h.turn(4, 4, "worker", "move", "success", List.of("s"), task, block, attached,
                 thing(1, -2, "dispenser", "b0"), zone("goalZone", 0, 0)), "submit", "task0");
     }
 
     private static Observation observation(Percept... extra) {
-        List<Percept> percepts = new ArrayList<>(List.of(role("explorer", true), new Percept("role", new Identifier("explorer"))));
+        List<Percept> percepts = new ArrayList<>(List.of(role("worker"), new Percept("role", new Identifier("worker"))));
         percepts.addAll(List.of(extra));
         return new Observation(percepts);
     }
 
-    private static Percept role(String name, boolean explorer) {
+    private static Percept role(String name) {
         List<Parameter> actions = new ArrayList<>();
         for (String action : List.of("move", "skip", "rotate", "adopt", "detach", "clear")) actions.add(new Identifier(action));
-        if (!name.equals("default")) actions.add(new Identifier("attach"));
-        if (!explorer && !name.equals("default")) {
+        if (!name.equals("default")) {
+            actions.add(new Identifier("attach"));
             actions.add(new Identifier("request"));
             actions.add(new Identifier("submit"));
         }
-        return new Percept("role", new Identifier(name), new Numeral(explorer ? 7 : 5),
-                new ParameterList(actions), explorer ? new ParameterList(new Numeral(3), new Numeral(0))
-                        : new ParameterList(new Numeral(1)), new Numeral(0.3), new Numeral(1));
+        ParameterList speed = name.equals("worker")
+                ? new ParameterList(new Numeral(2), new Numeral(1), new Numeral(1), new Numeral(0))
+                : new ParameterList(new Numeral(1));
+        return new Percept("role", new Identifier(name), new Numeral(5),
+                new ParameterList(actions), speed, new Numeral(0.3), new Numeral(1));
     }
 
     private static Percept zone(String name, int x, int y) { return new Percept(name, new Numeral(x), new Numeral(y)); }
@@ -203,7 +204,7 @@ public final class MukkiAgentTest {
         }
         Action turn(long id, int step, String role, String lastAction, String result, List<String> params, Percept... extra) {
             List<Percept> current = new ArrayList<>(List.of(new Percept("simStart"),
-                    MukkiAgentTest.role("default", false), MukkiAgentTest.role("explorer", true),
+                    MukkiAgentTest.role("default"), MukkiAgentTest.role("worker"),
                     new Percept("actionID", new Numeral(id)), new Percept("step", new Numeral(step)),
                     new Percept("role", new Identifier(role)), new Percept("score", new Numeral(0)),
                     new Percept("energy", new Numeral(100)), new Percept("deactivated", new Identifier("false")),

@@ -3,9 +3,9 @@
     {
       "count": 10,
       "start-index": 1,
-      "agent-prefix": "Mukki",
-      "entity-prefix": "connectionMukki",
-      "team": "MukkiGames",
+      "agent-prefix": "MG",
+      "entity-prefix": "connectionMG",
+      "team": "MG",
       "class": "MukkiAgent"
     }
   ]

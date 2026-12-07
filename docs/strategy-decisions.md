@@ -73,17 +73,16 @@ The completion check is concrete: all configured agents connect, the team record
 
 ACTUAL DESIGN DECISIONS FOR NOW:
 
-Implementation: all MukkiAgents seek a role zone and adopt **explorer**, overriding
-the worker/digger staffing suggestion below for now. Each agent keeps its own
+Implementation: all MukkiAgents seek a role zone and adopt **worker** only,
+overriding the worker/digger staffing suggestion below. Each agent keeps its own
 map, confirms successful one-cell movement, uses bounded A* with a Manhattan
 heuristic, prefers unvisited cells, sidesteps repeated blockage, and escapes
 clear-event markers. Deactivated agents skip. Only basic per-step logs are added.
 
-Each explorer independently attempts the one-block
-request/confirm/attach/goal/rotate/submit loop, relying on the reported explorer
-bug rather than filtering delivery actions by the advertised role capabilities
-or loaded speed. Multiple agents may select the same repeatable task. Shared
-task claims are disabled; no helper or worker role is used.
+Each worker independently attempts the one-block
+request/confirm/attach/goal/rotate/submit loop, confirming progress from server
+action results. Multiple agents may select the same repeatable task. Shared
+task claims are disabled; no helper roles are used.
 Cooperation, norm handling, task cancellation, and inventory reconstruction
 after deactivation are deferred. No server role settings are changed.
 

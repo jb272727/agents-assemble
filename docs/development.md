@@ -61,7 +61,7 @@ The same Java commands work on Ubuntu.
 
 - `javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java` is our
   editable agent. `step()` answers each action request once. The strategy seeks
-  a role zone, adopts `explorer`, and independently attempts one-block deliveries.
+  a role zone, adopts `worker`, and independently attempts one-block deliveries.
 - `Observation.java` reads the current EIS snapshot. `LocalMap.java` keeps each
   agent's private map and runs bounded A* over one-cell moves and block rotations.
 - `getPercepts()` exposes the current observations. Persistent map and task
@@ -74,14 +74,12 @@ The same Java commands work on Ubuntu.
   port, and connection credentials. The legacy scenario key `assemble2020` is
   also used by the official 2022 starter configuration.
 
-Every MukkiAgent currently targets `explorer` via `PREFERRED_ROLE` in
-`MukkiAgent.java`. Each explorer selects its own one-block task, requests and
+Every MukkiAgent targets only `worker` via `PREFERRED_ROLE` in
+`MukkiAgent.java`. Each worker selects its own one-block task, requests and
 confirms a block, attaches and confirms ownership, navigates to a goal, rotates
 to the required offset, and submits. Agents may attempt the same repeatable task;
-there are no shared task claims or helper agents. This policy relies on the
-reported explorer bug: delivery actions are attempted regardless of the role's
-advertised action list or loaded speed, and progress follows actual server
-results. Server role definitions are unchanged.
+there are no shared task claims or helper agents. Progress follows actual
+server action results. Server role definitions are unchanged.
 
 Agents avoid occupied cells, escape clear-event markers, and clear adjacent
 obstacles only when trapped and energy permits. Norm compliance, task
@@ -100,7 +98,7 @@ build. On Ubuntu, build with `sh ./mvnw package`, then run:
 
 ```sh
 java -cp 'javaagents/target/test-classes:javaagents/target/javaagents-2022-1.1-jar-with-dependencies.jar' massim.javaagents.agents.MukkiAgentTest
-java -cp 'javaagents/target/test-classes:javaagents/target/javaagents-2022-1.1-jar-with-dependencies.jar' massim.javaagents.IndependentExplorerTest
+java -cp 'javaagents/target/test-classes:javaagents/target/javaagents-2022-1.1-jar-with-dependencies.jar' massim.javaagents.IndependentWorkerTest
 ```
 
 ## Preliminary competition server
@@ -151,6 +149,19 @@ your 10 agents.
 See [Running MukkiAgent through Guacamole](preliminary-server.md) for the
 10-agent `MukkiGames` configuration, Ubuntu transfer, and launch instructions.
 `MukkiAgents` connects to `debcse431-comp`; `MukkiLocal` connects to localhost.
+
+On Debian or Ubuntu, use the launcher from any working directory:
+
+```sh
+sh /path/to/agents-assemble/runMukki.sh
+```
+
+It builds the current source with the Maven wrapper, then starts the 10-agent
+competition profile. Use `--skip-build` to run the existing JAR or `--build-only`
+to compile without connecting. `--config MukkiLocal` selects the local profile;
+start a compatible local simulation server separately. This launcher leaves
+match start to the competition server. The existing `runMukki.ps1` starts a
+local simulation server and uses the already-built agent JAR.
 
 ## Source provenance
 

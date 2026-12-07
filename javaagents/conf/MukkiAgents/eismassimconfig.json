@@ -9,8 +9,8 @@
   "entities": [],
   "multi-entities": [
     {
-      "name-prefix": "connectionMukki",
-      "username-prefix": "aMukkiGames",
+      "name-prefix": "connectionMG",
+      "username-prefix": "agentMG",
       "password": "1",
       "print-iilang": false,
       "print-json": false,

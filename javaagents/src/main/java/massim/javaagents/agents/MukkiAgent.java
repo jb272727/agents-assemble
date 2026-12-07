@@ -17,9 +17,9 @@ import massim.javaagents.agents.LocalMap.Direction;
 import massim.javaagents.agents.LocalMap.Point;
 import massim.javaagents.agents.LocalMap.Route;
 
-/** Each explorer independently collects and delivers blocks for one-block tasks. */
+/** Each worker independently collects and delivers blocks for one-block tasks. */
 public class MukkiAgent extends Agent {
-    // Attempt solo delivery as explorer, relying on action results rather than advertised capabilities.
+    // All agents adopt worker and attempt independent one-block deliveries.
     private static final String PREFERRED_ROLE = "worker";
     private static final long PLANNING_BUDGET_NANOS = 35_000_000;
     private static final int MIN_CLEAR_ENERGY = 10;
