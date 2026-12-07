@@ -7,9 +7,12 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 
 import eis.iilang.Action;
 import eis.iilang.Identifier;
+import eis.iilang.Function;
 import eis.iilang.Numeral;
 import eis.iilang.Percept;
 import massim.javaagents.MailService;
@@ -23,6 +26,9 @@ public class MukkiAgent extends Agent {
     private static final String PREFERRED_ROLE = "worker";
     private static final long PLANNING_BUDGET_NANOS = 35_000_000;
     private static final int MIN_CLEAR_ENERGY = 10;
+
+    private final Map<String, Point> agentOffsets = new HashMap<>();
+    private final Map<String, Point> teammatePositions = new HashMap<>();
 
     private enum State { SEEK_ROLE, EXPLORE, GET_BLOCK, GO_TO_GOAL, ORIENT, SUBMIT }
     private record Attempt(Observation.Task task, Point dispenser, Point pickup, int distance) {}
@@ -44,6 +50,7 @@ public class MukkiAgent extends Agent {
 
     public MukkiAgent(String name, MailService mailbox) {
         super(name, mailbox);
+        agentOffsets.put(getName(), Point.ZERO);
         int index = initialHeading(name);
         heading = Direction.values()[index];
         map.setHeading(heading);
@@ -74,7 +81,20 @@ public class MukkiAgent extends Agent {
 
     @Override
     public void handleMessage(Percept message, String sender) {
-        // No map sharing, role coordination, or partner protocol in this strategy.
+        if (message.getName().equals("position")) {
+            List<eis.iilang.Parameter> params = message.getParameters();
+
+            if (params.size() != 2
+                    || !(params.get(0) instanceof Numeral)
+                    || !(params.get(1) instanceof Numeral)) {
+                return;
+            }
+
+            int x = ((Numeral) params.get(0)).getValue().intValue();
+            int y = ((Numeral) params.get(1)).getValue().intValue();
+
+            teammatePositions.put(sender, new Point(x, y));
+        }
     }
 
     @Override
@@ -96,6 +116,9 @@ public class MukkiAgent extends Agent {
         reconcile(observation);
         lastId = observation.actionId;
         lastStep = observation.step;
+
+        broadcastPosition();
+
         map.observe(observation, position, carriedBlock);
         planningDeadline = System.nanoTime() + PLANNING_BUDGET_NANOS;
 
@@ -106,6 +129,16 @@ public class MukkiAgent extends Agent {
                 + " last=" + observation.lastAction + "/" + observation.lastResult
                 + " score=" + observation.score + (attempt == null ? "" : " task=" + attempt.task.name()));
         return action;
+    }
+
+    private void broadcastPosition() {
+        Percept message = new Percept(
+                "position",
+                new Numeral(position.x()),
+                new Numeral(position.y())
+        );
+
+        broadcast(message, getName());
     }
 
     private void reset() {
@@ -119,6 +152,9 @@ public class MukkiAgent extends Agent {
         lastStep = -1;
         blockedSteps = 0;
         active = false;
+        teammatePositions.clear();
+        agentOffsets.clear();
+        agentOffsets.put(getName(), Point.ZERO);
     }
 
     /** Only a confirmed result for our previous action may change the local pose. */

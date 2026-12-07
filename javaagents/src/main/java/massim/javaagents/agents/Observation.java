@@ -1,6 +1,7 @@
 package massim.javaagents.agents;
 
 import eis.iilang.*;
+import massim.javaagents.agents.LocalMap.Point;
 
 import java.util.*;
 
@@ -101,5 +102,9 @@ final class Observation {
 
     static String value(Parameter parameter) {
         return parameter instanceof Identifier id ? id.getValue() : parameter.toString();
+    }
+
+    List<Thing> entities() {
+        return things.stream().filter(t -> t.type().equals("entity")).toList();
     }
 }
