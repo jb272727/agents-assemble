@@ -136,3 +136,32 @@ after deactivation are deferred. No server role settings are changed.
 | 3 or more | **0 cells** | **1 cell** |
 
 bv
+
+Across the three editions of the Agents Assemble scenario in the Multi-Agent Programming Contest (https://www.google.com/search?kgmid=%2Fm%2F0gg6vrn&q=Look+at+the+winning+teams.+What+did+they+do%3F+multi-agent+programming+contest) (2019, 2020/21, and 2022), top-performing teams like LFC / MLFC (University of Liverpool), MMD (ELTE Hungary, 2022 champions), and Blup relied on shared spatial awareness, dynamic assembly lines, and aggressive disruption rather than static role splits. [1] (https://www.researchgate.net/publication/408797185_Optimization-Based_Agents_in_the_16th_Multi-agent_Programming_Contest), [2] (https://cdn-cms.f-static.net/uploads/4661384/normal_61b17e28bb5c9.pdf), [3] (https://research.lancaster-university.uk/en/publications/mlfc-from-10-to-50-planners-in-the-multi-agent-programming-contes/), [4] (https://multiagentcontest.org/)
+
+1. Dynamic Map Merging & Coordinate Alignment
+
+• No Global Coordinates at Spawn. Every agent starts at its own relative (0, 0) with only a local vision radius. [1] (https://livrepository.liverpool.ac.uk/3089755/), [2] (https://cdn-cms.f-static.net/uploads/4661384/normal_61b17e28bb5c9.pdf)
+• Pairwise Map Merging. When two teammates spot each other within vision range, they calculate the coordinate offset between their local grids and merge their explored maps into a shared team coordinate system. [1] (https://research.lancaster-university.uk/en/publications/mlfc-from-10-to-50-planners-in-the-multi-agent-programming-contes/), [2] (https://cdn-cms.f-static.net/uploads/4661384/normal_61b17e28bb5c9.pdf)
+• Map Size Detection. Top teams like MLFC implemented cartography protocols that watched for wrap-around landmarks (identical dispenser or goal clusters appearing at regular intervals) to deduce the exact width and height of the grid early in the match. [1] (https://research.lancaster-university.uk/en/publications/mlfc-from-10-to-50-planners-in-the-multi-agent-programming-contes/)
+
+2. Decentralized "Master–Helper" Assembly Pipelines
+
+• Dynamic Group Formation. Instead of hardcoding permanent roles, winning teams dynamically formed small ad-hoc squads whenever a high-value 3- or 4-block task appeared. [1] (https://research.lancaster-university.uk/en/publications/mlfc-from-10-to-50-planners-in-the-multi-agent-programming-contes/)
+• Master Builder & Couriers. One agent closest to a goal zone acted as the Master (responsible for holding the base block, orienting the structure, and calling submit), while 2 or 3 nearby teammates acted as Helpers that fetched specific block types from dispensers, delivered them to the Master's rendezvous point, executed a synchronized connect, and immediately called detach to go fetch the next piece. [1] (https://research.lancaster-university.uk/en/publications/mlfc-from-10-to-50-planners-in-the-multi-agent-programming-contes/)
+• Fallback to Solo Farming. Whenever agents were isolated—or before teammates merged their maps—they defaulted to solo 1-block tasks (just like your current codebase) so no turns were wasted.
+
+3. Automated Planning & Plan Caching
+
+• Search-Based Pathing. Teams like LFC paired a multi-agent framework (such as JaCaMo) with classical automated planners (such as Fast Downward) or joint optimization solvers (like Blup (https://www.google.com/search?kgmid=%2Fg%2F11thd5jn5n&q=Look+at+the+winning+teams.+What+did+they+do%3F+blup)) to plan joint movement and 90-degree rotations around obstacles.
+• Plan Caching. Because planning 10 to 50 agents within a strict millisecond budget (like your 35_000_000 nanosecond limit) causes timeouts, winning teams cached computed paths between dispensers and goal zones and only replanned when dynamic clear events or enemy agents blocked the path. [1] (https://ui.adsabs.harvard.edu/abs/arXiv:2006.02736), [2] (https://www.researchgate.net/publication/408797185_Optimization-Based_Agents_in_the_16th_Multi-agent_Programming_Contest), [3] (https://research.lancaster-university.uk/en/publications/mlfc-from-10-to-50-planners-in-the-multi-agent-programming-contes/)
+
+4. Dedicated "Bullies" & Goal-Zone Disruption
+
+• Offensive Sabotage. Winning teams explicitly assigned a small subset of agents—often called "bullies" by MLFC—to camp enemy goal zones and dispensers rather than build blocks.
+• How Bullies Won Matches. Bullies used the clear action to destroy blocks attached to opposing agents right before they could submit, physically blocked narrow corridors, and forced enemy builders into deadlocks. Because multi-block tasks require exact synchronization, disrupting just one helper agent frequently caused the opposing team to miss the task's deadline. [1] (https://research.lancaster-university.uk/en/publications/mlfc-from-10-to-50-planners-in-the-multi-agent-programming-contes/), [2] (https://cdn-cms.f-static.net/uploads/4661384/normal_61b17e28bb5c9.pdf)
+
+5. Fast Dispenser Clearing & Tunneling
+
+• Dynamic Role Switching. Rather than keeping dedicated diggers the whole game, agents temporarily adopted high-clear roles only when terrain blocked a dispenser or a direct route to a goal zone, then switched back to worker roles to maximize block throughput.
+Which of these winning mechanics would you like to add to your Java agent first: multi-agent map merging, a 2-agent connect protocol, or goal-zone disruption (clear)?
