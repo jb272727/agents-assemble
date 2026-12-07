@@ -28,6 +28,12 @@ public final class MukkiAgentTest {
             Action action = h.turn(0, 0, "worker", "", "", List.of());
             expect(action, "move", directions[i]);
         }
+        // The competition profile names all ten workers MG1 through MG10.
+        // A historical local name must not silently enable an explorer experiment.
+        for (String name : List.of("MG1", "MG2", "MG3", "MG4", "MG5", "MG6", "MG7", "MG8", "MG9", "MG10", "Mukki9")) {
+            Harness h = new Harness(name);
+            expect(h.turn(0, 0, "default", "", "", List.of(), zone("roleZone", 0, 0)), "adopt", "worker");
+        }
     }
 
     private static void adoptionAndRequestIds() {
