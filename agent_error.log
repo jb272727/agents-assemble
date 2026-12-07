@@ -1,5 +1,6 @@
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -7,8 +8,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -16,8 +18,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -25,8 +28,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -34,8 +38,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -43,8 +48,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -52,8 +58,17 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -61,8 +76,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -70,8 +86,33 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -79,8 +120,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -88,8 +130,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -97,8 +140,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -106,8 +150,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -115,8 +160,13 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -124,8 +174,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -133,8 +184,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -142,8 +194,13 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -151,8 +208,13 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -160,8 +222,13 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -169,8 +236,13 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -178,8 +250,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -187,8 +260,13 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -196,8 +274,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -205,8 +284,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -214,8 +294,9 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -223,8 +304,10 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.ensureOpenAndConnected(NioSocketImpl.java:163)
+	at java.base/sun.nio.ch.NioSocketImpl.beginRead(NioSocketImpl.java:226)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:294)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -232,8 +315,13 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -241,8 +329,13 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -250,8 +343,17 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
+	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:243)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:323)
 	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
 	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
 	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
@@ -259,192 +361,15 @@ java.net.SocketException: Connection reset
 	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
-	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1093)
-	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:429)
+java.io.IOException
+	at massim.eismassim.ConnectedEntity.receiveMessage(ConnectedEntity.java:430)
 	at massim.eismassim.ConnectedEntity.lambda$run$0(ConnectedEntity.java:153)
 	at java.base/java.lang.Thread.run(Thread.java:1583)

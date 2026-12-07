@@ -5,13 +5,12 @@ import massim.javaagents.agents.LocalMap.Point;
 
 import java.util.*;
 
-import static massim.javaagents.agents.LocalMap.Point;
-
 /** The current EIS snapshot; role definitions and the current role have different arities. */
 final class Observation {
     record RoleInfo(int vision, Set<String> actions) {}
     record Thing(Point position, String type, String details) {}
     record Task(String name, int deadline, Point offset, String blockType) {}
+    record SurveyResult(String name, String role, int energy) {}
 
     long actionId = -1;
     int step = -1;
@@ -24,6 +23,7 @@ final class Observation {
     String lastResult = "";
     List<String> lastParams = List.of();
     final Map<String, RoleInfo> roles = new HashMap<>();
+    final List<SurveyResult> surveyResults = new ArrayList<>();
     final List<Thing> things = new ArrayList<>();
     final List<Task> tasks = new ArrayList<>();
     final Set<Point> attached = new HashSet<>();
