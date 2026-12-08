@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "fixedMatches": 36,
+  "policyMatches": 8,
+  "seeds": [
+    17
+  ],
+  "totalEngineActions": 352000,
+  "bankCollections": 31,
+  "bankCollectionMatches": 10,
+  "friendlyDeniedCollections": 0,
+  "friendlyFailedMovesIntoTurtle": 0,
+  "sharedTurtleAttachmentTurns": 0,
+  "ownPositionErrors": 0,
+  "peerPositionErrors": 0,
+  "activeTurtleTurns": 17227,
+  "policyPeakByProfile": {
+    "scarce": 2,
+    "plentiful": 2
+  },
+  "errors": [],
+  "limits": "One seed and 400 steps; direct interference counters and controlled latency tests do not establish zero total travel cost in every map or queue condition."
+}

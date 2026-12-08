@@ -1,0 +1,6 @@
+policy,cap,matches,pairedMatches,marginMean,marginChangeMean,ourScoreChangeMean,opponentScoreChangeMean,betterThanZero,sameAsZero,worseThanZero,marginChangeBySeed,wins,draws,peakActive,meanActive,oursBankCollections,oursDeniedCollectionActionsByTurtle,oursFailedMovesIntoTurtle,oursSharedTurtleAttachmentTurns,oursOwnPositionErrors,oursMapPositionErrors,promotions,releases,resumedScoring,retainedBankBlocks,agentsReachedGuard,guardTurns,rotationsNearEnemy,noPromotionControlMismatch,capViolationMatches
+prepared-selective,0,8,8,60,0,0,0,0,8,0,{'17': 0},5,0,0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+prepared-selective,1,8,8,70,10,21.25,11.25,3,3,2,{'17': 10},5,0,1,0.21125,1,0,0,0,0,0,25,24,24,0,14,241,24,0,0
+prepared-selective,2,8,8,77.5,17.5,11.25,-6.25,4,3,1,{'17': 17.5},5,0,2,0.179375,1,0,0,0,0,0,25,25,25,0,12,181,15,0,0
+prepared-selective,3,8,8,77.5,17.5,11.25,-6.25,4,3,1,{'17': 17.5},5,0,2,0.179375,1,0,0,0,0,0,25,25,25,0,12,181,15,0,0
+prepared-selective,4,8,8,77.5,17.5,11.25,-6.25,4,3,1,{'17': 17.5},5,0,2,0.179375,1,0,0,0,0,0,25,25,25,0,12,181,15,0,0

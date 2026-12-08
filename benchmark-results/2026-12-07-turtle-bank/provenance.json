@@ -1,0 +1,34 @@
+{
+    "date":  "2026-12-07",
+    "snapshots":  [
+                      {
+                          "sha256":  "C810591596C5EA29353C9CB9554EF16DC55CFD8AD4BF8EB5BDEEC5059F568F10",
+                          "path":  "snapshot/javaagents.jar"
+                      },
+                      {
+                          "sha256":  "4EC4DCB8EB357F44DBC4ED1FA883E569BE6410FF625F52E6C44F55ADB33B2C72",
+                          "path":  "snapshot/source.zip"
+                      },
+                      {
+                          "sha256":  "1F450A2EAB3DC8327913D53320D310BD0CF8490FE4C1A50F9CE6B264B3BD955F",
+                          "path":  "snapshot/test-classes.zip"
+                      },
+                      {
+                          "sha256":  "963D5C8BB6CB4340D05C55E04AF58EE2A2E7C889FF87586E6CBB9739627FF6DF",
+                          "path":  "snapshot/strategy-checks.log"
+                      },
+                      {
+                          "sha256":  "91940F457FF5BF55D2B0717F3494B514657724CD7250FAAD0C051DAAEBA509BF",
+                          "path":  "fixed-match-details.zip"
+                      },
+                      {
+                          "sha256":  "871F7142B1B0A90CCDABDFD72D4BE7957C75A2FC36102C10A92C92AB77FC10CB",
+                          "path":  "policy-match-details.zip"
+                      },
+                      {
+                          "sha256":  "DC242963BB01D76C9F9F9A79694338FE96C75C3BAE743FCD308E889F3A71E4DA",
+                          "path":  "validation.json"
+                      }
+                  ],
+    "agentsCommit":  "8c3076ee1f82a1f03513bd705dd87e814079b62a"
+}

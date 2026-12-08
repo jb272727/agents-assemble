@@ -7,13 +7,18 @@ import static massim.javaagents.agents.LocalMap.*;
 
 /** Solo three-block decoy: briefly expose D only while the complete return footprint is safe. */
 public final class TurtleAntic2 extends TurtleAnt {
+    private Point baitHome;
     public TurtleAntic2(String name, MailService mailbox) {
         super(name, mailbox, 3);
     }
+    TurtleAntic2(String name, MailService mailbox, Agent owner) { super(name, mailbox, 3, owner); }
+    @Override protected boolean needsSafeReturn() { return baitHome != null; }
+    @Override protected void resetGuard() { baitHome = null; }
 
     @Override protected Action guard(Observation observation, LocalMap map, Point position,
                                      Point dispenser, Set<Point> armor) {
         if (map.sameTile(position, dispenser)) {
+            baitHome = null;
             Action reaction = TurtleAnticGuard.react(observation, map, position, armor);
             if (!reaction.getName().equals("skip")) return reaction;
 
@@ -28,6 +33,7 @@ public final class TurtleAntic2 extends TurtleAnt {
             // An agent can move after our departure AND before our next return action.
             if (reachable(observation, armor, difference(home, away), 2, map.topology())
                     || reachable(observation, armor, difference(away, home), 1, map.topology())) return new Action("skip");
+            baitHome = dispenser;
             return Direction.toward(retreat).move();
         }
 

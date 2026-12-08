@@ -11,6 +11,8 @@ public final class MapTeamTest {
         isolatedAgentsAndUniqueEncounter();
         transitiveTeamMerging();
         ambiguityAndIncompleteRoster();
+        varyingRosterRounds();
+        batchedMapSharing();
         differentVisionRanges();
         simulationLifecycleAndStaleMessages();
         capabilitiesAndIdentityChanges();
@@ -20,6 +22,41 @@ public final class MapTeamTest {
         contradictoryLoopRevalidates();
         mapFreshnessAndFootprints();
         System.out.println("Map discovery, team boundaries, merging, lifecycle, freshness, and wrapping checks passed.");
+    }
+
+    private static void batchedMapSharing() throws Exception {
+        World world = new World();
+        Probe a = world.add("BatchA", "a", Point.ZERO), b = world.add("BatchB", "b", new Point(2, 0));
+        world.dispensers.put(new Point(6, 0), "b0");
+        world.mail.maps().beginBatch();
+        try { world.turn(0); } finally { world.mail.maps().endBatch(); }
+        check(a.mapTeamMembers().size() == 2 && a.map.dispensers("b0").contains(new Point(6, 0)),
+                "Batched preparation must finish discovery and translated map sharing before actions");
+        b.position = new Point(1, 0); world.dispensers.put(new Point(7, 0), "b1");
+        world.mail.maps().beginBatch();
+        try { b.publish(world.view(b, 1)); } finally { world.mail.maps().endBatch(); }
+        check(a.map.dispensers("b1").contains(new Point(7, 0)), "Existing groups still share partial batches when another participant has no update");
+    }
+
+    private static void varyingRosterRounds() throws Exception {
+        World world = new World();
+        world.mail.maps().allowVaryingRoster("configured-Blue");
+        for (int i = 0; i < 40; i++) world.add("Roster" + i, "server-" + i,
+                new Point(i == 1 ? 2 : i * 20, 0));
+        MapSyncManager.Location previous = null;
+        for (int count : new int[]{10, 40, 10}) {
+            world.agents.forEach(Agent::endMapSimulation);
+            world.activeCount = count;
+            world.activeAgents().forEach(Agent::beginMapSimulation);
+            Probe first = world.agents.get(0);
+            for (int i = 0; i < count - 1; i++) world.agents.get(i).publish(world.view(world.agents.get(i), 0));
+            check(first.mapTeamMembers().size() == 1, "A missing active participant must defer discovery, including automatic rosters");
+            Probe last = world.agents.get(count - 1); last.publish(world.view(last, 0));
+            check(first.mapTeamMembers().equals(Set.of("Roster0", "Roster1")), "Complete current roster must align despite unused connection capacity");
+            if (previous != null) check(first.localLocation(previous, 100).isEmpty(), "Changing match rosters must invalidate old locations");
+            previous = first.mapLocation(Point.ZERO).orElseThrow();
+            if (count < 40) check(!world.mail.sameTeam("Roster0", "Roster39"), "An inactive connection is not an available teammate");
+        }
     }
 
     private static void isolatedAgentsAndUniqueEncounter() throws Exception {
@@ -260,6 +297,8 @@ public final class MapTeamTest {
         final List<Probe> agents = new ArrayList<>();
         final Map<Point, String> dispensers = new HashMap<>();
         MapTopology topology = MapTopology.UNKNOWN;
+        int activeCount = Integer.MAX_VALUE;
+        List<Probe> activeAgents() { return agents.subList(0, Math.min(activeCount, agents.size())); }
         Probe add(String name, String entity, Point origin) throws Exception { return add(name, entity, origin, "Blue"); }
         Probe add(String name, String entity, Point origin, String faction) throws Exception {
             Probe probe = new Probe(name, entity, faction, origin, mail);
@@ -267,16 +306,16 @@ public final class MapTeamTest {
             agents.add(probe); probe.beginMapSimulation();
             return probe;
         }
-        void turn(int step) { for (Probe probe : agents) probe.publish(view(probe, step)); }
+        void turn(int step) { for (Probe probe : activeAgents()) probe.publish(view(probe, step)); }
         Observation view(Probe probe, int step) {
             List<Percept> percepts = new ArrayList<>();
             percepts.add(new Percept("name", new Identifier(probe.entity)));
             percepts.add(new Percept("team", new Identifier(probe.faction)));
-            percepts.add(new Percept("teamSize", new Numeral(agents.stream().filter(p -> p.faction.equals(probe.faction)).count())));
+            percepts.add(new Percept("teamSize", new Numeral(activeAgents().stream().filter(p -> p.faction.equals(probe.faction)).count())));
             percepts.add(new Percept("step", new Numeral(step)));
             percepts.add(role(probe.vision)); percepts.add(new Percept("role", new Identifier("worker")));
             Point physical = probe.origin.add(probe.position);
-            for (Probe other : agents) {
+            for (Probe other : activeAgents()) {
                 Point relative = topology.relative(physical, other.origin.add(other.position));
                 if (relative.distance(Point.ZERO) <= probe.vision) percepts.add(thing(relative.x(), relative.y(), "entity", other.faction));
             }

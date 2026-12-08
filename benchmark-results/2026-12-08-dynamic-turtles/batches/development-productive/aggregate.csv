@@ -1,0 +1,6 @@
+policy,cap,matches,pairedMatches,marginMean,marginChangeMean,ourScoreChangeMean,opponentScoreChangeMean,betterThanZero,sameAsZero,worseThanZero,marginChangeBySeed,wins,draws,peakActive,meanActive,oursBankCollections,oursDeniedCollectionActionsByTurtle,oursFailedMovesIntoTurtle,oursSharedTurtleAttachmentTurns,oursOwnPositionErrors,oursMapPositionErrors,promotions,releases,resumedScoring,retainedBankBlocks,agentsReachedGuard,guardTurns,rotationsNearEnemy,noPromotionControlMismatch,capViolationMatches
+productive-opportunities,0,24,24,151.25,0,0,0,0,24,0,"{'29': 0, '59': 0, '83': 0}",18,2,0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+productive-opportunities,1,24,24,171.25,20,10.833333333333334,-9.166666666666666,3,20,1,"{'29': 26.25, '59': 33.75, '83': 0}",18,1,1,0.013229166666666667,0,0,0,0,0,0,7,7,7,0,4,33,1,0,0
+productive-opportunities,2,24,24,171.25,20,10.833333333333334,-9.166666666666666,3,20,1,"{'29': 26.25, '59': 33.75, '83': 0}",18,1,1,0.013229166666666667,0,0,0,0,0,0,7,7,7,0,4,33,1,0,0
+productive-opportunities,3,24,24,171.25,20,10.833333333333334,-9.166666666666666,3,20,1,"{'29': 26.25, '59': 33.75, '83': 0}",18,1,1,0.013229166666666667,0,0,0,0,0,0,7,7,7,0,4,33,1,0,0
+productive-opportunities,4,24,24,171.25,20,10.833333333333334,-9.166666666666666,3,20,1,"{'29': 26.25, '59': 33.75, '83': 0}",18,1,1,0.013229166666666667,0,0,0,0,0,0,7,7,7,0,4,33,1,0,0

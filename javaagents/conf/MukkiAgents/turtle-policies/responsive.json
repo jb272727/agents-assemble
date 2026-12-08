@@ -1,0 +1,15 @@
+{
+  "name": "responsive",
+  "enemy-observations": 1,
+  "traffic-age": 4,
+  "entry-distance": 6,
+  "max-setup-turns": 22,
+  "min-dwell-turns": 4,
+  "idle-turns": 4,
+  "bank-idle-turns": 10,
+  "reentry-cooldown": 16,
+  "protect-solo-turns": 12,
+  "min-alternative-distance": 0,
+  "assembly-first": true,
+  "reuse-constructor": true
+}

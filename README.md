@@ -46,6 +46,12 @@ Documentation
 [MukkiAgent strategy design decisions](docs/strategy-decisions.md) reviews strong
 2022 teams and tracks our architecture, scoring, coordination, and saboteur choices.
 
+[Final-match readiness](docs/final-match-readiness.md) preserves Prof. Heflin's
+complete email and records the variable-roster, live-profile and validation work.
+
+[Live turtle policy](docs/live-turtle-policy.md) documents the implemented
+match-dependent staffing, scorer reserves, hazard response and automatic rosters.
+
 [Turtle dispenser behaviors](docs/turtle-behaviors.md) explains the optional
 TurtleAnt, TurtleAntic, and TurtleAntic2 classes, safe solo baiting, configuration,
 and shell-block handoffs.

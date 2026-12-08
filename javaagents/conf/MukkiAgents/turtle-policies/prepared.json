@@ -1,0 +1,16 @@
+{
+  "name": "prepared",
+  "enemy-observations": 2,
+  "traffic-age": 6,
+  "entry-distance": 5,
+  "max-setup-turns": 15,
+  "min-dwell-turns": 6,
+  "idle-turns": 6,
+  "bank-idle-turns": 12,
+  "reentry-cooldown": 24,
+  "protect-solo-turns": 16,
+  "min-alternative-distance": 4,
+  "assembly-first": true,
+  "reuse-constructor": true,
+  "prepare-constructor": true
+}

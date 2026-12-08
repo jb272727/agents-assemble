@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-08",
+  "selectionRule": "Stock-aware development caps 1..4 tied at +29.1667 mean paired margin; actual staffing peaked at one. Select the lowest sufficient cap.",
+  "trainingOpponents": [
+    "self",
+    "adaptive"
+  ],
+  "trainingSeeds": [
+    17
+  ],
+  "validationSeeds": [
+    29,
+    43
+  ],
+  "validationOpponents": [
+    "self",
+    "adaptive",
+    "mmd"
+  ],
+  "selectedPolicy": "stock-aware-opportunities",
+  "selectedCap": 1,
+  "trainingMeanMarginChange": 42.5,
+  "settings": {
+    "dynamic": true,
+    "name": "stock-aware-opportunities",
+    "max-active": 1,
+    "min-dispenser-upper-bound": 9,
+    "search-nodes-per-turn": 12000,
+    "enemy-observations": 3,
+    "traffic-age": 8,
+    "entry-distance": 3,
+    "max-setup-turns": 13,
+    "min-dwell-turns": 4,
+    "idle-turns": 4,
+    "bank-idle-turns": 8,
+    "reentry-cooldown": 40,
+    "protect-solo-turns": 16,
+    "min-alternative-distance": 8,
+    "prioritize-scoring": true,
+    "clean-setup": true,
+    "activity-based-release": true,
+    "assembly-first": true,
+    "reuse-constructor": true,
+    "prepare-constructor": true,
+    "dispenser-upper-bound": 12,
+    "clear-adjacent-damage": 16,
+    "step-recharge": 1,
+    "reuse-bank-stock": true
+  },
+  "status": "Confirmed on frozen fresh seeds 211/223/239/251; cap 1 retained",
+  "validationMeanMarginByCap": {
+    "0": 0,
+    "1": 52.5,
+    "2": 19.5833333333,
+    "3": 5.4166666667,
+    "4": -19.1666666667
+  },
+  "selectedAfterValidation": true,
+  "confirmationSeeds": [
+    211,
+    223,
+    239,
+    251
+  ],
+  "confirmationRepeats": 1,
+  "confirmationSettings": {
+    "dynamic": true,
+    "name": "stock-aware-opportunities",
+    "max-active": 1,
+    "min-dispenser-upper-bound": 9,
+    "search-nodes-per-turn": 12000,
+    "enemy-observations": 3,
+    "traffic-age": 8,
+    "entry-distance": 3,
+    "max-setup-turns": 13,
+    "min-dwell-turns": 4,
+    "idle-turns": 4,
+    "bank-idle-turns": 8,
+    "reentry-cooldown": 40,
+    "protect-solo-turns": 16,
+    "min-alternative-distance": 8,
+    "prioritize-scoring": true,
+    "clean-setup": true,
+    "activity-based-release": true,
+    "assembly-first": true,
+    "reuse-constructor": true,
+    "prepare-constructor": true,
+    "dispenser-upper-bound": 12,
+    "clear-adjacent-damage": 16,
+    "step-recharge": 1,
+    "reuse-bank-stock": true
+  },
+  "originalPreparedSelection": {
+    "date": "2026-12-08",
+    "selectionRule": "Highest paired mean score-margin gain on seed 17; lower cap breaks exact ties.",
+    "trainingOpponents": [
+      "self",
+      "adaptive"
+    ],
+    "trainingSeeds": [
+      17
+    ],
+    "validationSeeds": [
+      29,
+      43
+    ],
+    "validationOpponents": [
+      "self",
+      "adaptive",
+      "mmd"
+    ],
+    "selectedPolicy": "prepared",
+    "selectedCap": 1,
+    "trainingMeanMarginChange": 42.5,
+    "settings": {
+      "name": "prepared",
+      "enemy-observations": 2,
+      "traffic-age": 6,
+      "entry-distance": 5,
+      "max-setup-turns": 15,
+      "min-dwell-turns": 6,
+      "idle-turns": 6,
+      "bank-idle-turns": 12,
+      "reentry-cooldown": 24,
+      "protect-solo-turns": 16,
+      "min-alternative-distance": 4,
+      "assembly-first": true,
+      "reuse-constructor": true,
+      "prepare-constructor": true
+    },
+    "status": "cap 1 selected before confirmation",
+    "validationMeanMarginByCap": {
+      "0": 0,
+      "1": 52.5,
+      "2": 19.5833333333,
+      "3": 5.4166666667,
+      "4": -19.1666666667
+    },
+    "selectedAfterValidation": true,
+    "confirmationSeeds": [
+      59,
+      71
+    ],
+    "confirmationRepeats": 2,
+    "confirmationSettings": {
+      "dynamic": true,
+      "name": "prepared",
+      "max-active": 1,
+      "search-nodes-per-turn": 12000,
+      "enemy-observations": 2,
+      "traffic-age": 6,
+      "entry-distance": 5,
+      "max-setup-turns": 15,
+      "min-dwell-turns": 6,
+      "idle-turns": 6,
+      "bank-idle-turns": 12,
+      "reentry-cooldown": 24,
+      "protect-solo-turns": 16,
+      "min-alternative-distance": 4,
+      "assembly-first": true,
+      "reuse-constructor": true,
+      "prepare-constructor": true,
+      "dispenser-upper-bound": 12,
+      "clear-adjacent-damage": 16,
+      "step-recharge": 1
+    }
+  },
+  "history": [
+    {
+      "batch": "validation-prepared",
+      "selectedCap": 1,
+      "meanGain": 52.5,
+      "status": "Selected before broad confirmation"
+    },
+    {
+      "batch": "confirmation-prepared-cap1",
+      "selectedCap": 1,
+      "meanGain": -8.958333333333334,
+      "status": "Rejected"
+    },
+    {
+      "batch": "confirmation-supply-aware",
+      "selectedCap": 1,
+      "meanGain": -55,
+      "status": "Rejected"
+    },
+    {
+      "batch": "development-productive",
+      "selectedCap": 1,
+      "gainByCap": {
+        "0": 0,
+        "1": 20,
+        "2": 20,
+        "3": 20,
+        "4": 20
+      },
+      "status": "Selected for fresh confirmation"
+    },
+    {
+      "batch": "confirmation-productive",
+      "selectedCap": 1,
+      "meanGain": -23.958333333333332,
+      "status": "Rejected"
+    },
+    {
+      "batch": "supplemental-productive",
+      "selectedCap": 1,
+      "meanGain": -3.75,
+      "combinedSixSeedLocalGain": -1.6666666666666667,
+      "status": "Rejected"
+    },
+    {
+      "batch": "development-stock",
+      "selectedCap": 1,
+      "gainByCap": {
+        "0": 0,
+        "1": 29.166666666666668,
+        "2": 29.166666666666668,
+        "3": 29.166666666666668,
+        "4": 29.166666666666668
+      },
+      "status": "Selected for fresh confirmation"
+    },
+    {
+      "batch": "confirmation-stock",
+      "selectedCap": 1,
+      "meanGain": 44.583333333333336,
+      "localMeanGain": 18.75,
+      "gainBySeed": {
+        "211": 21.666666666666668,
+        "223": 45,
+        "239": 80,
+        "251": 31.666666666666668
+      },
+      "status": "Passed precommitted retention rule; finite-sample result"
+    }
+  ],
+  "supplementalConfirmation": {
+    "seeds": [
+      139,
+      151,
+      167,
+      181
+    ],
+    "opponents": [
+      "self",
+      "adaptive"
+    ],
+    "profiles": [
+      "scarce",
+      "plentiful"
+    ],
+    "caps": [
+      0,
+      1
+    ],
+    "steps": 400,
+    "sides": [
+      "A",
+      "B"
+    ],
+    "plannedMatches": 64,
+    "policyChanged": false,
+    "reason": "MMD score variation occurs even in gated inactive controls. Evaluate all fresh local maps equally after averaging repetitions; retain raw MMD comparisons separately."
+  },
+  "freshConfirmationPlan": {
+    "seeds": [
+      211,
+      223,
+      239,
+      251
+    ],
+    "opponents": [
+      "self",
+      "adaptive",
+      "mmd"
+    ],
+    "profiles": [
+      "scarce",
+      "plentiful"
+    ],
+    "caps": [
+      0,
+      1
+    ],
+    "steps": 400,
+    "sides": [
+      "A",
+      "B"
+    ],
+    "repeats": 1,
+    "plannedMatches": 96,
+    "retentionRule": "Positive paired mean margin in both deterministic local subset and full raw mixed-opponent batch; all physical and control audits pass. MMD variation remains a stated limitation."
+  },
+  "confirmationMeanMarginGain": 44.583333333333336,
+  "freshLocalMeanMarginGain": 18.75,
+  "recommendedCap": 1
+}

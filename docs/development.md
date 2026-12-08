@@ -3,6 +3,12 @@
 The repository now builds the Java agents and their two supporting modules
 (`protocol` and `eismassim`). Run the supplied server and monitor JARs separately.
 
+The [final-match readiness assessment](final-match-readiness.md) preserves Prof.
+Heflin's complete email. Its 10–40-agent announcement is now handled by automatic
+connection/controller discovery and verified per-simulation active rosters.
+See [live turtle adaptation](live-turtle-policy.md) for implemented staffing,
+remaining-time, task-reserve and hazard rules and the smoke-test matrix.
+
 ## Requirements
 
 - A JDK version 17 or newer. Check with `java -version` and `javac -version`.
@@ -62,13 +68,17 @@ The same Java commands work on Ubuntu.
 Optional `TurtleAnt`, `TurtleAntic`, and `TurtleAntic2` behaviors are also registered with the
 scheduler. See [Turtle dispenser behaviors](turtle-behaviors.md) for selection,
 shared controller structure, shell-block handoffs, and regression checks.
-The authoritative `javaagents/conf/MukkiAgents/` lineup still uses ten workers.
+The authoritative `javaagents/conf/MukkiAgents/` lineup uses `count: -1` in both
+layers and resolves controllers from EIS's discovered entity names.
 
 - `javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java` is our
   editable agent. `step()` answers each action request once. The strategy seeks
-  a role zone, adopts `worker`, and independently attempts one-block deliveries.
+  a role zone, adopts `worker`, and scores solo or in temporary assembly squads.
 - `Observation.java` reads the current EIS snapshot. `LocalMap.java` keeps each
   agent's private map and runs bounded A* over one-cell moves and block rotations.
+- `AssemblyPlan.java` orders connected task requirements and searches pickup and
+  delivery poses. `AssemblyCoordinator.java` runs the per-worker builder/courier
+  protocol, leases, pickup reservations, and recovery.
 - `getPercepts()` exposes the current observations. Persistent map and task
   memory should live in fields on the agent.
 - `javaagents/src/main/java/massim/javaagents/Scheduler.java` registers
@@ -80,11 +90,12 @@ The authoritative `javaagents/conf/MukkiAgents/` lineup still uses ten workers.
   also used by the official 2022 starter configuration.
 
 Every MukkiAgent targets only `worker` via `PREFERRED_ROLE` in
-`MukkiAgent.java`. Each worker selects its own one-block task, requests and
-confirms a block, attaches and confirms ownership, navigates to a goal, rotates
-to the required offset, and submits. Agents may attempt the same repeatable task;
-there are no shared task claims or helper agents. Progress follows actual
-server action results. Server role definitions are unchanged.
+`MukkiAgent.java`. Isolated workers independently select one-block tasks, request
+and confirm blocks, attach and confirm ownership, navigate to a goal, rotate,
+and submit. In a verified map team, available workers can instead form a temporary
+builder/courier pair for a multi-block task. Tasks remain repeatable: commitments
+reserve agents, assembly sites, deliveries, and dispenser pickups, rather than
+locking a task name for the whole team. Progress follows actual server results.
 
 Workers and turtles also participate in [map-team discovery and sharing](map-teams.md).
 The scheduler prepares all updated snapshots before choosing actions. The mailbox
@@ -93,10 +104,50 @@ faction alone does not authorize coordination. Each behavior keeps its private
 pose and target coordinates, with explicit frame conversion for shared locations.
 
 Agents avoid occupied cells, escape clear-event markers, and clear adjacent
-obstacles only when trapped and energy permits. Norm compliance, task
-cancellation, inventory reconstruction after deactivation, and multi-agent
-assembly remain deferred according to the accepted strategy notes. Logs show
-step, state, role, local position, action, previous result, score, and task.
+obstacles only when trapped and energy permits. Disappeared or expired attempts
+release their blocks. Norm compliance and inventory reconstruction after
+deactivation remain deferred. Logs show step, state, role, local position, action,
+previous result, score, task, and assembly assignment/release events.
+
+### Multi-block assembly
+
+The task parser retains every required offset and type, deadline, and reward.
+Available workers advertise only inside their verified map team. A builder is
+elected by current goal proximity and name; recruitment also checks current
+positions, action capabilities, carrying state, energy, feasible routes, and the
+remaining deadline. Workers carrying a solo delivery are unavailable. All block
+types must have known sources before starting a squad.
+
+The builder fetches an adjacent base block, orients it, and takes its assigned
+goal cell. One active courier fetches the next block and takes a reserved standing
+pose beside an existing part of the structure. The builder announces a future
+connection turn; the courier acknowledges and holds position. Both use the
+partner's observed server entity name and their own local block coordinates in
+matching `connect` actions. A successful connect establishes ownership; visible
+attachments alone never do. The courier detaches, confirms the result, and reports
+release. The builder confirms that the peer is unloaded before advancing. A new
+delivery can reuse that courier or recruit another available worker.
+
+This repeats for larger connected shapes. The structure is assembled in the
+task's final orientation at the goal, so a worker need not move after acquiring
+three blocks. The builder checks every typed offset and current goal terrain
+before submitting. Disconnected or inaccessible shapes are skipped. This is a
+bounded assembly order and fresh route search, with no reusable route/plan cache.
+
+Offers, readiness, connection turns, releases, and locations carry simulation,
+sender-frame, step, and per-delivery tokens. Helpers hold one commitment at a
+time. Assembly sites use expiring spatial claims. A dispenser pickup is announced
+one turn before use, with oldest reservation/name ordering and a three-step
+expiry; solo workers use the same protocol. This prevents two friendly workers
+from simultaneously attaching the same newly requested block.
+
+Control messages have an eight-step lease, recruitment/connection checks use
+current or at most two-step-old peer observations, and eighteen turns without
+movement or assembly progress cancel the attempt. Failed actions retry without
+advancing confirmed state. Lost blocks, changed roles, hazards, deactivation,
+expired/disappeared tasks, missing helpers, and blocked rendezvous points release
+the squad and its attachments. Failed sites are avoided for thirty steps; workers
+can resume solo scoring or form another squad. A new simulation resets all state.
 
 Run the dependency-free regression checks in PowerShell:
 
@@ -108,6 +159,42 @@ Add `-FullMatch` to run a 400-step ten-worker engine match after the regression
 suites. It verifies every reported aligned peer position and inferred map period
 against the engine's hidden absolute positions/dimensions. Those absolute values
 are used only in the test harness; production agents do not receive them.
+
+`AssemblyEngineTest` uses the bundled server engine and real EIS conversions to
+check two-block scoring, reversed action ordering, injected action failures,
+three-block repeated-type tasks, a different final orientation, four blocks with
+three deliveries by one courier, conflicting/stale offers, blocked-site recovery,
+root loss, expiration during connection, unavailable helpers, and isolated solo
+scoring. It runs with the other regression suites by default. Use
+`-Dassembly.tests.verbose=true` with its Java main class to inspect action logs.
+
+To exercise larger tasks throughout a full ten-worker cave match, run:
+
+```powershell
+.\scripts\test-assembly-matches.ps1 -Seeds 17,42
+```
+
+This runs separate 400-step matches containing only three-block tasks and only
+four-block tasks. It overrides the task-size bounds in memory; competition/client
+profiles are not edited. Terrain generation, two concurrent tasks, task durations,
+random failures, moving goals, clear events, and norms use the preliminary match
+settings. `-Steps`, `-Sizes`, and `-Seeds` select other experiments, and `-SkipBuild`
+uses the current build. Runs are sequential so they do not compete for planning
+time. There is no network connection or live server change.
+
+Each run saves its effective match configuration, submission steps/sizes, task
+availability timeline, planning time, builder cancellation counts, and concise
+assembly events under `javaagents/target/assembly-matches/sizeN-seedS-stepsT/`.
+The engine score includes actions from the final turn. Spatial correctness checks
+still run against hidden engine truth; those coordinates are never supplied to
+the workers. These are scenario experiments, with completed submission counts
+reported directly, rather than a guarantee of a particular score on every seed.
+
+On December 7, 2026, the 400-step experiments completed six three-block tasks
+on seed 17 (540 points), six on seed 42 (540 points), five four-block tasks on
+seed 17 (800 points), and two on seed 42 (320 points). Larger tasks were available
+from step zero. Some assemblies were cancelled after helper failures, hazards,
+or competing site claims; throughput varied with the scenario.
 
 Maven compiles these check classes; the script explicitly runs them after the
 build. On Ubuntu, build with `sh ./mvnw package`, then run:
@@ -178,6 +265,122 @@ to compile without connecting. `--config MukkiLocal` selects the local profile;
 start a compatible local simulation server separately. This launcher leaves
 match start to the competition server. The existing `runMukki.ps1` starts a
 local simulation server and uses the already-built agent JAR.
+
+## Two-team turtle benchmark
+
+Run genuine ten-versus-ten matches in the supplied simulation engine:
+
+```powershell
+.\scripts\test-head-to-head.ps1 -MaxParallel 4
+```
+
+This compares zero, one, and two `TurtleAntic2` agents against current
+`MukkiAgent` workers, a benchmark-only adaptive solo scorer, and the published
+MMD competition implementation. Defaults cover seeds 17, 29, and 43; both A/B
+faction assignments; 1-3 and 8-12 dispensers per block type; and 400/800 steps:
+216 matches. The engine intentionally gives opposing agents corresponding
+starting positions, so the faction swap is an ordering check, not a geographic
+swap. Each team receives only its own observations and communication.
+
+Java 17+, git, and `uv` are needed for the full benchmark. Initial setup clones
+MMD at revision `f46e9d5eda5abbe75f9da73834dda50f17044a01` and creates a Python
+3.10 environment under ignored `javaagents/target/opponents/`. MMD uses its
+original scheduler and MASSim TCP clients; only the optional explanation GUI
+import is disabled. This external code is an opponent, not part of our deployed
+agent or its dependencies. The adaptive scorer avoids blocked sources for
+forty turns and changes solo jobs; it does not implement multi-block assembly.
+
+Results default to `javaagents/target/head-to-head/full/`: `report.html`,
+`runs.csv`, `aggregate.json`, source/binary hashes, and per-match configurations,
+initial engine states, submissions, score checkpoints, turtle metrics,
+map-position audit errors, and MMD output. Install `matplotlib` in the benchmark
+environment to include the optional static score-margin chart. Use `-Output`
+to select another directory, `-Resume` to continue missing matches, and
+`-Opponents`, `-Seeds`, `-Steps`, `-Profiles`, or `-Sides` to narrow a run.
+Use `-SkipBuild` only with already compiled current source. Preserve output
+outside `target/` before a clean build.
+
+The primary comparison is each lineup's change in score margin against its
+matching ten-scorer baseline. Paired runs verify identical initial engine
+states; subsequent tasks/events can diverge with action-dependent randomness.
+Wall-clock planning limits and MMD's threaded scheduling also prevent exact
+score reproduction. Failed actions into a turtle's footprint measure direct
+interference, not every causally wasted turn. Map-position discrepancies are
+recorded without altering agent decisions or aborting matches. Fixed-lineup
+benchmarks disable worker promotion so their zero/one/two allocations stay
+comparable; add `-PolicyStaffing -Turtles 0` to exercise the configured dynamic
+policy separately. The configured ten-worker roster enables dynamic banks by
+default through its `turtle-policy` block; its planning inputs must match the
+announced server profile.
+
+`TurtleBankEngineTest`, included in `test-strategy.ps1`, compares ready bank and
+bare-dispenser pickup latency in both planning orders. It also exercises failed
+detachment, cancellation/reclamation, competing customers, replenishment,
+assembly bank collection, dynamic promotion/retirement, and routed digger help.
+Queued-customer checks exercise two real workers receiving different shell blocks
+before the first refill, in both planning orders. Turtle checks also drain the
+whole shell before restoring it, preserve the original opening, skip depleted
+requests in favor of available stock, and recover from cancellation, deactivation
+and injected failures during deferred replenishment.
+`TurtleAgentTest` now replays the real-engine shared-attachment drag and checks
+pose correction, along with the ten-turn confirmed-rotation hold.
+
+Match summaries additionally record `oursBankCollections`,
+`oursSharedTurtleAttachmentTurns`, `oursOwnPositionErrors`, `maxActiveTurtles`,
+and `activeTurtleTurns`. `attachment-errors.json` records the first shared
+attachment observations with both actions and physical positions. A bank attach
+counts only when the engine reports success on a shell/donation tile. Neither
+zero failed collection actions nor bank occupancy alone demonstrates a time
+saving; keep the controlled latency checks and the match exposure counts.
+
+## Dynamic turtle tuning
+
+Compare maximum dynamic allocations independently of fixed turtle lineups:
+
+```powershell
+.\scripts\test-head-to-head.ps1 -PolicyStaffing -Turtles 0 -DynamicCaps 0,1,2,3,4 -PolicyFile javaagents/conf/MukkiAgents/turtle-policies/prepared.json -SearchNodesPerTurn 12000 -Opponents self,adaptive -Seeds 17 -Steps 400 -Profiles scarce,plentiful -Sides A,B -MaxParallel 8 -Output javaagents/target/dynamic-tuning/training
+```
+
+Each cap is permission to promote, not a quota. Cap zero retains the same
+scoring policy and role preparation. Each match records the exact policy JSON,
+cap, search allowance, promotion/release/scoring transitions, peak and average
+staffing, guard exposure, donations, and attachment/pose diagnostics. The report
+pairs each nonzero cap with zero using the same opponent, seed, profile, step
+count, faction, and repeat. Add `-Repeats 2` for repeated games and
+`-SkipBuild -Resume` to finish missing cases with the same tested build.
+
+The initial five profiles in `javaagents/conf/MukkiAgents/turtle-policies/` vary entry evidence,
+setup cost, idle/dwell time, cooldown, scoring protection, and constructor
+preparation. The seed-17 screen selected prepared/cap two; validation on 29/43
+with MMD added selected cap one. That gain failed confirmation on 59/71, and a
+plentiful-only refinement failed on 83/97. Preserve those failed refinements in
+reports. The subsequent productive-opportunities candidate protects all feasible
+scoring and friendly source intent, checks setup space, and uses opening pressure
+for retention. Its development sweep uses known seeds 29/59/83 and caps zero
+through four; confirmation on 113/127 and an additional local check on
+139/151/167/181 failed to establish an improvement. Stock-aware retirement then
+retains an existing block for a feasible solo job, with a new cap sweep on the
+known plentiful maps and frozen confirmation on 211/223/239/251. Keep phases
+separate. A fixed
+12,000-node search allowance reduces wall-clock noise; the adaptive benchmark
+uses the same work-budget mechanism. MMD's threaded planning remains variable.
+Admission estimates use a separate allowance so a declined promotion leaves
+ordinary scoring unchanged. No-promotion local controls must match zero-cap
+scores; the report audits that invariant along with effective caps, direct
+friendly interference, and physical ownership. `report-turtle-tuning.py` combines
+the phase reports while retaining unsuccessful settings and fresh-seed breakdowns.
+
+The retained stock-aware policy gained 44.58 raw mean margin in its 96-game
+confirmation and 18.75 in the local subset. Both means were positive on each
+fresh seed. The complete archive contains 916 games, including failed candidates;
+see [the final report](../benchmark-results/2026-12-08-dynamic-turtles/report.html).
+MMD's inactive controls also vary, so retain raw subgroup results and avoid
+attributing that scheduling noise to turtles.
+
+`PlanningBudgetTest` checks exhaustion, same-turn reuse, new-turn reset, shared
+assembly views, and isolated admission estimates. Bank checks also protect short
+scoring jobs, reject discovery-only activation, preserve the current constructor
+on retirement, wait for incoming requests, and recover from a vanished donation.
 
 ## Source provenance
 

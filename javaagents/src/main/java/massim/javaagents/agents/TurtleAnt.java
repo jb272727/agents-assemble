@@ -6,9 +6,9 @@ import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import static massim.javaagents.agents.LocalMap.*;
 
-/** Armor at the first known dispenser; donate requested shell blocks and rebuild after collection. */
+/** Armor at the first known dispenser; serve queued shell donations before replenishing. */
 public class TurtleAnt extends Agent {
-    private static final long PLANNING_BUDGET_NANOS = 35_000_000;
+    private static final long PLANNING_BUDGET_NANOS = Long.getLong("mukki.planningBudgetMillis", 35L) * 1_000_000;
     private static final Set<Point> SIDES = Set.of(Direction.N.offset, Direction.E.offset,
             Direction.S.offset, Direction.W.offset);
     private enum State { SEEK_ROLE, EXPLORE, PREPARE, COLLECT, OCCUPY, GUARD, RELEASE, WAIT_FOR_COLLECTION, REBUILD }
@@ -21,6 +21,8 @@ public class TurtleAnt extends Agent {
         final Point tile;
         final Set<Point> shell;
         boolean released;
+        boolean collected;
+        boolean cancelled;
         TurtleRebuildPlan rebuild;
         Handoff(BlockRequest request, Point tile, Set<Point> shell) {
             this.request = request;
@@ -31,7 +33,10 @@ public class TurtleAnt extends Agent {
 
     private final int armorSize;
     private final Direction heading;
-    private final LocalMap map = new LocalMap();
+    private LocalMap map = new LocalMap();
+    private final Agent owner;
+    private boolean dynamic;
+    private final PoseAnchor anchor = new PoseAnchor();
     private final Queue<Message> inbox = new ConcurrentLinkedQueue<>();
     private final Deque<BlockRequest> requests = new ArrayDeque<>();
     private final Map<RequestId, BlockReply> replies = new HashMap<>();
@@ -41,6 +46,8 @@ public class TurtleAnt extends Agent {
     private String blockType;
     private Point pickup;
     private Handoff handoff;
+    // Restore the most recent donation first, then the shell it was donated from.
+    private final Deque<Handoff> deferredHandoffs = new ArrayDeque<>();
     private State state = State.SEEK_ROLE;
     private Action previousAction;
     private long lastId = -1;
@@ -49,11 +56,27 @@ public class TurtleAnt extends Agent {
     private boolean startPending;
     private long deadline;
     private Observation prepared;
+    private int engagedUntil = -1;
+    private boolean defensiveRotation;
+    private int lastEnergy = -1;
+    private boolean engaged;
+    private boolean unsafe;
+    private boolean attacked;
+    private int observedDamage;
+    private boolean retarget;
+    private int firstReadyStep = -1, lastDonationStep = -1;
+    private int lastActivityStep = -1;
 
     public TurtleAnt(String name, MailService mailbox) { this(name, mailbox, 4); }
 
     protected TurtleAnt(String name, MailService mailbox, int armorSize) {
+        this(name, mailbox, armorSize, null);
+    }
+
+    protected TurtleAnt(String name, MailService mailbox, int armorSize, Agent owner) {
         super(name, mailbox);
+        this.owner = owner == null ? this : owner;
+        dynamic = owner != null;
         this.armorSize = armorSize;
         heading = Direction.values()[Math.floorMod(name.hashCode(), 4)];
         map.setHeading(heading);
@@ -63,7 +86,35 @@ public class TurtleAnt extends Agent {
     @Override public void handlePercept(Percept percept) {}
 
     @Override public void handleMessage(Percept message, String sender) {
-        if (isTeammate(sender)) inbox.add(new Message(message, sender, mapSimulation()));
+        if (owner.isTeammate(sender)) inbox.add(new Message(message, sender, owner.mapSimulation()));
+    }
+
+    void start(LocalMap shared, Point pose, Point target, String type) {
+        map = shared; position = pose; selectDispenser(target, type);
+    }
+    void dedicatedAllocation() { dynamic = false; }
+    Point bankPosition() { return position; }
+    Set<Point> bankArmor() { return armor; }
+    int firstReadyStep() { return firstReadyStep; }
+    int lastDonationStep() { return lastDonationStep; }
+    int lastActivityStep() { return lastActivityStep; }
+    boolean routineRelease(int step) {
+        return !unsafe && !attacked && !engaged && step > engagedUntil && handoff == null
+                && deferredHandoffs.isEmpty() && requests.isEmpty()
+                && inbox.stream().noneMatch(m -> m.percept.getName().equals("turtleRelease")
+                && owner.isTeammate(m.sender) && owner.mapSimulation().equals(m.simulation));
+    }
+    Action retire() { return retire(null); }
+    Action retire(Point keep) {
+        prepared = null;
+        Point side = Arrays.stream(Direction.values()).map(d -> d.offset)
+                .filter(p -> armor.contains(p) && !p.equals(keep)).findFirst().orElse(null);
+        if (side != null) {
+            previousAction = action("detach", Direction.toward(side).name);
+            return previousAction;
+        }
+        owner.turtles().remove(owner);
+        return null;
     }
 
     @Override public void setPercepts(List<Percept> added, List<Percept> removed) {
@@ -72,7 +123,7 @@ public class TurtleAnt extends Agent {
     }
 
     @Override public void prepareStep() {
-        Observation observation = new Observation(getPercepts());
+        Observation observation = new Observation(owner.getPercepts());
         if (observation.ended) {
             reset();
             return;
@@ -83,13 +134,24 @@ public class TurtleAnt extends Agent {
             startPending = false;
         }
         if (observation.actionId < 0 || observation.step < 0 || observation.actionId <= lastId) return;
-        if (!active) beginMapSimulation();
+        if (!active) owner.beginMapSimulation();
         active = true;
         reconcile(observation);
+        position = anchor.correct(observation, position, map.topology());
         lastId = observation.actionId;
         lastStep = observation.step;
         map.observeFootprint(observation, position, armor);
-        shareMap(observation, map, position, armor);
+        unsafe = observation.deactivated || map.markedFootprint(position, armor);
+        attacked = lastEnergy >= 0 && observation.energy < lastEnergy && !observation.lastAction.equals("clear");
+        if (attacked) observedDamage = Math.max(observedDamage, lastEnergy - observation.energy);
+        lastEnergy = observation.energy;
+        if (owner.turtles().policy().activityBasedRelease()) engaged = firstReadyStep >= 0
+                && dispenser != null && map.distance(position, dispenser) <= 1
+                && TurtleAnticGuard.threatened(observation, map, armor);
+        if (engaged || attacked) lastActivityStep = observation.step;
+        owner.shareMap(observation, map, position, armor);
+        owner.turtles().observe(owner, observation, map, position);
+        publishBank(observation);
         prepared = observation;
     }
 
@@ -98,24 +160,36 @@ public class TurtleAnt extends Agent {
         if (prepared == null) return null;
         Observation observation = prepared;
         prepared = null;
-        deadline = System.nanoTime() + PLANNING_BUDGET_NANOS;
+        deadline = observation.planningDeadline(PLANNING_BUDGET_NANOS);
         receiveMessages();
         requests.removeIf(request -> {
-            if (isTeammate(request.id.sender)) return false;
+            if (owner.isTeammate(request.id.sender)) return false;
             replies.put(request.id, new BlockReply(request, "cancelled"));
             return true;
         });
-        if (handoff != null && !isTeammate(handoff.request.id.sender)) {
-            replies.put(handoff.request.id, new BlockReply(handoff.request, "cancelled"));
-            handoff = null;
+        if (handoff != null && (!owner.isTeammate(handoff.request.id.sender)
+                || deferredHandoffs.stream().anyMatch(h -> !owner.isTeammate(h.request.id.sender)))) {
+            cancelHandoffs();
             pickup = null;
         }
+        if (dispenser != null && routineRelease(observation.step) && owner.turtles().banks(owner, observation.step).stream()
+                .anyMatch(b -> b.owner().compareTo(owner.getName()) < 0 && map.sameTile(b.target(), dispenser))) retarget = true;
+        if (retarget && !observation.deactivated && !map.markedFootprint(position, armor)) {
+            if (!armor.isEmpty()) { previousAction = action("detach", Direction.toward(armor.iterator().next()).name); prepared = null; return previousAction; }
+            owner.turtles().remove(owner); dispenser = pickup = null; blockType = null; retarget = false;
+        }
         if (dispenser == null) {
-            map.dispensers().stream().min(Comparator.comparingInt((Point p) -> map.distance(position, p))
+            map.dispensers().stream().sorted(Comparator.comparingDouble((Point p) ->
+                            map.distance(position, p) - owner.turtles().value(owner, observation, map, p))
                     .thenComparingInt(Point::x).thenComparingInt(Point::y))
+                    .filter(p -> owner.turtles().claim(owner, map, p, map.dispenserType(p), observation.step, dynamic)).findFirst()
                     .ifPresent(p -> selectDispenser(p, map.dispenserType(p)));
         }
         Action action = choose(observation);
+        if ((attacked || owner.turtles().hasDistress(owner)) && !observation.deactivated) action = respondToThreat(observation, action);
+        defensiveRotation = (state == State.GUARD || state == State.OCCUPY && needsSafeReturn())
+                && action.getName().equals("rotate") && enemyNear(observation);
+        publishBank(observation);
         previousAction = action;
         say("step=" + observation.step + " behavior=" + getClass().getSimpleName() + " state=" + state
                 + " position=" + position + " armor=" + armor.size() + " action=" + action.toProlog()
@@ -124,7 +198,10 @@ public class TurtleAnt extends Agent {
     }
 
     private void reset() {
-        endMapSimulation();
+        owner.endMapSimulation();
+        owner.turtles().remove(owner);
+        anchor.reset();
+        resetGuard();
         prepared = null;
         map.clear();
         armor = Set.of();
@@ -133,6 +210,7 @@ public class TurtleAnt extends Agent {
         blockType = null;
         pickup = null;
         handoff = null;
+        deferredHandoffs.clear();
         requests.clear();
         replies.clear();
         inbox.clear();
@@ -141,9 +219,21 @@ public class TurtleAnt extends Agent {
         lastStep = -1;
         active = false;
         state = State.SEEK_ROLE;
+        engagedUntil = -1; engaged = false; defensiveRotation = false; lastEnergy = -1;
+        unsafe = attacked = false; observedDamage = 0;
+        retarget = false;
+        firstReadyStep = lastDonationStep = -1;
+        lastActivityStep = -1;
     }
 
     private void reconcile(Observation observation) {
+        if (defensiveRotation && observation.lastAction.equals("rotate") && observation.lastResult.equals("success")) {
+            engagedUntil = observation.step + 9; // Success was on the preceding simulation turn.
+            lastActivityStep = observation.step;
+        }
+        engaged = armor.size() >= armorSize && dispenser != null && map.distance(position, dispenser) <= 1
+                && observation.things.stream().anyMatch(t -> t.type().equals("entity") && !t.details().equals(observation.team)
+                && map.distance(position.add(t.position()), dispenser) <= 2);
         if (previousAction != null && previousAction.getName().equals(observation.lastAction)
                 && previousAction.getParameters().stream().map(Observation::value).toList().equals(observation.lastParams)
                 && observation.lastResult.equals("success")) {
@@ -166,6 +256,7 @@ public class TurtleAnt extends Agent {
                     armor = Set.copyOf(updated);
                     if (handoff != null && !handoff.released && handoff.request.offset.equals(offset)) {
                         handoff.released = true;
+                        lastDonationStep = observation.step;
                         reply(handoff.request, "released");
                     }
                 }
@@ -174,8 +265,7 @@ public class TurtleAnt extends Agent {
         }
         if (observation.deactivated) {
             armor = Set.of();
-            if (handoff != null) reply(handoff.request, "cancelled");
-            handoff = null;
+            cancelHandoffs();
             while (!requests.isEmpty()) reply(requests.remove(), "cancelled");
         } else {
             armor = armor.stream().filter(p -> observation.attached.contains(p) && observation.blockAt(p))
@@ -186,9 +276,20 @@ public class TurtleAnt extends Agent {
     private void receiveMessages() {
         Message message;
         while ((message = inbox.poll()) != null) {
-            if (!isTeammate(message.sender) || !mapSimulation().equals(message.simulation)) continue;
+            if (!owner.isTeammate(message.sender) || !owner.mapSimulation().equals(message.simulation)) continue;
             List<Parameter> params = message.percept.getParameters();
             switch (message.percept.getName()) {
+                case "turtleCancel" -> {
+                    if (params.size() != 1) break;
+                    RequestId id = new RequestId(message.sender, Observation.value(params.get(0)));
+                    requests.removeIf(r -> {
+                        if (!r.id.equals(id)) return false;
+                        reply(r, "cancelled");
+                        return true;
+                    });
+                    if (handoff != null && handoff.request.id.equals(id)) handoff.cancelled = true;
+                    deferredHandoffs.stream().filter(h -> h.request.id.equals(id)).forEach(h -> h.cancelled = true);
+                }
                 case "dispenserHint" -> {
                     if (dispenser == null && params.size() == 6
                             && params.get(2) instanceof Numeral step && params.get(3) instanceof Numeral x
@@ -199,7 +300,8 @@ public class TurtleAnt extends Agent {
                         MapSyncManager.Location location = new MapSyncManager.Location(Observation.value(params.get(0)),
                                 Observation.value(params.get(1)), new Point(x.getValue().intValue(), y.getValue().intValue()),
                                 step.getValue().intValue());
-                        localLocation(location, Integer.MAX_VALUE)
+                        owner.localLocation(location, Integer.MAX_VALUE).filter(p -> owner.turtles().claim(owner, map, p,
+                                Observation.value(params.get(5)), lastStep, dynamic))
                                 .ifPresent(p -> selectDispenser(p, Observation.value(params.get(5))));
                     }
                 }
@@ -241,7 +343,7 @@ public class TurtleAnt extends Agent {
             return follow(map.escapeFootprint(position, armor, deadline), observation);
         }
         // Constructor has the same building actions and can carry armor even on a fixed server.
-        if (!observation.role.equals("constructor")) {
+        if (!observation.role.equals("constructor") && !observation.role.equals("digger")) {
             state = State.SEEK_ROLE;
             if (observation.roleZones.contains(Point.ZERO)) return action("adopt", "constructor");
             return follow(map.routeFootprint(position, armor, map.roles(), null, false, deadline), observation);
@@ -257,7 +359,7 @@ public class TurtleAnt extends Agent {
         if (armor.size() >= armorSize) {
             if (!map.sameTile(position, dispenser)) {
                 state = State.OCCUPY;
-                Action guard = guard(observation, map, position, dispenser, armor);
+                Action guard = needsSafeReturn() ? guard(observation, map, position, dispenser, armor) : null;
                 if (guard != null) return guard;
                 return follow(map.routeFootprint(position, armor, Set.of(dispenser), null, false, deadline), observation);
             }
@@ -268,7 +370,8 @@ public class TurtleAnt extends Agent {
                 return handleHandoff(observation);
             }
             state = State.GUARD;
-            return guard(observation, map, position, dispenser, armor);
+            Action defense = guard(observation, map, position, dispenser, armor);
+            return respondToThreat(observation, defense);
         }
         if (pickup == null) pickup = selectPickup();
         if (pickup == null) {
@@ -296,6 +399,8 @@ public class TurtleAnt extends Agent {
         if (!map.sameTile(position, dispenser)) return null;
         return armorSize == 3 ? TurtleAnticGuard.react(observation, map, position, armor) : new Action("skip");
     }
+    protected boolean needsSafeReturn() { return true; }
+    protected void resetGuard() {}
 
     private Point selectPickup() {
         Point best = null;
@@ -357,40 +462,73 @@ public class TurtleAnt extends Agent {
     }
 
     private Action handleHandoff(Observation observation) {
+        if (handoff.cancelled && armor.equals(handoff.shell)) {
+            return finishHandoff(observation, "cancelled");
+        }
+        if (handoff.cancelled && !handoff.released) {
+            return finishHandoff(observation, "cancelled");
+        }
         if (!handoff.released) {
             state = State.RELEASE;
             if (armor.contains(handoff.request.offset)) {
                 return action("detach", Direction.toward(handoff.request.offset).name);
             }
-            reply(handoff.request, "unavailable");
-            handoff = null;
-            return null;
+            return finishHandoff(observation, "unavailable");
         }
         if (armor.size() < handoff.shell.size() - 1) {
-            reply(handoff.request, "cancelled");
-            handoff = null;
+            cancelHandoffs();
             return null;
         }
-        if (handoff.rebuild == null) {
+        if (!handoff.collected) {
             state = State.WAIT_FOR_COLLECTION;
             Point offset = map.relative(position, handoff.tile);
             if (offset.distance(Point.ZERO) > observation.vision()) {
                 return follow(map.routeFootprint(position, armor, Set.of(dispenser), null, false, deadline), observation);
             }
             // Attached to the requester but still on the handed-off tile is NOT collected yet.
-            if (observation.blockAt(offset)) return new Action("skip");
+            if (observation.blockAt(offset)) {
+                if (handoff.cancelled && !observation.attached.contains(offset) && offset.distance(Point.ZERO) == 1) {
+                    if (armor.contains(offset)) return finishHandoff(observation, "cancelled");
+                    return action("attach", Direction.toward(offset).name);
+                }
+                return new Action("skip");
+            }
+            handoff.collected = true;
+        }
+        if (map.sameTile(position, dispenser) && armor.equals(handoff.shell)) {
+            return finishHandoff(observation, "rebuilt");
+        }
+        if (handoff.rebuild == null) {
+            // Keep serving physical stock at D before committing to the refill trip.
+            if (map.sameTile(position, dispenser)) {
+                for (Iterator<BlockRequest> next = requests.iterator(); next.hasNext();) {
+                    BlockRequest request = next.next();
+                    if (!armor.contains(request.offset)) continue; // This side needs replenishment first.
+                    next.remove();
+                    deferredHandoffs.addLast(handoff);
+                    handoff = new Handoff(request, position.add(request.offset), armor);
+                    return handleHandoff(observation);
+                }
+            }
             handoff.rebuild = TurtleRebuildPlan.select(map, position, armor, dispenser,
                     handoff.shell, handoff.request.offset, deadline);
             if (handoff.rebuild == null) return clearAdjacent(observation);
         }
-        if (map.sameTile(position, dispenser) && armor.equals(handoff.shell)) {
-            reply(handoff.request, "rebuilt");
-            handoff = null;
-            return null;
-        }
         state = State.REBUILD;
         Action action = handoff.rebuild.next(observation, map, position, armor, dispenser, blockType, deadline);
         return action != null ? action : clearAdjacent(observation);
+    }
+
+    private Action finishHandoff(Observation observation, String status) {
+        reply(handoff.request, status);
+        handoff = deferredHandoffs.pollLast();
+        return handoff == null ? null : handleHandoff(observation);
+    }
+
+    private void cancelHandoffs() {
+        if (handoff != null) reply(handoff.request, "cancelled");
+        handoff = null;
+        while (!deferredHandoffs.isEmpty()) reply(deferredHandoffs.removeLast().request, "cancelled");
     }
 
     private Action follow(Route route, Observation observation) {
@@ -416,8 +554,43 @@ public class TurtleAnt extends Agent {
     }
 
     private void sendReply(BlockRequest request, String status) {
-        sendMessage(TurtleMessages.status(request.id.token, status, request.offset.x(), request.offset.y(),
+        owner.sendMessage(TurtleMessages.status(request.id.token, status, request.offset.x(), request.offset.y(),
                 blockType == null ? "unknown" : blockType), request.id.sender, getName());
+    }
+
+    private boolean enemyNear(Observation o) {
+        return o.things.stream().anyMatch(t -> t.type().equals("entity") && !t.details().equals(o.team)
+                && t.position().distance(Point.ZERO) <= 5);
+    }
+
+    private Action respondToThreat(Observation o, Action defense) {
+        if ((attacked || engaged && (defense.getName().equals("skip") || owner.turtles().hasDistress(owner))) && dispenser != null) {
+            // A clear failure is not attack evidence. Only confirmed visible enemies are targets.
+            Point enemy = o.things.stream().filter(t -> t.type().equals("entity") && !t.details().equals(o.team))
+                    .map(Observation.Thing::position).min(Comparator.comparingInt(p -> p.distance(Point.ZERO))).orElse(null);
+            owner.turtles().distress(owner, o, map, position, dispenser, enemy, attacked);
+            if (enemy != null && o.canDamage(enemy)) return clear(enemy);
+            if (attacked && enemy != null && o.energy <= 2 * observedDamage && handoff == null
+                    && owner.mapPeers(0).stream().noneMatch(p -> !p.deactivated() && p.role().equals("digger")
+                            && map.distance(p.position(), position) <= 7 * p.movementSpeed())) {
+                Point attacker = position.add(enemy);
+                for (Direction d : Direction.values()) if (map.fitsFootprint(position.add(d.offset), armor, false)
+                        && map.distance(position.add(d.offset), attacker) > enemy.distance(Point.ZERO)) return d.move();
+            }
+        } else owner.turtles().cancelDistress(owner);
+        return defense;
+    }
+
+    private void publishBank(Observation o) {
+        if (dispenser == null) { owner.turtles().remove(owner); return; }
+        if (firstReadyStep < 0 && !o.deactivated && armor.size() == armorSize && map.sameTile(position, dispenser)) firstReadyStep = o.step;
+        boolean ready = !o.deactivated && map.sameTile(position, dispenser) && !armor.isEmpty()
+                && (handoff == null ? armor.size() == armorSize : handoff.rebuild == null && !handoff.cancelled);
+        int serviceWait = handoff == null ? 0 : 3;
+        owner.turtles().publish(owner, new TurtleTeam.Bank(owner.getName(), dispenser, position, blockType, armor,
+                handoff != null && handoff.released ? handoff.tile : null,
+                handoff == null ? "" : handoff.request.id.sender,
+                ready, ready ? serviceWait : 8, dynamic, o.step));
     }
 
     private static Direction direction(String name) {

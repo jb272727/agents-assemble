@@ -1,0 +1,15 @@
+{
+  "name": "sustained",
+  "enemy-observations": 3,
+  "traffic-age": 8,
+  "entry-distance": 5,
+  "max-setup-turns": 20,
+  "min-dwell-turns": 8,
+  "idle-turns": 10,
+  "bank-idle-turns": 20,
+  "reentry-cooldown": 30,
+  "protect-solo-turns": 24,
+  "min-alternative-distance": 8,
+  "assembly-first": true,
+  "reuse-constructor": true
+}

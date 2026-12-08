@@ -1,0 +1,15 @@
+{
+  "name": "selective",
+  "enemy-observations": 2,
+  "traffic-age": 6,
+  "entry-distance": 4,
+  "max-setup-turns": 14,
+  "min-dwell-turns": 4,
+  "idle-turns": 5,
+  "bank-idle-turns": 8,
+  "reentry-cooldown": 24,
+  "protect-solo-turns": 20,
+  "min-alternative-distance": 6,
+  "assembly-first": true,
+  "reuse-constructor": true
+}

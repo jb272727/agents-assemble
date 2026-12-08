@@ -1,0 +1,19 @@
+opponent,profile,steps,turtles,matches,seeds,ourScoreMean,opponentScoreMean,marginMean,marginChangeMean,ourScoreChangeMean,opponentScoreChangeMean,turtlesReadyMean,turtleGuardTurnsMean,enemyNearbyTurtleTurnsMean,turtleDeactivatedTurnsMean,opponentDeniedCollectionActionsByTurtleMean,oursDeniedCollectionActionsByTurtleMean,opponentFailedMovesIntoTurtleMean,oursFailedMovesIntoTurtleMean,opponentCollectionsAtTurtleTargetsMean,oursCollectionsAtTurtleTargetsMean,oursBankCollectionsMean,oursSharedTurtleAttachmentTurnsMean,oursOwnPositionErrorsMean,maxActiveTurtlesMean,activeTurtleTurnsMean,matchesWithOurMapPositionErrors,matchesWithOpponentMapPositionErrors,matchesWithDuplicateTurtleTargets,marginChangeBySeed,seedMeanMarginChangeMin,seedMeanMarginChangeMax,wins,draws
+adaptive,plentiful,400,0,2,1,380,60,320,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,{'17': 0},0,0,2,0
+adaptive,plentiful,400,1,2,1,120,130,-10,-330,-260,70,0.5,94,61,10,0,0,0,0,0,0,0.5,0,0,1,400,0,0,0,{'17': -330},-330,-330,1,0
+adaptive,plentiful,400,2,2,1,180,90,90,-230,-200,30,2,488,135.5,20.5,0,0,0,0,0,0,0,0,0,2,800,0,1,0,{'17': -230},-230,-230,1,0
+adaptive,scarce,400,0,2,1,145,0,145,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,{'17': 0},0,0,2,0
+adaptive,scarce,400,1,2,1,120,0,120,-25,-25,0,1,166,50.5,10.5,0,0,0,0,0,0,5,0,0,1,400,0,0,0,{'17': -25},-25,-25,2,0
+adaptive,scarce,400,2,2,1,90,0,90,-55,-55,0,2,396,169.5,30.5,0,0,0,0,0,0,1.5,0,0,2,800,0,0,0,{'17': -55},-55,-55,1,1
+mmd,plentiful,400,0,2,1,400,305,95,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,{'17': 0},0,0,1,0
+mmd,plentiful,400,1,2,1,340,515,-175,-270,-60,210,1,318.5,24.5,5.5,0,0,0,0,0,0,0,0,0,1,400,0,,0,{'17': -270},-270,-270,0,0
+mmd,plentiful,400,2,2,1,205,410,-205,-300,-195,105,2,599.5,58,10,0,0,0,0,1,0,0,0,0,2,800,0,,0,{'17': -300},-300,-300,0,0
+mmd,scarce,400,0,2,1,225,155,70,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,{'17': 0},0,0,2,0
+mmd,scarce,400,1,2,1,120,315,-195,-265,-105,160,1,184,36.5,10.5,0,0,0,0,0.5,0,1,0,0,1,400,0,,0,{'17': -265},-265,-265,1,0
+mmd,scarce,400,2,2,1,85,260,-175,-245,-140,105,2,345.5,138,20,36.5,0,0,0,4.5,0,4,0,0,2,800,0,,0,{'17': -245},-245,-245,1,0
+self,plentiful,400,0,2,1,160,260,-100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,{'17': 0},0,0,0,0
+self,plentiful,400,1,2,1,145,375,-230,-130,-15,115,0.5,95,119,0,0,0,0,0,0,0,0,0,0,1,400,0,0,0,{'17': -130},-130,-130,0,0
+self,plentiful,400,2,2,1,185,295,-110,-10,25,35,1.5,453,75,25,0,0,0,0,0,0,0,0,0,2,800,0,0,0,{'17': -10},-10,-10,1,0
+self,scarce,400,0,2,1,110,90,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,{'17': 0},0,0,1,0
+self,scarce,400,1,2,1,105,65,40,20,-5,-25,1,109,65,15.5,0,0,0,0,0.5,0,1,0,0,1,400,0,0,0,{'17': 20},20,20,1,0
+self,scarce,400,2,2,1,45,40,5,-15,-65,-50,2,140,140.5,5.5,0,0,0,0,2.5,0,2,0,0,2,800,0,0,0,{'17': -15},-15,-15,1,0

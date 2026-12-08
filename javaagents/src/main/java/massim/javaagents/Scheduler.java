@@ -33,23 +33,14 @@ public class Scheduler implements AgentListener, EnvironmentListener{
     /**
      * Holds configured agent data.
      */
-    private class AgentConf {
-        String name;
-        String entity;
-        String team;
-        String className;
-
-        AgentConf(String name, String entity, String team, String className){
-            this.name = name;
-            this.entity = entity;
-            this.team = team;
-            this.className = className;
-        }
-    }
+    record AgentConf(String name, String entity, String team, String className, boolean automaticRoster) {}
+    private record AgentBlock(int count, int startIndex, String agentPrefix, String entityPrefix, String team, String className) {}
 
     private EnvironmentInterface eis;
-    private List<AgentConf> agentConfigurations = new Vector<>();
+    private MailService mailService;
+    private final List<AgentBlock> agentBlocks = new ArrayList<>();
     private Map<String, Agent> agents = new HashMap<>();
+    private JSONObject turtlePolicy = new JSONObject();
 
     /**
      * Create a new scheduler based on the given configuration file
@@ -66,6 +57,11 @@ public class Scheduler implements AgentListener, EnvironmentListener{
     private void parseConfig(String path) {
         try {
             var config = new JSONObject(new String(Files.readAllBytes(Paths.get(path, "javaagentsconfig.json"))));
+            turtlePolicy = config.optJSONObject("turtle-policy", new JSONObject());
+            int searchNodes = turtlePolicy.optInt("search-nodes-per-turn", -1);
+            if (searchNodes == 0 || searchNodes < -1) throw new IllegalArgumentException("Search allowance must be positive or -1");
+            if (searchNodes > 0 && System.getProperty("mukki.searchNodesPerTurn") == null)
+                System.setProperty("mukki.searchNodesPerTurn", Integer.toString(searchNodes));
             var agents = config.optJSONArray("agents");
             if(agents != null){
                 for (int i = 0; i < agents.length(); i++) {
@@ -77,15 +73,43 @@ public class Scheduler implements AgentListener, EnvironmentListener{
                     var team = agentBlock.getString("team");
                     var agentClass = agentBlock.getString("class");
 
-                    for (int index = startIndex; index < startIndex + count; index++) {
-                        agentConfigurations.add(
-                                new AgentConf(agentPrefix + index, entityPrefix + index, team, agentClass));
-                    }
+                    if (count < -1 || startIndex < 0) throw new IllegalArgumentException("Invalid agent count or start index");
+                    agentBlocks.add(new AgentBlock(count, startIndex, agentPrefix, entityPrefix, team, agentClass));
                 }
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    /** Resolve automatic blocks from EIS's status-discovered entities, without making another server query. */
+    List<AgentConf> resolveAgents(Collection<String> entities) {
+        List<AgentConf> result = new ArrayList<>();
+        Set<String> names = new HashSet<>(), assigned = new HashSet<>();
+        for (AgentBlock block : agentBlocks) {
+            List<Integer> indices = new ArrayList<>();
+            if (block.count == -1) {
+                for (String entity : entities) {
+                    if (!entity.startsWith(block.entityPrefix)) continue;
+                    String suffix = entity.substring(block.entityPrefix.length());
+                    if (!suffix.matches("[0-9]+")) continue;
+                    try {
+                        int index = Integer.parseInt(suffix);
+                        if (index >= block.startIndex && entity.equals(block.entityPrefix + index)) indices.add(index);
+                    } catch (NumberFormatException ignored) { }
+                }
+                Collections.sort(indices);
+                if (indices.isEmpty()) throw new IllegalArgumentException("No discovered entities for " + block.entityPrefix);
+            } else for (int offset = 0; offset < block.count; offset++) indices.add(Math.addExact(block.startIndex, offset));
+            for (int index : indices) {
+                AgentConf conf = new AgentConf(block.agentPrefix + index, block.entityPrefix + index,
+                        block.team, block.className, block.count == -1);
+                if (!entities.contains(conf.entity)) throw new IllegalArgumentException("Missing configured entity " + conf.entity);
+                if (!names.add(conf.name) || !assigned.add(conf.entity)) throw new IllegalArgumentException("Duplicate agent/entity " + conf.name);
+                result.add(conf);
+            }
+        }
+        return List.copyOf(result);
     }
 
     /**
@@ -94,8 +118,12 @@ public class Scheduler implements AgentListener, EnvironmentListener{
      */
     void setEnvironment(EnvironmentInterface ei) {
         this.eis = ei;
-        MailService mailService = new MailService();
-        for (AgentConf agentConf: agentConfigurations) {
+        mailService = new MailService();
+        mailService.turtles().configureDispenserUpperBound(turtlePolicy.optInt("dispenser-upper-bound", 12));
+        mailService.turtles().configurePolicy(turtlePolicy);
+        mailService.turtles().configureDamage(turtlePolicy.optInt("clear-adjacent-damage", 0), turtlePolicy.optInt("step-recharge", 0));
+        for (AgentConf agentConf: resolveAgents(ei.getEntities())) {
+            if (agentConf.automaticRoster) mailService.maps().allowVaryingRoster(agentConf.team);
 
             Agent agent = null;
             switch(agentConf.className){
@@ -104,6 +132,7 @@ public class Scheduler implements AgentListener, EnvironmentListener{
                     break;
                 case "MukkiAgent":
                     agent = new MukkiAgent(agentConf.name, mailService);
+                    ((MukkiAgent) agent).dynamicTurtles(turtlePolicy.optBoolean("dynamic", true));
                     break;
                 case "TurtleAnt":
                     agent = new TurtleAnt(agentConf.name, mailService);
@@ -161,7 +190,9 @@ public class Scheduler implements AgentListener, EnvironmentListener{
         });
 
         // Complete same-step discovery/map exchange before choosing any actions.
-        newPerceptAgents.forEach(Agent::prepareStep);
+        mailService.maps().beginBatch();
+        try { newPerceptAgents.forEach(Agent::prepareStep); }
+        finally { mailService.maps().endBatch(); }
 
         // step all agents which have new percepts
         newPerceptAgents.forEach(agent -> {

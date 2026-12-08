@@ -63,6 +63,7 @@ public abstract class Agent {
     }
 
     private MapSyncManager mapSync() { return mailbox.maps(); }
+    protected final TurtleTeam turtles() { return mailbox.turtles(); }
     protected final Set<String> mapTeamMembers() { return mapSync().teamMembers(name); }
     protected final String mapSimulation() { return mapSync().simulation(name); }
     protected final MapSyncManager.Dimensions mapDimensions() { return mapSync().dimensions(name); }

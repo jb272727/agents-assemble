@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "complete": true,
+  "matches": 16,
+  "plannedMatches": 16,
+  "unpairedMatches": 0,
+  "engineActions": 128000,
+  "errors": [],
+  "friendlyDeniedCollections": 0,
+  "friendlyFailedMovesIntoTurtle": 0,
+  "mmdTurnsOverBudget": 0,
+  "maxLocalTeamPlanningMs": 224
+}

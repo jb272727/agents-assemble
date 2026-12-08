@@ -19,6 +19,8 @@ public final class MapSyncManager {
         String simulation = UUID.randomUUID().toString();
         long epoch;
         boolean live = true;
+        boolean varyingRoster;
+        Set<Member> establishedRoster = Set.of();
         int rejectedStep = -1;
         final Map<Pair, AxisProbe> probes = new HashMap<>();
     }
@@ -98,6 +100,24 @@ public final class MapSyncManager {
     }
     private final Map<String, Member> members = new LinkedHashMap<>();
     private final Map<String, Faction> factions = new HashMap<>();
+    private int batchDepth;
+    private final Set<Group> pendingShares = new HashSet<>();
+
+    public void beginBatch() { batchDepth++; }
+    public void endBatch() {
+        if (batchDepth <= 0) throw new IllegalStateException("No map preparation batch");
+        if (--batchDepth != 0) return;
+        Set<Group> current = new HashSet<>();
+        // Encounters can merge or quarantine groups while a batch is being prepared.
+        pendingShares.forEach(g -> g.members.forEach(m -> current.add(m.group)));
+        pendingShares.clear();
+        current.forEach(this::shareNow);
+    }
+
+    /** Automatic connection capacity can exceed a simulation's server-announced active roster. */
+    public void allowVaryingRoster(String factionName) {
+        factions.computeIfAbsent(factionName, ignored -> new Faction()).varyingRoster = true;
+    }
 
     public void register(Agent agent, String factionName) {
         if (members.containsKey(agent.getName())) throw new IllegalArgumentException("Duplicate agent " + agent.getName());
@@ -131,6 +151,7 @@ public final class MapSyncManager {
 
     private static void clearFaction(Faction faction) {
         faction.probes.clear();
+        faction.establishedRoster = Set.of();
         for (Member member : faction.members) {
             if (member.map != null) member.map.dropShared();
             member.map = null; member.view = null; member.tiles = List.of();
@@ -193,45 +214,54 @@ public final class MapSyncManager {
         member.view = new View(observation);
         member.tiles = List.copyOf(map.snapshot());
         Faction faction = member.faction;
-        if (completeRoster(faction, observation.step) && faction.rejectedStep != observation.step) {
-            discover(faction, observation.step);
+        List<Member> roster = completeRoster(faction, observation.step);
+        if (!roster.isEmpty() && faction.rejectedStep != observation.step) {
+            Set<Member> current = Set.copyOf(roster);
+            if (!faction.establishedRoster.isEmpty() && !faction.establishedRoster.equals(current)) {
+                end(agent); return; // Membership can change only at a new simulation boundary.
+            }
+            faction.establishedRoster = current;
+            discover(faction, observation.step, roster);
             Set<Group> groups = new HashSet<>();
-            faction.members.forEach(m -> groups.add(m.group));
+            roster.forEach(m -> groups.add(m.group));
             groups.forEach(this::share);
         } else share(member.group);
     }
 
-    private static boolean completeRoster(Faction faction, int step) {
+    private static List<Member> completeRoster(Faction faction, int step) {
+        List<Member> roster = faction.varyingRoster ? faction.members.stream()
+                .filter(m -> active(m) && m.view != null && m.view.observation.step == step).toList() : faction.members;
+        if (roster.isEmpty()) return List.of();
         Set<String> identities = new HashSet<>();
         String serverTeam = null;
-        for (Member member : faction.members) {
-            if (!active(member) || member.view == null) return false;
+        for (Member member : roster) {
+            if (!active(member) || member.view == null) return List.of();
             Observation view = member.view.observation;
             if (view.step != step || view.team.isEmpty() || view.entityName.isEmpty()
-                    || view.teamSize != faction.members.size() || !identities.add(view.entityName)) return false;
+                    || view.teamSize != roster.size() || !identities.add(view.entityName)) return List.of();
             if (serverTeam == null) serverTeam = view.team;
-            if (!serverTeam.equals(view.team)) return false;
+            if (!serverTeam.equals(view.team)) return List.of();
         }
-        return true;
+        return roster;
     }
 
-    private void discover(Faction faction, int step) {
+    private void discover(Faction faction, int step, List<Member> roster) {
         List<Encounter> encounters = new ArrayList<>();
         Map<Pair, List<Point>> possible = new HashMap<>();
         Set<Member> unmatched = new HashSet<>();
         int lowerX = 1, lowerY = 1, maximumVision = 0;
-        for (Member member : faction.members) {
+        for (Member member : roster) {
             maximumVision = Math.max(maximumVision, member.view.observation.vision());
             for (Point point : member.view.cells.keySet()) {
                 lowerX = Math.max(lowerX, 2 * Math.abs(point.x()));
                 lowerY = Math.max(lowerY, 2 * Math.abs(point.y()));
             }
         }
-        for (Member observer : faction.members) {
+        for (Member observer : roster) {
             for (Point relative : observer.view.friendlies) {
                 Member match = null;
                 int count = 0;
-                for (Member peer : faction.members) {
+                for (Member peer : roster) {
                     if (peer != observer && compatible(observer.view, peer.view, relative, lowerX, lowerY, maximumVision)) {
                         possible.computeIfAbsent(new Pair(observer, peer), ignored -> new ArrayList<>()).add(relative);
                         match = peer;
@@ -250,7 +280,7 @@ public final class MapSyncManager {
                 return;
             }
         }
-        if (!learnExactPeriods(faction, step, encounters, possible, unmatched)) faction.rejectedStep = step;
+        if (!learnExactPeriods(faction, step, encounters, possible, unmatched, roster)) faction.rejectedStep = step;
     }
 
     private static boolean compatible(View observer, View peer, Point relative, int lowerX, int lowerY, int maximumVision) {
@@ -337,11 +367,11 @@ public final class MapSyncManager {
      * cancels the proof; ordinary loop evidence still supplies a safe period.
      */
     private static boolean learnExactPeriods(Faction faction, int step, List<Encounter> encounters,
-                                             Map<Pair, List<Point>> possible, Set<Member> unmatched) {
+                                             Map<Pair, List<Point>> possible, Set<Member> unmatched, List<Member> roster) {
         Map<Pair, Point> certain = new HashMap<>();
         encounters.forEach(e -> certain.put(new Pair(e.observer, e.peer), e.relative));
-        for (Member a : faction.members) {
-            for (Member b : faction.members) {
+        for (Member a : roster) {
+            for (Member b : roster) {
                 if (a == b || a.group != b.group) continue;
                 Pair pair = new Pair(a, b);
                 Point expected = b.position.add(b.offset).subtract(a.position.add(a.offset));
@@ -413,6 +443,11 @@ public final class MapSyncManager {
     }
 
     private void share(Group group) {
+        if (batchDepth > 0) { pendingShares.add(group); return; }
+        shareNow(group);
+    }
+
+    private void shareNow(Group group) {
         if (group.members.size() < 2) return;
         LocalMap shared = new LocalMap();
         shared.setTopology(group.topology);

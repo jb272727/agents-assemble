@@ -1,0 +1,14 @@
+{
+  "matrixComplete": true,
+  "matches": 216,
+  "pairedStartingStatesVerified": true,
+  "engineSteps": 129600,
+  "actionsExecuted": 2592000,
+  "originalInputsUnchanged": true,
+  "archivedAgentMatchesTestedBuild": true,
+  "mmdMatches": 72,
+  "mmdTurnsOver2000Ms": 0,
+  "maximumMmdTurnMs": 1949,
+  "matchesWithOurMapPositionErrors": 40,
+  "tenScorerMatchesWithOurMapPositionErrors": 0
+}

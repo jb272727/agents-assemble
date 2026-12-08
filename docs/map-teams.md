@@ -2,24 +2,27 @@
 
 Workers and every turtle variant now discover aligned teammates and share maps.
 Each physical agent retains its own initial-position origin, pose, attachments,
-active task, and dispenser target. The deployed `conf/MukkiAgents/` profile still
-selects ten `MukkiAgent` workers; no configuration, roles, server rules, or agent
-dependencies were changed for this feature.
+active task, and dispenser target. The deployed `conf/MukkiAgents/` profile now
+discovers its connection roster automatically; active simulation rosters can
+vary from 10 to 40 independently of that maximum connection capacity.
 
 ## Discovery and membership
 
 `MailService` owns one `MapSyncManager`. Configured factions partition discovery;
 within a faction each agent starts in a singleton map team. The scheduler calls
-`prepareStep()` on every updated agent before any of them chooses an action.
+`prepareStep()` on every updated agent before any of them chooses an action,
+batching map sharing so each resulting group is merged once before selection.
 Workers/turtles reconcile the previous server result, observe their private map,
 and publish their current view, private position, and confirmed owned footprint.
 Direct calls to `step()` also prepare the current request, once.
 
 The server's visible entity percepts identify factions, not individual agents.
-Discovery therefore waits for a **complete same-step roster**: every registered
-friendly must publish, actual server faction names must agree, initial server
-`name` identities must be unique, and the initial `teamSize` must equal the
-configured roster. Client names and server identities may differ completely.
+Discovery therefore waits for a **complete same-step active roster**: actual
+server faction names must agree, initial server `name` identities must be unique,
+and their count must equal the initial `teamSize`. For automatic configurations,
+idle connections outside that simulation are excluded; fixed-count profiles
+continue requiring every registered friendly. Missing current participants
+still defer discovery. Client names and server identities may differ completely.
 Survey actions and name-suffix matching are unnecessary.
 
 For each visible friendly tile, compare every possible peer's simultaneous view
@@ -151,8 +154,10 @@ On Ubuntu, build with `sh ./mvnw package`, then run the `MapSyncManagerTest`,
 `javaagents/target/test-classes`, the built agent JAR, and the supplied server JAR
 on a colon-separated classpath.
 
-The feature supplies the spatial/team prerequisites for later strategy work.
-Automatic worker bank collection, multi-block assembly, turtle deployment and
-staffing, dynamic behavior switching, combat helpers, engagement timers, and
-assistance/counterattack allocation remain governed by the accepted strategy
-policy and are not activated by map discovery itself.
+Temporary worker builder/courier squads now use these map-team boundaries and
+framed locations for multi-block assembly. See [Multi-block assembly](development.md#multi-block-assembly)
+for commitments, synchronized connections, reusable courier deliveries, and
+interruption recovery. `AssemblyEngineTest` runs by default with the suites above.
+Automatic worker bank collection, turtle deployment/staffing, dynamic behavior
+switching, combat helpers, engagement timers, and assistance/counterattack
+allocation remain separate strategy work governed by the accepted turtle policy.

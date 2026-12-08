@@ -27,6 +27,22 @@ final class LocalMap {
     }
 
     private static final int MAX_SEARCH_NODES = 1500;
+    private static final int SEARCH_NODES_PER_TURN = Integer.getInteger("mukki.searchNodesPerTurn", -1);
+    private static final class SearchBudget {
+        final int limit;
+        int remaining;
+        SearchBudget() { this(SEARCH_NODES_PER_TURN); }
+        SearchBudget(int limit) { this.limit = limit; remaining = limit; }
+        boolean take() {
+            if (limit < 0) return true;
+            if (remaining <= 0) return false;
+            remaining--; return true;
+        }
+    }
+    private SearchBudget searchBudget = new SearchBudget();
+    static long planningDeadline(long wallBudgetNanos) {
+        return SEARCH_NODES_PER_TURN > 0 ? Long.MAX_VALUE : System.nanoTime() + wallBudgetNanos;
+    }
     private static final int EXPLORATION_TARGETS = 48;
     private static final int GOAL_MEMORY_STEPS = 5;
     private static final class Cell {
@@ -63,6 +79,36 @@ final class LocalMap {
     private int currentStep = -1;
     private MapTopology topology = MapTopology.UNKNOWN;
     private Direction heading = Direction.N;
+    private List<TurtleTeam.Bank> banks = List.of();
+    private Set<Point> unsafeSources = Set.of();
+
+    void banks(List<TurtleTeam.Bank> current) { banks = List.copyOf(current); }
+    List<TurtleTeam.Bank> banks() { return banks; }
+    TurtleTeam.Bank bankAt(Point source) {
+        return banks.stream().filter(b -> b.shell().stream().anyMatch(p -> sameTile(b.position().add(p), source))
+                || b.donation() != null && sameTile(b.donation(), source) || sameTile(b.target(), source)).findFirst().orElse(null);
+    }
+    Set<Point> collectionSources(String type) {
+        Set<Point> result = new LinkedHashSet<>(dispensers(type));
+        result.removeIf(p -> unsafeSources.contains(topology.key(p)));
+        for (TurtleTeam.Bank bank : banks) {
+            result.removeIf(p -> sameTile(p, bank.target()));
+            if (!bank.type().equals(type)) continue;
+            if (bank.ready() && bank.waitTurns() <= 3) bank.shell().forEach(p -> result.add(bank.position().add(p)));
+            if (bank.donation() != null) result.add(bank.donation());
+        }
+        return result;
+    }
+    int collectionWait(Point source) { TurtleTeam.Bank b = bankAt(source); return b == null ? 1 : b.waitTurns(); }
+    LocalMap collectionView(Point source) {
+        LocalMap view = forPeer(anchor, currentBlocks);
+        Cell original = cells.get(topology.key(source));
+        if (original != null && bankAt(source) != null) {
+            Cell cell = original.copy(); cell.occupied = false;
+            view.cells.put(topology.key(source), cell);
+        }
+        return view;
+    }
 
     void setHeading(Direction heading) { this.heading = heading; }
 
@@ -77,6 +123,9 @@ final class LocalMap {
         anchor = Point.ZERO;
         currentStep = -1;
         topology = MapTopology.UNKNOWN;
+        banks = List.of();
+        unsafeSources = Set.of();
+        searchBudget = new SearchBudget();
     }
 
     void dropShared() {
@@ -99,6 +148,44 @@ final class LocalMap {
     }
 
     MapTopology topology() { return topology; }
+
+    /** Read-only planning view: a courier may ignore its own body, never the builder's structure. */
+    LocalMap forPeer(Point position, Set<Point> blocks) {
+        LocalMap view = new LocalMap();
+        view.cells.putAll(cells);
+        view.dispenserHints.putAll(dispenserHints);
+        view.topology = topology;
+        view.currentStep = currentStep;
+        view.anchor = position;
+        view.currentBlocks = Set.copyOf(blocks);
+        view.heading = heading;
+        view.searchBudget = searchBudget;
+        view.banks = banks;
+        view.unsafeSources = unsafeSources;
+        view.refreshOwnFootprint();
+        return view;
+    }
+
+    /** Admission estimates must not spend the worker's scoring search allowance. */
+    LocalMap decisionView(int nodes) {
+        LocalMap view = forPeer(anchor, currentBlocks);
+        view.searchBudget = new SearchBudget(nodes);
+        return view;
+    }
+    void excludeCollectionSource(Point source) {
+        Set<Point> excluded = new HashSet<>(unsafeSources);
+        excluded.add(topology.key(source)); unsafeSources = Set.copyOf(excluded);
+    }
+
+    /** Reserve future builder cells in a temporary planning view, without changing observed terrain. */
+    void blockForPlanning(Collection<Point> points) {
+        for (Point point : points) {
+            Point key = topology.key(point);
+            Cell cell = cells.containsKey(key) ? cells.get(key).copy() : new Cell();
+            cell.conflict = true;
+            cells.put(key, cell);
+        }
+    }
     Point relative(Point from, Point to) { return topology.relative(from, to); }
     boolean sameTile(Point a, Point b) { return topology.key(a).equals(topology.key(b)); }
     int distance(Point a, Point b) { return topology.distance(a, b); }
@@ -143,10 +230,16 @@ final class LocalMap {
     }
 
     void observeFootprint(Observation observation, Point position, Set<Point> blocks) {
+        if (currentStep != observation.step) searchBudget = new SearchBudget();
         anchor = position;
         currentStep = observation.step;
         currentBlocks = Set.copyOf(blocks);
         refreshOwnFootprint();
+        Set<Point> unsafe = new HashSet<>();
+        observation.attached.forEach(p -> unsafe.add(topology.key(position.add(p))));
+        observation.things.stream().filter(t -> t.type().equals("entity") && !t.position().equals(Point.ZERO))
+                .forEach(t -> unsafe.add(topology.key(position.add(t.position()))));
+        unsafeSources = Set.copyOf(unsafe);
         Map<Point, Cell> visible = new HashMap<>();
         int vision = observation.vision();
         for (int x = -vision; x <= vision; x++) {
@@ -319,7 +412,7 @@ final class LocalMap {
         costs.put(initial, 0);
         open.add(new Node(initial, 0, heuristic(start, targets, escaping), null, order++));
         int expanded = 0;
-        while (!open.isEmpty() && expanded++ < MAX_SEARCH_NODES && System.nanoTime() < deadline) {
+        while (!open.isEmpty() && expanded++ < MAX_SEARCH_NODES && System.nanoTime() < deadline && searchBudget.take()) {
             Node current = open.remove();
             if (current.cost != costs.get(current.pose)) continue;
             Pose pose = current.pose;

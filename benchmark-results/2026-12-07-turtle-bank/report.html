@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turtle bank validation — December 7, 2026</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:940px;margin:40px auto;padding:0 24px;color:#172033}h1{line-height:1.2}table{border-collapse:collapse;width:100%;margin:24px 0}th,td{padding:10px;border-bottom:1px solid #dce3ed;text-align:left}th{background:#edf2f8}a{color:#1d4ed8}.result{padding:16px 20px;background:#eaf6ef;border-radius:8px}code{background:#f1f5f9;padding:2px 4px}</style>
+<h1>Turtle banks: collection fix and policy integration</h1>
+<p>December 7, 2026 · 44 final-build games · 352,000 real-engine actions</p>
+<p class="result">Ready-bank pickup took <strong>3 turns versus 6</strong> at the bare dispenser in the controlled engine comparison, in both planning orders. Final matches recorded <strong>31 bank collections and zero direct friendly collection failures, shared attachments, or position errors</strong>.</p>
+<table><tr><th>Measurement</th><th>Final result</th></tr>
+<tr><td>Fixed comparisons against self-play, adaptive scorer, MMD</td><td>36 games</td></tr>
+<tr><td>Dynamic-policy comparisons against self-play and adaptive scorer</td><td>8 games</td></tr>
+<tr><td>Successful bank collections</td><td>31, in 10 games</td></tr>
+<tr><td>Denied friendly collection actions</td><td>0 (691 in the matching previous subset)</td></tr>
+<tr><td>Failed friendly moves into turtles</td><td>0</td></tr>
+<tr><td>Shared friendly/turtle attachment turns</td><td>0</td></tr>
+<tr><td>Own / aligned peer position errors</td><td>0 / 0</td></tr>
+<tr><td>Active turtle turns</td><td>17,227</td></tr>
+<tr><td>Peak dynamic staffing, scarce / plentiful</td><td>2 / 2, within the configured caps</td></tr></table>
+<p>Workers and assembly couriers request shell blocks during approach and wait for confirmed detachment before attaching. Banks reserve distinct targets, replenish after collection, and reclaim cancelled donations. Dynamic allocations use the accepted per-type budgets, aligned support, traffic evidence, ten-turn engagement retention, and routed combat assistance. The external-drag reproduction now passes as a pose-recovery regression.</p>
+<p><strong>Score results remain unfavorable to fixed allocations in this subset.</strong> Against MMD, one/two turtles changed mean score margin by −265/−245 with scarce dispensers and −270/−300 with plentiful dispensers. The collection fix does not establish an overall scoring benefit.</p>
+<p>Coverage is one seed (17), 400 steps, both dispenser profiles and faction assignments. Zero direct-interference counters and the controlled pickup comparison do not prove that every travel route or refill queue is cost-free. Eight strategy check programs passed; their log, source/configuration snapshot, and tested binary are retained.</p>
+<p><a href="fixed/report.html">Fixed-lineup report</a> · <a href="policy/report.html">Dynamic-policy report</a> · <a href="validation.json">Validation JSON</a> · <a href="README.md">Details and reproduction commands</a></p>
+<p><a href="fixed-match-details.zip">Fixed raw matches</a> · <a href="policy-match-details.zip">Dynamic raw matches</a> · <a href="snapshot/javaagents.jar">Tested JAR</a> · <a href="snapshot/source.zip">Source snapshot</a> · <a href="snapshot/strategy-checks.log">Check output</a></p></html>

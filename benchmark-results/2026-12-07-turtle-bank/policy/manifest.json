@@ -1,0 +1,146 @@
+{
+    "factionAssignments":  [
+                               "A",
+                               "B"
+                           ],
+    "turtles":  [
+                    0
+                ],
+    "lengths":  [
+                    400
+                ],
+    "agentsCommit":  "8c3076ee1f82a1f03513bd705dd87e814079b62a",
+    "plannedMatches":  8,
+    "parallelMatches":  2,
+    "profiles":  [
+                     "scarce",
+                     "plentiful"
+                 ],
+    "worktreeStatus":  [
+                           " M docs/development.md",
+                           " M docs/map-teams.md",
+                           " M docs/strategy-decisions.md",
+                           " M docs/turtle-behaviors.md",
+                           " M javaagents/conf/MukkiAgents/javaagentsconfig.json",
+                           " M javaagents/src/main/java/massim/javaagents/MailService.java",
+                           " M javaagents/src/main/java/massim/javaagents/Scheduler.java",
+                           " M javaagents/src/main/java/massim/javaagents/agents/Agent.java",
+                           " M javaagents/src/main/java/massim/javaagents/agents/LocalMap.java",
+                           " M javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java",
+                           " M javaagents/src/main/java/massim/javaagents/agents/Observation.java",
+                           " M javaagents/src/main/java/massim/javaagents/agents/TurtleAnt.java",
+                           " M javaagents/src/main/java/massim/javaagents/agents/TurtleAntic2.java",
+                           " M javaagents/src/test/java/massim/javaagents/agents/MapTeamMatchTest.java",
+                           " M javaagents/src/test/java/massim/javaagents/agents/MukkiAgentTest.java",
+                           " M javaagents/src/test/java/massim/javaagents/agents/TurtleAgentTest.java",
+                           " M scripts/test-strategy.ps1",
+                           "?? benchmark-results/",
+                           "?? javaagents/src/main/java/massim/javaagents/agents/AssemblyCoordinator.java",
+                           "?? javaagents/src/main/java/massim/javaagents/agents/AssemblyPlan.java",
+                           "?? javaagents/src/main/java/massim/javaagents/agents/BankCollection.java",
+                           "?? javaagents/src/main/java/massim/javaagents/agents/PoseAnchor.java",
+                           "?? javaagents/src/main/java/massim/javaagents/agents/TurtleTeam.java",
+                           "?? javaagents/src/test/java/massim/javaagents/agents/AdaptiveScorer.java",
+                           "?? javaagents/src/test/java/massim/javaagents/agents/AssemblyEngineTest.java",
+                           "?? javaagents/src/test/java/massim/javaagents/agents/HeadToHeadMatch.java",
+                           "?? javaagents/src/test/java/massim/javaagents/agents/TurtleBankEngineTest.java",
+                           "?? scripts/report-head-to-head.py",
+                           "?? scripts/run-mmd-opponent.py",
+                           "?? scripts/summarize-head-to-head.py",
+                           "?? scripts/test-assembly-matches.ps1",
+                           "?? scripts/test-head-to-head.ps1",
+                           "?? scripts/validate-turtle-banks.py"
+                       ],
+    "mmdCommit":  null,
+    "opponents":  [
+                      "self",
+                      "adaptive"
+                  ],
+    "seeds":  [
+                  17
+              ],
+    "date":  "2026-12-07",
+    "sourceAndBinaryHashes":  [
+                                  {
+                                      "sha256":  "C810591596C5EA29353C9CB9554EF16DC55CFD8AD4BF8EB5BDEEC5059F568F10",
+                                      "path":  "javaagents/target/javaagents-2022-1.1-jar-with-dependencies.jar"
+                                  },
+                                  {
+                                      "sha256":  "A56758ED6E9871EDD064D1674F12CC9D83106B256FCC2926E7546613FC5F8DAB",
+                                      "path":  "server/server-2022-1.1-jar-with-dependencies.jar"
+                                  },
+                                  {
+                                      "sha256":  "EE0DB45EE2CBB394DDFE1D0FA0ABCCD2C70DAB953700B7A10FA18C34320A2BD8",
+                                      "path":  "javaagents/conf/MukkiAgents/javaagentsconfig.json"
+                                  },
+                                  {
+                                      "sha256":  "FB6047A53B4F2DE6A6BB2DB5F0941DEFC894AE5BCBBBD4C1A70171D555537D32",
+                                      "path":  "javaagents/conf/MukkiAgents/eismassimconfig.json"
+                                  },
+                                  {
+                                      "sha256":  "98130FE9CE9A08844EEBD841872CB98A16C4CB415B3EC27C13FB7B3165D74F97",
+                                      "path":  "final_project_artifacts/cse431prelim.json"
+                                  },
+                                  {
+                                      "sha256":  "90B1F6F0DCE02D1645A36D9343B91E31B8E993E0E299C668C6AF23F42218C881",
+                                      "path":  "javaagents/src/test/java/massim/javaagents/agents/HeadToHeadMatch.java"
+                                  },
+                                  {
+                                      "sha256":  "9AA728D681B512EAA37BC21AE6D341D6703D6ABEBB0A7E1161E5D8BA463EEBB7",
+                                      "path":  "javaagents/src/test/java/massim/javaagents/agents/AdaptiveScorer.java"
+                                  },
+                                  {
+                                      "sha256":  "38F4A174B78232BB82D877D3D35B0B7FE5CB5B621F7921C913B44518D4D35C6B",
+                                      "path":  "scripts/run-mmd-opponent.py"
+                                  }
+                              ],
+    "policyStaffing":  true,
+    "existingStrategyChecksPassed":  true,
+    "existingStrategyCheckCommand":  ".\\scripts\\test-strategy.ps1",
+    "turtleSourceHashes":  [
+                               {
+                                   "sha256":  "8FC686C878201A7B2AD48BF97CA09AC9D7812460DFCB2D6F19FFF8AEAF789B55",
+                                   "path":  "javaagents/src/main/java/massim/javaagents/agents/TurtleAnt.java"
+                               },
+                               {
+                                   "sha256":  "8AA8074CF4D12D2F7CAA59A6D35EC5C9694657FE6146A1F7E8E744A318117423",
+                                   "path":  "javaagents/src/main/java/massim/javaagents/agents/TurtleAntic2.java"
+                               },
+                               {
+                                   "sha256":  "657321262EFA9C0259D75BA73ACE7ECE669505D420D731538C1BA770854A1E6D",
+                                   "path":  "javaagents/src/main/java/massim/javaagents/agents/TurtleTeam.java"
+                               },
+                               {
+                                   "sha256":  "B5332937D2B849B8659537F393F26CA5E4050FD506D5656EBDE568097AFF83AD",
+                                   "path":  "javaagents/src/main/java/massim/javaagents/agents/BankCollection.java"
+                               },
+                               {
+                                   "sha256":  "F49C13E7E92D9CB6B491333DE6467E54A6D8076D4F04810FB55DC4DA77B7BC33",
+                                   "path":  "javaagents/src/main/java/massim/javaagents/agents/PoseAnchor.java"
+                               },
+                               {
+                                   "sha256":  "952DE7E2E50F4E11249FF8772F1E3A7FF216E1CD1FB699830C930FCF8F645E1D",
+                                   "path":  "javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java"
+                               },
+                               {
+                                   "sha256":  "AE82AB2FC310D05606663394D7B3F9CF1ABB6ABF8EFFE1863BDE0F188F381372",
+                                   "path":  "javaagents/src/main/java/massim/javaagents/agents/AssemblyCoordinator.java"
+                               },
+                               {
+                                   "sha256":  "A9C90DB3DB29207E2AFAB8C730CF5F719BCD1B66CECA1B01836301F1E01B5F83",
+                                   "path":  "javaagents/src/main/java/massim/javaagents/agents/AssemblyPlan.java"
+                               },
+                               {
+                                   "sha256":  "43184B649EB909CF9421611903AD6483D909C4F403624F0F0CC943A0A3199D71",
+                                   "path":  "javaagents/src/main/java/massim/javaagents/agents/LocalMap.java"
+                               },
+                               {
+                                   "sha256":  "1D2B70B5224CDE2E97FB9287B8C7220A3A4202239C3CF60F7E7E7672424F90D8",
+                                   "path":  "javaagents/src/test/java/massim/javaagents/agents/TurtleBankEngineTest.java"
+                               },
+                               {
+                                   "sha256":  "E53921491DD08DBCACC0FDA2EADA88D041368A6C45BF3009C05FD429CC01BB7C",
+                                   "path":  "javaagents/src/test/java/massim/javaagents/agents/TurtleAgentTest.java"
+                               }
+                           ]
+}

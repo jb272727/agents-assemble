@@ -3,6 +3,7 @@ package massim.javaagents;
 import eis.iilang.Percept;
 import massim.javaagents.agents.Agent;
 import massim.javaagents.agents.MapSyncManager;
+import massim.javaagents.agents.TurtleTeam;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -14,8 +15,10 @@ public class MailService {
 
     private final Map<String, Agent> register = new HashMap<>();
     private final MapSyncManager maps = new MapSyncManager();
+    private final TurtleTeam turtles = new TurtleTeam(maps);
 
     public MapSyncManager maps() { return maps; }
+    public TurtleTeam turtles() { return turtles; }
 
     /**
      * Registers an agent with this mail service. The agent will now receive messages.

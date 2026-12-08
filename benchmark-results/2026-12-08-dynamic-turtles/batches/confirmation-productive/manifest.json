@@ -1,0 +1,131 @@
+{
+    "planningBudgetMs":  35,
+    "opponents":  [
+                      "self",
+                      "adaptive",
+                      "mmd"
+                  ],
+    "date":  "2026-12-08",
+    "searchNodesPerTurn":  12000,
+    "policyFile":  "javaagents/conf/MukkiAgents/javaagentsconfig.json",
+    "profiles":  [
+                     "scarce",
+                     "plentiful"
+                 ],
+    "policyStaffing":  true,
+    "factionAssignments":  [
+                               "A",
+                               "B"
+                           ],
+    "agentsCommit":  "8c3076ee1f82a1f03513bd705dd87e814079b62a",
+    "repeats":  2,
+    "turtles":  [
+                    0
+                ],
+    "dynamicCaps":  [
+                        0,
+                        1
+                    ],
+    "mmdCommit":  "f46e9d5eda5abbe75f9da73834dda50f17044a01",
+    "worktreeStatus":  [
+                           " M docs/development.md",
+                           " M docs/map-teams.md",
+                           " M docs/strategy-decisions.md",
+                           " M docs/turtle-behaviors.md",
+                           " M javaagents/conf/MukkiAgents/javaagentsconfig.json",
+                           " M javaagents/src/main/java/massim/javaagents/MailService.java",
+                           " M javaagents/src/main/java/massim/javaagents/Scheduler.java",
+                           " M javaagents/src/main/java/massim/javaagents/agents/Agent.java",
+                           " M javaagents/src/main/java/massim/javaagents/agents/LocalMap.java",
+                           " M javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java",
+                           " M javaagents/src/main/java/massim/javaagents/agents/Observation.java",
+                           " M javaagents/src/main/java/massim/javaagents/agents/TurtleAnt.java",
+                           " M javaagents/src/main/java/massim/javaagents/agents/TurtleAntic2.java",
+                           " M javaagents/src/main/java/massim/javaagents/agents/TurtleAnticGuard.java",
+                           " M javaagents/src/test/java/massim/javaagents/agents/MapTeamMatchTest.java",
+                           " M javaagents/src/test/java/massim/javaagents/agents/MukkiAgentTest.java",
+                           " M javaagents/src/test/java/massim/javaagents/agents/TurtleAgentTest.java",
+                           " M scripts/test-strategy.ps1",
+                           "?? benchmark-results/",
+                           "?? javaagents/conf/MukkiAgents/turtle-policies/",
+                           "?? javaagents/src/main/java/massim/javaagents/agents/AssemblyCoordinator.java",
+                           "?? javaagents/src/main/java/massim/javaagents/agents/AssemblyPlan.java",
+                           "?? javaagents/src/main/java/massim/javaagents/agents/BankCollection.java",
+                           "?? javaagents/src/main/java/massim/javaagents/agents/PoseAnchor.java",
+                           "?? javaagents/src/main/java/massim/javaagents/agents/TurtlePolicy.java",
+                           "?? javaagents/src/main/java/massim/javaagents/agents/TurtleTeam.java",
+                           "?? javaagents/src/test/java/massim/javaagents/agents/AdaptiveScorer.java",
+                           "?? javaagents/src/test/java/massim/javaagents/agents/AssemblyEngineTest.java",
+                           "?? javaagents/src/test/java/massim/javaagents/agents/HeadToHeadMatch.java",
+                           "?? javaagents/src/test/java/massim/javaagents/agents/PlanningBudgetTest.java",
+                           "?? javaagents/src/test/java/massim/javaagents/agents/TurtleBankEngineTest.java",
+                           "?? scripts/__pycache__/",
+                           "?? scripts/report-dynamic-tuning.py",
+                           "?? scripts/report-head-to-head.py",
+                           "?? scripts/report-turtle-tuning.py",
+                           "?? scripts/run-mmd-opponent.py",
+                           "?? scripts/summarize-head-to-head.py",
+                           "?? scripts/test-assembly-matches.ps1",
+                           "?? scripts/test-head-to-head.ps1",
+                           "?? scripts/validate-turtle-banks.py"
+                       ],
+    "lengths":  [
+                    400
+                ],
+    "parallelMatches":  8,
+    "seeds":  [
+                  113,
+                  127
+              ],
+    "sourceAndBinaryHashes":  [
+                                  {
+                                      "sha256":  "ACA7C2FB7035C9A241CB725D3F9A815360578AD9B26A8439F77195FC432CE480",
+                                      "path":  "javaagents/target/javaagents-2022-1.1-jar-with-dependencies.jar"
+                                  },
+                                  {
+                                      "sha256":  "A56758ED6E9871EDD064D1674F12CC9D83106B256FCC2926E7546613FC5F8DAB",
+                                      "path":  "server/server-2022-1.1-jar-with-dependencies.jar"
+                                  },
+                                  {
+                                      "sha256":  "56EFE07B94905074CFED498780D1ACCF758B947150FCBC1F9849C8F68A2132EB",
+                                      "path":  "javaagents/conf/MukkiAgents/javaagentsconfig.json"
+                                  },
+                                  {
+                                      "sha256":  "FB6047A53B4F2DE6A6BB2DB5F0941DEFC894AE5BCBBBD4C1A70171D555537D32",
+                                      "path":  "javaagents/conf/MukkiAgents/eismassimconfig.json"
+                                  },
+                                  {
+                                      "sha256":  "98130FE9CE9A08844EEBD841872CB98A16C4CB415B3EC27C13FB7B3165D74F97",
+                                      "path":  "final_project_artifacts/cse431prelim.json"
+                                  },
+                                  {
+                                      "sha256":  "6CECBD8C9D3D16CDBCB3D85FCF9A150A9B33CF9CDD603A57B429D90F539B0463",
+                                      "path":  "javaagents/src/test/java/massim/javaagents/agents/HeadToHeadMatch.java"
+                                  },
+                                  {
+                                      "sha256":  "9542BEB7B053407265357F693BAA1337AC87BBFCDBE2D226DBCF0BCB93F1B06B",
+                                      "path":  "javaagents/src/test/java/massim/javaagents/agents/AdaptiveScorer.java"
+                                  },
+                                  {
+                                      "sha256":  "38F4A174B78232BB82D877D3D35B0B7FE5CB5B621F7921C913B44518D4D35C6B",
+                                      "path":  "scripts/run-mmd-opponent.py"
+                                  },
+                                  {
+                                      "sha256":  "56EFE07B94905074CFED498780D1ACCF758B947150FCBC1F9849C8F68A2132EB",
+                                      "path":  "javaagents/conf/MukkiAgents/javaagentsconfig.json"
+                                  },
+                                  {
+                                      "sha256":  "F28FA28194E94B70A6EB474993FE1FF3C09E248773CB26BC5D5F2E97B19BC34E",
+                                      "path":  "javaagents/src/main/java/massim/javaagents/agents/TurtlePolicy.java"
+                                  },
+                                  {
+                                      "sha256":  "A404B988E0EA671081E761D5A72E77C1FDDE622DDC001420254C792A1F4230FF",
+                                      "path":  "javaagents/src/main/java/massim/javaagents/agents/TurtleTeam.java"
+                                  },
+                                  {
+                                      "sha256":  "47416ED649B90E91014D66BEB4AB1171B892DF34096E02310FB4CC145DF85E4D",
+                                      "path":  "javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java"
+                                  }
+                              ],
+    "plannedMatches":  96
+}

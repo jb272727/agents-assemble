@@ -7,6 +7,15 @@ import static massim.javaagents.agents.LocalMap.*;
 
 /** One-turn, conservative gap selection; no enemy identity or persistent pursuit state. */
 final class TurtleAnticGuard {
+    static boolean threatened(Observation observation, LocalMap map, Set<Point> armor) {
+        if (armor.size() != 3 || observation.team.isEmpty()) return false;
+        List<Point> enemies = observation.things.stream()
+                .filter(t -> t.type().equals("entity") && !t.position().equals(Point.ZERO)
+                        && !t.details().equals(observation.team))
+                .map(Observation.Thing::position).toList();
+        return !enemies.isEmpty() && clearance(gap(armor), armor, armor, enemies, observation,
+                observation.maximumEnemySpeed(), map.topology()) <= observation.maximumEnemySpeed();
+    }
     static Action react(Observation observation, LocalMap map, Point position, Set<Point> armor) {
         if (armor.size() != 3 || observation.team.isEmpty()) return new Action("skip");
         List<Point> enemies = observation.things.stream()

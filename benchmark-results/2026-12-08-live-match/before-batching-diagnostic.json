@@ -1,0 +1,127 @@
+{
+    "smokeSteps":  120,
+    "fullLength":  false,
+    "cases":  [
+                  {
+                      "case":  "small-solo",
+                      "validation":  {
+                                         "passed":  true,
+                                         "complete":  true,
+                                         "matches":  2,
+                                         "plannedMatches":  2,
+                                         "unpairedMatches":  0,
+                                         "engineActions":  4800,
+                                         "errors":  [
+
+                                                    ],
+                                         "friendlyDeniedCollections":  0,
+                                         "friendlyFailedMovesIntoTurtle":  0,
+                                         "mmdTurnsOverBudget":  0,
+                                         "maxLocalTeamPlanningMs":  54
+                                     },
+                      "conditions":  {
+                                         "Steps":  400,
+                                         "Seed":  29,
+                                         "Types":  2,
+                                         "Max":  3,
+                                         "Events":  5,
+                                         "Name":  "small-solo",
+                                         "Map":  50,
+                                         "Min":  1,
+                                         "Team":  10
+                                     },
+                      "passed":  true
+                  },
+                  {
+                      "case":  "small-assembly",
+                      "validation":  {
+                                         "passed":  true,
+                                         "complete":  true,
+                                         "matches":  2,
+                                         "plannedMatches":  2,
+                                         "unpairedMatches":  0,
+                                         "engineActions":  4800,
+                                         "errors":  [
+
+                                                    ],
+                                         "friendlyDeniedCollections":  0,
+                                         "friendlyFailedMovesIntoTurtle":  0,
+                                         "mmdTurnsOverBudget":  0,
+                                         "maxLocalTeamPlanningMs":  68
+                                     },
+                      "conditions":  {
+                                         "Steps":  400,
+                                         "Seed":  43,
+                                         "Types":  4,
+                                         "Max":  4,
+                                         "Events":  20,
+                                         "Name":  "small-assembly",
+                                         "Map":  50,
+                                         "Min":  2,
+                                         "Team":  10
+                                     },
+                      "passed":  true
+                  },
+                  {
+                      "case":  "large-mixed",
+                      "validation":  {
+                                         "passed":  true,
+                                         "complete":  true,
+                                         "matches":  2,
+                                         "plannedMatches":  2,
+                                         "unpairedMatches":  0,
+                                         "engineActions":  19200,
+                                         "errors":  [
+
+                                                    ],
+                                         "friendlyDeniedCollections":  0,
+                                         "friendlyFailedMovesIntoTurtle":  0,
+                                         "mmdTurnsOverBudget":  0,
+                                         "maxLocalTeamPlanningMs":  754
+                                     },
+                      "conditions":  {
+                                         "Steps":  800,
+                                         "Seed":  71,
+                                         "Types":  4,
+                                         "Max":  4,
+                                         "Events":  5,
+                                         "Name":  "large-mixed",
+                                         "Map":  100,
+                                         "Min":  1,
+                                         "Team":  40
+                                     },
+                      "passed":  true
+                  },
+                  {
+                      "case":  "large-assembly",
+                      "validation":  {
+                                         "passed":  true,
+                                         "complete":  true,
+                                         "matches":  2,
+                                         "plannedMatches":  2,
+                                         "unpairedMatches":  0,
+                                         "engineActions":  19200,
+                                         "errors":  [
+
+                                                    ],
+                                         "friendlyDeniedCollections":  0,
+                                         "friendlyFailedMovesIntoTurtle":  0,
+                                         "mmdTurnsOverBudget":  0,
+                                         "maxLocalTeamPlanningMs":  2473
+                                     },
+                      "conditions":  {
+                                         "Steps":  800,
+                                         "Seed":  97,
+                                         "Types":  2,
+                                         "Max":  4,
+                                         "Events":  20,
+                                         "Name":  "large-assembly",
+                                         "Map":  100,
+                                         "Min":  2,
+                                         "Team":  40
+                                     },
+                      "passed":  true
+                  }
+              ],
+    "passed":  true
+}

@@ -18,6 +18,7 @@ public final class MukkiAgentTest {
         hazardsAndDeactivation();
         oneBlockDelivery();
         soloDeliveryTravels();
+        cancelledSoloDeliveryReleasesBlock();
         System.out.println("MukkiAgent strategy checks passed.");
     }
 
@@ -160,6 +161,18 @@ public final class MukkiAgentTest {
                 thing(1, -1, "dispenser", "b0"), zone("goalZone", 0, 1)), "move", "s");
         expect(h.turn(4, 4, "worker", "move", "success", List.of("s"), task, block, attached,
                 thing(1, -2, "dispenser", "b0"), zone("goalZone", 0, 0)), "submit", "task0");
+    }
+
+    private static void cancelledSoloDeliveryReleasesBlock() {
+        Harness h = new Harness("Mukki1");
+        Percept old = task("old", 1, 0), replacement = task("replacement", 0, 1);
+        Percept dispenser = thing(1, 0, "dispenser", "b0"), block = thing(1, 0, "block", "b0");
+        Percept goal = zone("goalZone", 0, 0), attached = zone("attached", 1, 0);
+        expect(h.turn(0, 0, "worker", "", "", List.of(), old, dispenser, goal), "request", "e");
+        expect(h.turn(1, 1, "worker", "request", "success", List.of("e"), old, dispenser, block, goal), "attach", "e");
+        expect(h.turn(2, 2, "worker", "attach", "success", List.of("e"), replacement, dispenser, block, goal, attached), "detach", "e");
+        expect(h.turn(3, 3, "worker", "detach", "failed_random", List.of("e"), replacement, dispenser, block, goal, attached), "detach", "e");
+        expect(h.turn(4, 4, "worker", "detach", "success", List.of("e"), replacement, dispenser, block, goal), "attach", "e");
     }
 
     private static Observation observation(Percept... extra) {

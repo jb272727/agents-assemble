@@ -1,7 +1,42 @@
 {
+  "turtle-policy": {
+    "dynamic": true,
+    "name": "live-stock-aware",
+    "max-active": 1,
+    "min-dispenser-upper-bound": 9,
+    "search-nodes-per-turn": 12000,
+    "enemy-observations": 3,
+    "traffic-age": 8,
+    "entry-distance": 3,
+    "max-setup-turns": 13,
+    "min-dwell-turns": 4,
+    "idle-turns": 4,
+    "bank-idle-turns": 8,
+    "reentry-cooldown": 40,
+    "protect-solo-turns": 16,
+    "min-alternative-distance": 8,
+    "prioritize-scoring": true,
+    "clean-setup": true,
+    "activity-based-release": true,
+    "assembly-first": true,
+    "reuse-constructor": true,
+    "prepare-constructor": true,
+    "dispenser-upper-bound": 0,
+    "clear-adjacent-damage": 16,
+    "step-recharge": 1,
+    "reuse-bank-stock": true,
+    "live-adaptation": {
+      "enabled": true,
+      "agents-per-turtle": 10,
+      "max-active": 4,
+      "minimum-useful-turns": 24,
+      "hazard-memory-turns": 12,
+      "minimum-energy": 50
+    }
+  },
   "agents": [
     {
-      "count": 10,
+      "count": -1,
       "start-index": 1,
       "agent-prefix": "MG",
       "entity-prefix": "connectionMG",

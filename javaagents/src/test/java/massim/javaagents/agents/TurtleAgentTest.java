@@ -23,18 +23,59 @@ public final class TurtleAgentTest {
             blockHandoffs();
             collectionBeforeDetachAcknowledgement();
             queuedBlockRequests();
+            queuedSameSideRequests();
+            cancelledDeferredHandoff();
+            deactivatedDeferredHandoffs();
             alternateRebuildAndFixedTypes();
             firstDispenserHintAndLifecycle();
             mapTeamBoundaries();
             prepareStation();
             deactivationRecovery();
             anticGuard();
+            stationaryEnemyAndOpeningPressure();
             baitGuard();
             baitRequiresVisibleReturnReserve();
             baitMovementAndHandoff();
             diggerWithShell();
+            externallyDraggedTurtle();
         } finally { System.setOut(output); }
         System.out.println("Turtle formation, collisions, handoffs, lifecycle, reactive guard, safe baiting, and digger checks passed.");
+    }
+
+    private static void stationaryEnemyAndOpeningPressure() throws Exception {
+        World world = new World(true, true);
+        world.mail.turtles().configurePolicy(new JSONObject().put("activity-based-release", true));
+        world.camp(3);
+        Position center = world.position();
+        Set<Point> initialShell = world.shell();
+        Direction opening = Arrays.stream(Direction.values()).filter(d -> !initialShell.contains(d.offset)).findFirst().orElseThrow();
+        call(world.grid, "moveWithoutAttachments", world.enemy,
+                Position.of(center.x + 2 * opening.offset.x(), center.y + 2 * opening.offset.y()));
+        for (int i = 0; i < 22; i++) world.tick();
+        check(world.agent.routineRelease(world.step), "A stationary enemy away from the protected opening must not hold a post indefinitely");
+        Set<Point> currentShell = world.shell();
+        opening = Arrays.stream(Direction.values()).filter(d -> !currentShell.contains(d.offset)).findFirst().orElseThrow();
+        call(world.grid, "moveWithoutAttachments", world.enemy,
+                Position.of(center.x + opening.offset.x(), center.y + opening.offset.y()));
+        for (int i = 0; i < 3; i++) world.tick();
+        check(!world.agent.routineRelease(world.step), "An enemy blocking the opening must retain the post even when rotation is blocked");
+    }
+
+    private static void externallyDraggedTurtle() throws Exception {
+        World world = new World(2, true);
+        world.camp(3); world.tick();
+        Direction side = Direction.toward(world.shell().iterator().next());
+        Object customer = world.attachCustomer(side); // Deliberately violate the bank protocol.
+        check(call(world.state, "handleMoveAction", customer, List.of("s")).equals("success"), "Reproduce external friendly drag");
+        Map<?, ?> snapshots = (Map<?, ?>) call(world.simulation, "preStep", world.step);
+        RequestActionMessage snapshot = (RequestActionMessage) snapshots.get("Turtle");
+        snapshot.updateIdAndDeadline(world.step, System.currentTimeMillis() + 2000);
+        List<Percept> current = new ArrayList<>(world.initial); current.add(new Percept("simStart"));
+        current.addAll(world.bridge.snapshot(new StepPercept(snapshot.makeContent())));
+        world.agent.setPercepts(current, world.previous); world.agent.prepareStep();
+        Position actual = world.position();
+        check(world.agent.bankPosition().equals(new Point(actual.x - 10, actual.y - 10)),
+                "A shared attachment drag must not leave the turtle's pose behind");
     }
 
     private static void armorAndFailedActions() throws Exception {
@@ -113,24 +154,105 @@ public final class TurtleAgentTest {
     }
 
     private static void queuedBlockRequests() throws Exception {
+        for (int variant = 0; variant < 3; variant++) {
+            World world = new World(variant, true);
+            int size = variant == 0 ? 4 : 3;
+            world.camp(size);
+            Set<Point> original = world.shell();
+            List<Direction> sides = Arrays.stream(Direction.values()).filter(d -> original.contains(d.offset)).toList();
+            RecordingAgent other = new RecordingAgent("OtherFriend", world.mail);
+            call(world.mail, "registerAgent", other, "MG");
+            world.alignCustomers(other);
+            world.request("Friend", "one", sides.get(0).offset);
+            world.untilStatus(world.friend, "released", "one", 4);
+            for (int i = 1; i < sides.size(); i++) {
+                String token = i == 1 ? "one" : "extra-" + i; // Same token, different sender.
+                world.request("OtherFriend", token, sides.get(i).offset);
+                world.untilStatus(other, "queued", token, 2);
+            }
+            int beforeCollection = world.actions.size();
+            for (int i = 0; i < sides.size(); i++) {
+                if (i > 0) {
+                    String token = i == 1 ? "one" : "extra-" + i;
+                    if (i == 1) world.failOnce.add("detach");
+                    world.untilStatus(other, "released", token, 4);
+                }
+                check(world.position().equals(world.dispenser) && world.attachments().size() == size - i - 1,
+                        "Serve queued customers from remaining stock without refilling or leaving D");
+                check(!world.agent.routineRelease(world.step), "Deferred replenishment must prevent routine retirement");
+                Object customer = world.takeBlock(sides.get(i));
+                for (int move = 0; move < 2; move++) check(call(world.state, "handleMoveAction", customer,
+                        List.of(sides.get(i).name)).equals("success"), "Collected blocks must leave room for later replenishment");
+            }
+            check(world.actions.subList(beforeCollection, world.actions.size()).stream()
+                    .allMatch(a -> a.equals("detach") || a.equals("skip")), "No replenishment actions before all queued stock is collected");
+            check(!world.friend.received("rebuilt", "one"), "Deferred stock must not be reported replenished early");
+            world.failOnce.addAll(Set.of("move", "request", "attach"));
+            world.untilStatus(world.friend, "rebuilt", "one", 80);
+            world.camp(size);
+            check(world.shell().equals(original), "Replenish every donated side and preserve the original opening");
+            check(world.failOnce.isEmpty(), "Deferred replenishment must recover from failed actions");
+            for (int i = 1; i < sides.size(); i++) check(other.received("rebuilt", i == 1 ? "one" : "extra-" + i),
+                    "Every deferred handoff must receive its completion status");
+        }
+    }
+
+    private static void queuedSameSideRequests() throws Exception {
+        // Queue the second request while the same side is still owned, before detachment is reconciled.
+        World queued = new World(false, true);
+        queued.camp(4);
+        queued.request("Friend", "first", Direction.E.offset);
+        queued.request("Friend", "second", Direction.E.offset);
+        queued.request("Friend", "third", Direction.N.offset);
+        expect(queued.tick(), "detach", "e");
+        queued.untilStatus(queued.friend, "released", "first", 3);
+        Object firstCustomer = queued.takeBlock(Direction.E);
+        for (int i = 0; i < 3; i++) check(call(queued.state, "handleMoveAction", firstCustomer, List.of("e")).equals("success"),
+                "Move the first customer clear of the next pickup");
+        int beforeNext = queued.actions.size();
+        queued.untilStatus(queued.friend, "released", "third", 4);
+        check(!queued.friend.received("rebuilt", "first") && queued.actions.subList(beforeNext, queued.actions.size())
+                .stream().allMatch(a -> a.equals("detach") || a.equals("skip")),
+                "A request for depleted stock must not block another customer's available side");
+        Object thirdCustomer = queued.takeBlock(Direction.N);
+        for (int i = 0; i < 2; i++) check(call(queued.state, "handleMoveAction", thirdCustomer, List.of("n")).equals("success"),
+                "Move the collected north block clear of replenishment");
+        queued.untilStatus(queued.friend, "rebuilt", "first", 20);
+        queued.untilStatus(queued.friend, "released", "second", 4);
+        queued.takeBlock(Direction.E);
+        queued.untilStatus(queued.friend, "rebuilt", "second", 20);
+        check(queued.attachments().size() == 4, "A queued request for depleted stock must wait for replenishment");
+    }
+
+    private static void cancelledDeferredHandoff() throws Exception {
         World world = new World(false, true);
         world.camp(4);
-        RecordingAgent other = new RecordingAgent("OtherFriend", world.mail);
-        call(world.mail, "registerAgent", other, "MG");
-        world.alignCustomers(other);
-        world.request("Friend", "one", Direction.E.offset);
-        world.untilStatus(world.friend, "released", "one", 4);
-        world.request("OtherFriend", "one", Direction.N.offset); // Same token, different sender.
-        world.untilStatus(other, "queued", "one", 2);
-        check(world.attachments().size() == 3, "Keep subsequent requests queued until the current shell is rebuilt");
+        world.request("Friend", "first", Direction.E.offset);
+        world.untilStatus(world.friend, "released", "first", 4);
+        world.request("Friend", "second", Direction.N.offset);
+        world.untilStatus(world.friend, "queued", "second", 2);
         world.takeBlock(Direction.E);
-        world.untilStatus(world.friend, "rebuilt", "one", 20);
-        world.untilStatus(other, "released", "one", 4);
-        check(world.position().equals(world.dispenser) && world.attachments().size() == 3,
-                "Serve the next request at D after restoring the previous block");
-        world.takeBlock(Direction.N);
-        world.untilStatus(other, "rebuilt", "one", 20);
-        check(world.attachments().size() == 4 && world.position().equals(world.dispenser), "Complete the queued handoff");
+        world.untilStatus(world.friend, "released", "second", 4);
+        world.mail.sendMessage(new Percept("turtleCancel", new Identifier("second")), "Turtle", "Friend");
+        world.untilStatus(world.friend, "cancelled", "second", 6);
+        world.untilStatus(world.friend, "rebuilt", "first", 20);
+        check(world.attachments().size() == 4, "Reclaim a cancelled donation and still replenish the earlier collection");
+    }
+
+    private static void deactivatedDeferredHandoffs() throws Exception {
+        World world = new World(false, true);
+        world.camp(4);
+        world.request("Friend", "first", Direction.E.offset);
+        world.untilStatus(world.friend, "released", "first", 4);
+        world.request("Friend", "second", Direction.N.offset);
+        world.untilStatus(world.friend, "queued", "second", 2);
+        world.takeBlock(Direction.E);
+        world.untilStatus(world.friend, "released", "second", 4);
+        call(world.entity, "decreaseEnergy", 100);
+        check(world.tick().getName().equals("skip"), "Deactivation takes priority over queued service");
+        check(world.friend.received("cancelled", "first") && world.friend.received("cancelled", "second"),
+                "Deactivation must cancel active and deferred handoffs");
+        world.camp(4);
     }
 
     private static void collectionBeforeDetachAcknowledgement() throws Exception {
@@ -256,11 +378,22 @@ public final class TurtleAgentTest {
                 Position.of(center.x + 2 * gap.offset.x(), center.y + 2 * gap.offset.y()));
         world.failOnce.add("rotate");
         check(world.tick().getName().equals("rotate"), "Actual decoy must react to an approaching enemy");
+        int failedTurn = world.step - 1;
         check(world.tick().getName().equals("rotate"), "Failed rotation must preserve the true armor and be retried");
         Set<Position> after = new HashSet<>();
         for (Object block : world.attachments()) after.add((Position) call(block, "getPosition"));
         check(after.contains(Position.of(center.x + gap.offset.x(), center.y + gap.offset.y()))
                 && !after.equals(occupied), "A successful rotation must put armor in the former opening");
+        call(world.grid, "moveWithoutAttachments", world.enemy, Position.of(25, 25));
+        world.tick();
+        int successfulTurn = failedTurn + 1;
+        check(!world.agent.routineRelease(successfulTurn + 10) && world.agent.routineRelease(successfulTurn + 11),
+                "A confirmed enemy-driven rotation must commit the next ten full simulation turns");
+        Direction donation = Direction.toward(world.shell().iterator().next());
+        world.request("Friend", "arriving-during-release", donation.offset);
+        check(!world.agent.routineRelease(successfulTurn + 11),
+                "An aligned bank request waiting in the inbox must prevent routine retirement");
+        world.untilStatus(world.friend, "released", "arriving-during-release", 4);
     }
 
     private static Action guard(Set<Point> armor, String team, int speed, Percept... extra) {
@@ -634,11 +767,12 @@ public final class TurtleAgentTest {
             mail.sendMessage(TurtleMessages.requestBlock(token, offset.x(), offset.y()), "Turtle", sender);
         }
 
-        void takeBlock(Direction side) throws Exception {
+        Object takeBlock(Direction side) throws Exception {
             Object customer = attachCustomer(side);
             check(tick().getName().equals("skip") && position().equals(dispenser),
                     "Attachment without movement must not trigger rebuilding or transfer ownership back to the turtle");
             check(call(state, "handleMoveAction", customer, List.of(side.name)).equals("success"), "Friendly must carry the donated block away");
+            return customer;
         }
 
         Object attachCustomer(Direction side) throws Exception {

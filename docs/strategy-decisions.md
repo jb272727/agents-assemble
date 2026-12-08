@@ -1,22 +1,81 @@
 # MukkiAgent strategy decisions
 
-Updated December 7, 2026. The December 1 preliminary-test proposals are preserved
-below as historical context. The accepted turtle policy in the next section is
-the current direction for future turtle work.
+Updated December 8, 2026. The December 1 preliminary-test proposals are preserved
+below as historical context. The accepted turtle policy below is
+the current policy for turtle work.
 
 `javaagents/conf/MukkiAgents/` remains the configuration reference; its deployed
-lineup is still ten `MukkiAgent` workers. The scoring implementation is described
-under **ACTUAL DESIGN DECISIONS FOR NOW** below. Optional turtle behavior and
+lineup follows the server-discovered `MukkiAgent` roster. Current scoring combines solo deliveries
+with the temporary assembly squads described below; the older scoring decisions
+remain historical context. Optional turtle behavior and
 handoff support are documented in [Turtle dispenser behaviors](turtle-behaviors.md).
+
+## Final-match readiness (December 8, 2026)
+
+Prof. Heflin's [complete email and readiness assessment](final-match-readiness.md)
+announce 10–40 agents, maps from 50×50 to 100×100, 400–800 steps, task sizes with
+minimum 1 or 2 and maximum 3 or 4, 2–4 block types, and 5%–20% dynamic events.
+The email does not specify dispenser counts. The authoritative live profile now
+uses zero to mark that upper bound unknown and requires a known alternative
+friendly source before admitting a bank.
+
+Automatic roster sizing through EIS and the Java scheduler, verified active
+membership per simulation, and live horizon/deadline handling are implemented.
+The [live turtle policy](live-turtle-policy.md) reserves scorers by current task
+size, allows up to one bank per ten active agents (hard ceiling four), and reacts
+to observed hazards and remaining time. The supplied protocol
+already reports team size, match length and role capabilities; other hidden
+generator settings require announcements or observation with uncertainty.
+Continuous friendly bank availability and validation at the new match sizes
+remain necessary before raising turtle staffing. The ten-agent cap-one result
+below remains evidence for its tested profile, not a validated cap for every
+final-match configuration. Current rules and checks are documented separately
+from historical performance results; full-length final-match tuning remains work.
 
 ## Accepted turtle policy (December 7, 2026)
 
 These are accepted strategy decisions, with provisional staffing numbers to
-evaluate in matches. Traffic-based target selection, map-aligned coordination,
-dynamic switching between scoring and turtling, the engagement timer, automatic
-worker bank collection, and assistance/counterattack behavior are planned work.
-Selectable turtle controllers and their shell-block handoff protocol already
-exist. Recording this policy does not change the deployed lineup.
+evaluate in matches. Traffic-based target selection, distinct target claims,
+map-aligned bank collection (solo and assembly), dynamic switching, ten-turn
+engagement retention, distress calls, and routed combat help are implemented.
+The configured roster uses automatic `MukkiAgent` instances; available workers can
+temporarily run `TurtleAntic2` inside the same agent/mailbox identity. The
+`turtle-policy` block in the authoritative configuration enables this behavior
+and supplies planning bounds and damage settings for the supplied server profile.
+
+The December 8 operational settings also expose the active cap, enemy-observation
+threshold, affordable setup limit, scoring protection, idle/setup release timers,
+and reentry cooldown. Live allocation currently permits up to one
+dynamic bank per ten active agents, capped at four and reduced for local scorer
+reserves and risk. The per-type staffing table below remains a provisional budget
+reference; it does not require filling those slots. Dynamic caps zero through
+four are compared separately in the [tuning trials](../benchmark-results/2026-12-08-dynamic-turtles/report.html).
+
+The live policy builds on stock-aware-opportunities and uses constructor for scoring as well as banking: the current
+controller implements one-cell moves for both worker and constructor, and both
+provide its collection/assembly actions. Keeping this productive role avoids a
+role-zone round trip at each transition. A zero-cap comparison keeps the same
+prepared scoring role. Assembly work and every feasible solo delivery take
+priority over a new post. Fresh aligned collection intent also protects a
+friendly's source while the bank would still be under construction. Current live
+admission requires another known available source of the same type. The earlier
+fixed tuning profile used a minimum announced upper bound of nine; its score
+results below apply to that frozen profile, not to the live scaling rules.
+A bank finishes queued requests and any refill before
+routine release, retains the successful defensive-rotation hold, and returns to
+scoring without another role adoption. Setup must have known space for the shell.
+An idle post can return to a feasible scoring job, while actual opening pressure,
+attacks, and the ten-turn successful-rotation hold retain engagement. A returning
+scorer keeps one shell block when it can complete a feasible solo task, instead
+of dropping that stock and collecting another block.
+
+The historical fixed December 8 settings gained 44.58 mean score-margin points versus
+their matched zero-cap controls in the final 96-game confirmation on four fresh
+seeds. The deterministic self-play/adaptive subset gained 18.75, positive on each
+seed. Caps one through four tied in the final development sweep because only one
+post at a time qualified. Earlier promising settings failed confirmation and are
+preserved in the tuning report. These are sample results; MMD scheduling remains
+variable, including runs where no turtle activates.
 
 ### Turtle behavior and integration
 
@@ -26,12 +85,15 @@ reactive rotation. `TurtleAntic2` is the preferred solo variant, retaining its
 safe leave-and-return check before stepping off D. The four-block `TurtleAnt`
 controller remains available in the code, but is outside this planned allocation.
 
-The other cooperating subagent/behavior types are still to be determined. Wiring
-them to turtles remains required work: identifying friendly banks, sharing
-target/occupancy information, requesting and collecting donations, coordinating
-replenishment, handing off between scoring and turtle behavior, and responding
-to distress calls. Reuse the existing agent/mailbox boundary and handoff protocol
-where appropriate. Do not assume that current workers already do these things.
+Workers identify banks, share occupancy, request donations while approaching,
+collect only after confirmed detachment, and leave replenishment to the donor.
+Customer leases reserve individual shell tiles. The turtle serializes physical
+donations, serving queued requests from remaining stock before replenishing;
+depleted-side requests wait without blocking other available sides. All deferred
+donations are then replenished before routine release. Cancelled pickups reclaim
+an uncollected loose donation. Assembly builders/couriers use the same collection
+policy. An idle worker can answer a distress call if a traversable route, any digger adoption,
+the first attack, and an ordering margin fit the survival window.
 
 Shared locations must use a verified merged map or known transform between the
 participants' private map frames. Map alignment and teammate positions/capabilities
@@ -41,7 +103,7 @@ raw coordinates cannot establish that an ally or enemy is nearby.
 Verified alignment, map sharing, map-team routing, and fresh team-only peer state
 are now implemented by the [map-team infrastructure](map-teams.md). Automatic
 bank collection, staffing, dynamic behavior changes, and combat/help allocation
-still require the strategy integration described here.
+now use those verified map-team boundaries.
 
 ### Strongest dispenser targets
 
@@ -80,8 +142,9 @@ or serving bank customers toward the active cap.
 Use the announced server configuration to choose an initial band. If its bounds
 span bands, provisionally start with the smaller turtle budget associated with
 the upper dispenser bound, then reconsider using discoveries and observed traffic.
-Thus the supplied 8-12-per-type preliminary profile starts in the 1-2 dynamic
-turtle band. This boundary choice is provisional. Client connection settings do
+Thus an explicitly announced 8-12-per-type preliminary profile would start in the
+1-2 dynamic turtle band. The final email announces no such bound; the current
+live policy keeps total supply unknown. This boundary choice is provisional. Client connection settings do
 not reveal the live dispenser count; server bounds are planning information,
 and actual counts and locations are discovered through play.
 
@@ -175,15 +238,18 @@ unconditional constants. See the [damage settings](../final_project_artifacts/cs
 [clear damage rules](scenario.md#clear), and
 [recharge implementation](https://github.com/agentcontest/massim_2022/blob/v1.1.1/server/src/main/java/massim/game/environment/positionable/Entity.java#L60-L65).
 
-**Combat capability is an unresolved integration requirement.** Under the
+**Combat capability must be checked before assigning help.** Under the
 supplied standard roles, constructor, worker, and explorer have clear range one
 and cannot damage agents; digger has damaging clear range five. The current
 constructor turtle cannot retaliate merely by issuing `clear`, and an empty
-speed-two worker is not yet a combat helper. Adopting digger requires a role
+speed-two worker is not immediately a combat helper. Adopting digger requires a role
 zone, so include that delay rather than assuming an instant combat switch.
-Keep constructor as the implemented default until the cooperating combat
-behavior is chosen and wired up. Record counterattacking and calling for help as the desired
-combat-capable response, with help-calling still useful for a constructor turtle.
+Constructor remains the turtle default. Help calls now select an available
+unloaded worker only when its actual one-cell route, digger adoption where
+needed, and first attack fit the window. One helper commits to a call at a time.
+Only a role with damaging clear range may counterattack a confirmed visible
+enemy; constructor turtles request help and retain their bank. A low-energy
+turtle without timely combat support may attempt a feasible retreat.
 See the [role settings](../server/conf/sim/roles/standard.json) and
 [damage capability check](https://github.com/agentcontest/massim_2022/blob/v1.1.1/server/src/main/java/massim/game/GameState.java#L521-L545).
 
@@ -193,8 +259,8 @@ Use the TurtleAntic family for every planned turtle; keep the simpler solo
 `TurtleAntic2` direction: three directly attached blocks, reactive rotation,
 and movement off D to bait enemies only when the complete leave-and-return
 footprint is established safe **before departure**. Constructor remains the
-implemented server role; combat role selection and retaliation require the
-integration described above. Details
+implemented server role; routed digger help supplies the combat capability
+described above. Details
 and current visibility limits are in the [behavior guide](turtle-behaviors.md#solo-baiting-with-turtleantic2).
 
 ## Accepted map-team policy (December 7, 2026)
@@ -250,10 +316,35 @@ use proven aliases without changing private poses or active targets. See
 rules, APIs, limitations, and validation. The [incoming-change audit](map-sync-review.md)
 preserves the findings about the original unsafe position/survey prototype.
 
-Scoring remains independent one-block work. Automatic bank collection, turtle
-deployment/staffing, dynamic scoring/turtle switching, combat roles, engagement
-timers, and assistance/counterattack policy remain separate turtle strategy work;
-the map/team prerequisites for those integrations are now available.
+Scoring now includes temporary builder/courier assembly inside verified map teams.
+Bank collection, turtle deployment/staffing, dynamic scoring/turtle switching,
+engagement timers, and routed combat assistance now use those map/team prerequisites.
+
+## Implemented assembly policy (December 7, 2026)
+
+Goal #2 is implemented through per-worker builder/courier coordination. Preserve
+all task requirements, choose a goal-near builder from available aligned workers,
+and recruit a capable courier with a feasible pickup/delivery estimate before the
+deadline. Protect already carried solo deliveries. Reserve the agent, delivery,
+assembly area, and pickup source; never assign work across unverified map frames.
+
+Build the connected shape at a current goal in the required final orientation.
+Use one active courier per builder, matching future-turn connection actions,
+confirmed connections and detaches, and a fresh unloaded peer report before the
+next delivery. Reuse released couriers for larger shapes. Check the full typed
+structure before submission. Unsupported/inaccessible shapes retain the solo
+fallback. Expiring commitments, failed-action retries, block-loss detection,
+blocked-site avoidance, task cancellation, and helper-loss recovery are active.
+
+The engine regression suite demonstrates two-agent two-block scoring and larger
+two-agent tasks, including four blocks with three courier deliveries. See
+[development details and validation](development.md#multi-block-assembly). These
+in-process tests establish behavior, not competitive throughput.
+
+The assembly ordering needed for #2 is included. Goal #3 is not a prerequisite:
+bounded A* remains in place, and reusable route/plan caching is deferred and may
+be dropped. The historical planning/caching proposal below does not authorize a
+separate caching implementation.
 
 ## Earlier preliminary-test proposals
 
@@ -321,7 +412,7 @@ Also defer flexible defenders, multiple production groups, remote assembly, cach
 
 The completion check is concrete: all configured agents connect, the team records a nonzero score in a full run on the supplied preliminary setup, and it continues responding through the end. A custom one-block-only practice setup is useful for debugging but does not establish readiness for the supplied test. Record the configuration, revision, and replay for the successful run. Proposals remain unimplemented until verified in the client.
 
-ACTUAL DESIGN DECISIONS FOR NOW:
+Earlier scoring implementation (superseded by the implemented assembly policy above):
 
 Implementation: all MukkiAgents seek a role zone and adopt **worker** only,
 overriding the worker/digger staffing suggestion below. Each agent keeps its own

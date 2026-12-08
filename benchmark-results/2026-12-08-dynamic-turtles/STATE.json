@@ -1,0 +1,97 @@
+{
+  "updated": "2026-12-08",
+  "phase": "complete",
+  "request": "Tune dynamic admission/release and test caps 0..4 until a configuration beats a matched cap-zero baseline.",
+  "training": {
+    "seed": 17,
+    "roots": [
+      "fair-selective",
+      "fair-responsive",
+      "fair-sustained",
+      "fair-prepared",
+      "fair-prepared-selective"
+    ],
+    "matchesPerRoot": 40,
+    "winner": "prepared",
+    "cap": 2,
+    "pairedMeanMarginGain": 42.5
+  },
+  "validation": {
+    "root": "validation-prepared",
+    "opponents": [
+      "self",
+      "adaptive",
+      "mmd"
+    ],
+    "seeds": [
+      29,
+      43
+    ],
+    "steps": 400,
+    "profiles": [
+      "scarce",
+      "plentiful"
+    ],
+    "sides": [
+      "A",
+      "B"
+    ],
+    "caps": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "plannedMatches": 120,
+    "searchNodesPerTurn": 12000,
+    "complete": true,
+    "gainByCap": {
+      "0": 0,
+      "1": 52.5,
+      "2": 19.5833333333,
+      "3": 5.4166666667,
+      "4": -19.1666666667
+    }
+  },
+  "deployment": "Stock-aware-opportunities retained in authoritative MukkiAgents configuration, max-active 1, min dispenser upper bound 9, search allowance 12000.",
+  "fairness": "Admission estimates use a separate 3000-node view. Ordinary planning uses a shared 12000-node turn allowance during these comparisons. No-promotion local controls must match cap zero. Old controlled/screen runs shared the scoring allowance and are excluded.",
+  "agentJarSha256": "9b4d20d35d9ff579d094f4fbd853d61b8b77e158e34c4b70e42ec2271bd5109d",
+  "resumeCommand": ".\\scripts\\test-head-to-head.ps1 -SkipBuild -Resume -PolicyStaffing -Turtles 0 -DynamicCaps 0,1 -PolicyFile javaagents/conf/MukkiAgents/turtle-policies/stock-aware-opportunities.json -SearchNodesPerTurn 12000 -Opponents self,adaptive,mmd -Seeds 211,223,239,251 -Steps 400 -Profiles scarce,plentiful -Sides A,B -MaxParallel 8 -Output javaagents/target/dynamic-tuning/confirmation-stock",
+  "next": [],
+  "confirmation": {
+    "root": "confirmation-prepared-cap1",
+    "seeds": [
+      59,
+      71
+    ],
+    "caps": [
+      0,
+      1
+    ],
+    "repeats": 2,
+    "plannedMatches": 96,
+    "settingsFile": "javaagents/conf/MukkiAgents/javaagentsconfig.json"
+  },
+  "rejectedConfirmations": [
+    {
+      "root": "confirmation-prepared-cap1",
+      "reason": "Validation gain failed on seeds 59/71",
+      "meanMarginChange": -8.9583333333
+    },
+    {
+      "root": "confirmation-supply-aware",
+      "reason": "Plentiful-only refinement failed on seeds 83/97",
+      "meanMarginChange": -55
+    }
+  ],
+  "finalResult": {
+    "batch": "confirmation-stock",
+    "matches": 96,
+    "cap": 1,
+    "meanMarginGain": 44.583333333333336,
+    "localMeanMarginGain": 18.75,
+    "allAuditsPassed": true
+  },
+  "report": "benchmark-results/2026-12-08-dynamic-turtles/report.html"
+}
