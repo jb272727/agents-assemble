@@ -13,6 +13,7 @@ public abstract class Agent {
     private final String name;
     private final MailService mailbox;
     private final Set<Percept> percepts = Collections.synchronizedSet(new HashSet<>());
+    private boolean mapSimulationActive;
 
     /**
      * Constructor
@@ -36,6 +37,9 @@ public abstract class Agent {
      */
     public abstract eis.iilang.Action step();
 
+    /** Reconcile and publish the current snapshot before any agent chooses its action. */
+    public void prepareStep() {}
+
     /**
      * @return the name of the agent
      */
@@ -51,7 +55,42 @@ public abstract class Agent {
      * @param sender the agent sending the message
      */
     protected void sendMessage(Percept message, String receiver, String sender){
-        mailbox.sendMessage(message, receiver, sender);
+        if (name.equals(sender)) mailbox.sendMessage(message, receiver, name);
+    }
+
+    protected boolean isTeammate(String other) {
+        return mailbox.sameTeam(name, other);
+    }
+
+    private MapSyncManager mapSync() { return mailbox.maps(); }
+    protected final Set<String> mapTeamMembers() { return mapSync().teamMembers(name); }
+    protected final String mapSimulation() { return mapSync().simulation(name); }
+    protected final MapSyncManager.Dimensions mapDimensions() { return mapSync().dimensions(name); }
+
+    protected final void beginMapSimulation() {
+        if (!mapSimulationActive) { mapSync().begin(this); mapSimulationActive = true; }
+    }
+
+    protected final void endMapSimulation() {
+        if (mapSimulationActive) mapSync().end(this);
+        mapSimulationActive = false;
+    }
+
+    protected final void shareMap(Observation observation, LocalMap map, LocalMap.Point position,
+                                  Set<LocalMap.Point> blocks) {
+        mapSync().publish(this, observation, map, position, blocks);
+    }
+
+    protected final Optional<MapSyncManager.Location> mapLocation(LocalMap.Point point) {
+        return mapSync().location(name, point);
+    }
+
+    protected final Optional<LocalMap.Point> localLocation(MapSyncManager.Location location, int maximumAge) {
+        return mapSync().translate(name, location, maximumAge);
+    }
+
+    protected final List<MapSyncManager.Peer> mapPeers(int maximumAge) {
+        return mapSync().peers(name, maximumAge);
     }
 
     /**
@@ -60,7 +99,7 @@ public abstract class Agent {
      * @param sender the agent sending the message
      */
     void broadcast(Percept message, String sender){
-        mailbox.broadcast(message, sender);
+        if (name.equals(sender)) mailbox.broadcast(message, name);
     }
 
     /**

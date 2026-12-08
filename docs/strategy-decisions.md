@@ -1,8 +1,261 @@
-# MukkiAgent preliminary-test design decisions
+# MukkiAgent strategy decisions
 
-Updated December 1, 2026. Scope: the preliminary test in 48 hours.
+Updated December 7, 2026. The December 1 preliminary-test proposals are preserved
+below as historical context. The accepted turtle policy in the next section is
+the current direction for future turtle work.
 
-The first sections preserve the earlier **simplified proposals**. The accepted decisions and current implementation are recorded under **ACTUAL DESIGN DECISIONS FOR NOW** below. Tournament optimization can follow the preliminary test.
+`javaagents/conf/MukkiAgents/` remains the configuration reference; its deployed
+lineup is still ten `MukkiAgent` workers. The scoring implementation is described
+under **ACTUAL DESIGN DECISIONS FOR NOW** below. Optional turtle behavior and
+handoff support are documented in [Turtle dispenser behaviors](turtle-behaviors.md).
+
+## Accepted turtle policy (December 7, 2026)
+
+These are accepted strategy decisions, with provisional staffing numbers to
+evaluate in matches. Traffic-based target selection, map-aligned coordination,
+dynamic switching between scoring and turtling, the engagement timer, automatic
+worker bank collection, and assistance/counterattack behavior are planned work.
+Selectable turtle controllers and their shell-block handoff protocol already
+exist. Recording this policy does not change the deployed lineup.
+
+### Turtle behavior and integration
+
+**All dedicated and dynamic turtle allocations should use TurtleAntic-style
+behavior for now:** three directly attached blocks, one open bait side, and
+reactive rotation. `TurtleAntic2` is the preferred solo variant, retaining its
+safe leave-and-return check before stepping off D. The four-block `TurtleAnt`
+controller remains available in the code, but is outside this planned allocation.
+
+The other cooperating subagent/behavior types are still to be determined. Wiring
+them to turtles remains required work: identifying friendly banks, sharing
+target/occupancy information, requesting and collecting donations, coordinating
+replenishment, handing off between scoring and turtle behavior, and responding
+to distress calls. Reuse the existing agent/mailbox boundary and handoff protocol
+where appropriate. Do not assume that current workers already do these things.
+
+Shared locations must use a verified merged map or known transform between the
+participants' private map frames. Map alignment and teammate positions/capabilities
+are prerequisites for the nearby-ally and assistance policies below; unaligned
+raw coordinates cannot establish that an ally or enemy is nearby.
+
+Verified alignment, map sharing, map-team routing, and fresh team-only peer state
+are now implemented by the [map-team infrastructure](map-teams.md). Automatic
+bank collection, staffing, dynamic behavior changes, and combat/help allocation
+still require the strategy integration described here.
+
+### Strongest dispenser targets
+
+Favor dispensers with **high enemy traffic**, **costly alternatives**, and
+**high friendly traffic**. Enemy traffic gives the turtle someone to disrupt;
+costly alternatives make switching sources expensive; friendly traffic lets the
+same turtle contribute to our scoring as a block bank. Friendly dependence is
+a benefit when the bank can serve it efficiently.
+
+Workers should slightly prefer ready friendly turtle banks when expected
+collection-and-delivery times are otherwise comparable. Request a shell block
+while approaching so detachment can overlap travel, attach it, and leave the
+turtle to replenish. Include expected queue/refill waits in that preference;
+avoid long detours to an unavailable bank. Coordinate distinct dispenser targets
+so multiple turtles do not spend their slots trying to occupy the same D tile.
+
+### Staffing by configured dispensers per block type
+
+The table is for a ten-agent team. Counts are **per block type**, not total
+dispensers. Dedicated turtles are included in the active total; the remaining
+turtle slots are dynamic, and the rest of the team scores or explores.
+
+| Configured dispensers per type | Active turtle budget out of 10 | Dedicated baseline | Target policy |
+| --- | --- | --- | --- |
+| 1-3 | Aim for 4 when useful; cap at 5 | About 2 | Slight preference for monopolizing one demanded block type; use dynamic turtles to complete coverage or staff other valuable banks. |
+| 4 | Provisional: use the 5-8 policy, cap at 3 | About 1 | Transition band; this value was not explicitly settled. Favor useful individual banks unless type coverage is inexpensive. |
+| 5-8 | Usually 2; cap at 3 | About 1 | Favor enemy-frequented dispensers with costly alternatives; fill extra slots dynamically. |
+| 9 or more | 1-2; cap at 2 | None required | Dynamic turtles at demonstrated opportunities; keep most agents scoring. |
+
+These are budgets, not quotas. Do not fill a slot without a useful distinct
+dispenser. For example, three block types with one dispenser each provide only
+three distinct targets, so the low-count budget does not justify four or five
+turtles on those same dispensers. Count turtles building, guarding, replenishing,
+or serving bank customers toward the active cap.
+
+Use the announced server configuration to choose an initial band. If its bounds
+span bands, provisionally start with the smaller turtle budget associated with
+the upper dispenser bound, then reconsider using discoveries and observed traffic.
+Thus the supplied 8-12-per-type preliminary profile starts in the 1-2 dynamic
+turtle band. This boundary choice is provisional. Client connection settings do
+not reveal the live dispenser count; server bounds are planning information,
+and actual counts and locations are discovered through play.
+
+Monopolizing a type is a soft preference in the low-count band. Prefer a type
+needed by active tasks, with coverage feasible within the turtle budget and
+friendly collection maintained through the banks. Individual high-value targets
+can take priority over completing an expensive monopoly.
+
+### Dynamic promotion and engagement retention
+
+A scoring or exploring agent may become a dynamic turtle only when a slot is
+available, a friendly with a verified merged map/alignment is nearby, and there
+is evidence that the dispenser is valuable. Such evidence can be a known nearby
+enemy, observed or reliably reported enemy use/frequenting of this dispenser,
+or a strong target assessment from **high enemy traffic, costly alternatives,
+and high friendly traffic**. Mere discovery of a dispenser is insufficient.
+
+Check that the nearby friendly is still known to be nearby; prefer support
+within the assistance travel window below. Reports should retain their source
+and observation step so stale traffic or position reports are not treated as
+current presence. Prefer an idle agent or one doing low-importance work whose
+interruption costs little; protect imminent submissions and important deliveries.
+This is a change of Java behavior, not necessarily a change of the simulation's
+server-defined role.
+
+**An agent must remain a turtle while it believes an enemy is trapped in a
+navigation cycle.** Start with a simple ten-turn recency heuristic: a confirmed
+successful enemy-driven defensive rotation commits the dynamic turtle for the
+next ten simulation turns. Each further such rotation refreshes the window.
+Assembly, refill, and unrelated rotations do not refresh it; failed rotation
+attempts do not establish a new successful engagement.
+
+After ten full turns without an enemy-driven rotation, reassess whether the
+enemy cycle continues and whether the bank still warrants the slot. Continued
+observed enemy attempts also justify staying beyond the timer; the timer is a
+proxy, not proof that a cycle has ended. An ongoing attack/blocked-rotation
+engagement also prevents routine release merely because no rotation succeeded.
+A temporary scoring opportunity or a lower staffing budget must not evict a
+turtle believed to be actively trapping
+an enemy. Apply budget reductions by limiting new promotions and releasing
+unengaged turtles. Finish any outstanding bank handoff/refill before a routine
+return to scoring. Hazard escape and deactivation retain their existing priority.
+
+### Blocked rotations, counterattacks, and assistance
+
+When an enemy threatens the bait side and no safe defensive rotation is legal,
+or when the turtle is attacked, call for help from nearby map-aligned friendlies.
+An actual attack triggers the call even if rotation remains possible: the armor
+and rotation deny dispenser access but do not shield the turtle agent from
+ranged clear damage. A failed rotation alone is not proof of an enemy attack;
+inspect the blocking cells and attack evidence. Friendly traffic, obstacles,
+loose blocks, and random failures can also prevent a rotation.
+
+When a blocking/attacking enemy is confirmed, prefer holding the dispenser,
+counterattacking when capable, and calling for assistance over routinely
+abandoning the bank. Keep the turtle engaged while relief can arrive and the
+position remains defensible. Do not spend turns trying the same physically
+blocked rotation without responding to the threat. Target the confirmed enemy
+agent rather than its protected attached blocks. A blocked rotation without a
+hostile target calls for coordination or obstruction handling, not blind attacks.
+
+Send the turtle/dispenser location, attacker location when known, observation
+step, current energy, coordinate frame, and urgency/estimated survival window.
+Helpers need fresh aligned positions and should coordinate commitments so the
+team sends useful assistance without unnecessarily abandoning scoring jobs.
+Update or cancel the call when the attacker leaves, is disabled, or the turtle
+escapes/is deactivated. If timely capable help is unavailable and defeat is
+imminent, a feasible safe escape remains a survival fallback; blocked rotation
+by itself is not a reason to leave.
+
+Use a **nominal seven-turn assistance window** as the initial heuristic. The
+coarse distance screen is `distance <= 7 * effective movement speed`: seven
+tiles at one tile/turn, fourteen at two, twenty-one at three, and so on. Use the
+helper's actual movement capability with its current role, attachments, and
+implemented move actions, rather than its unloaded role maximum. The distance
+screen alone does not qualify a responder: estimate the traversable route to a
+position from which it can attack, include any role-zone trip/adoption and the
+first attack action, and allow a margin for action order and failures. Prefer a
+helper that can damage or finish the attacker before the turtle is disabled.
+Shorten the window when current energy, multiple attackers, or observed damage
+indicates less time remains.
+
+The seven-turn rationale is approximate. In the supplied preliminary settings,
+a full-energy agent has 100 energy, an adjacent damaging clear removes 16,
+and recharge is one per turn. One attacker landing an adjacent hit every turn
+can therefore disable a non-counterattacking turtle in seven successful hits.
+Existing damage, the turtle's own attack energy cost, attack distance, attacker
+count, misses, and action order change the available response time. Values must
+come from the applicable server settings/observations rather than become
+unconditional constants. See the [damage settings](../final_project_artifacts/cse431prelim.json),
+[clear damage rules](scenario.md#clear), and
+[recharge implementation](https://github.com/agentcontest/massim_2022/blob/v1.1.1/server/src/main/java/massim/game/environment/positionable/Entity.java#L60-L65).
+
+**Combat capability is an unresolved integration requirement.** Under the
+supplied standard roles, constructor, worker, and explorer have clear range one
+and cannot damage agents; digger has damaging clear range five. The current
+constructor turtle cannot retaliate merely by issuing `clear`, and an empty
+speed-two worker is not yet a combat helper. Adopting digger requires a role
+zone, so include that delay rather than assuming an instant combat switch.
+Keep constructor as the implemented default until the cooperating combat
+behavior is chosen and wired up. Record counterattacking and calling for help as the desired
+combat-capable response, with help-calling still useful for a constructor turtle.
+See the [role settings](../server/conf/sim/roles/standard.json) and
+[damage capability check](https://github.com/agentcontest/massim_2022/blob/v1.1.1/server/src/main/java/massim/game/GameState.java#L521-L545).
+
+### Solo formation and safety
+
+Use the TurtleAntic family for every planned turtle; keep the simpler solo
+`TurtleAntic2` direction: three directly attached blocks, reactive rotation,
+and movement off D to bait enemies only when the complete leave-and-return
+footprint is established safe **before departure**. Constructor remains the
+implemented server role; combat role selection and retaliation require the
+integration described above. Details
+and current visibility limits are in the [behavior guide](turtle-behaviors.md#solo-baiting-with-turtleantic2).
+
+## Accepted map-team policy (December 7, 2026)
+
+**Goal 1 is Dynamic Map Merging & Coordinate Alignment.** This policy supersedes
+the older D01/D03 limits on coordination and map sharing below. The
+`javaagents/conf/MukkiAgents/` configuration remains authoritative.
+
+Each agent begins with a private local map and a singleton **map team**. Agents
+with verified aligned/shared maps act as one team. A shared server faction or
+mailbox registration does not establish that relationship. Agents must make no
+position, availability, staffing, or capability assumptions about agents outside
+their map team, and must not direct ordinary commands or requests to them. A
+coordinate from one private frame has no meaning in an unaligned agent's frame.
+
+When friendly agents encounter each other, use their verified identities and a
+common observation reference to align coordinates, merge explored maps, and join
+the **entire two map teams** transitively. Resolve ambiguous anonymous sightings
+before joining; do not guess an identity from a name suffix or assume a survey
+result identifies the agent seen before that action executed. Discovery may
+cross team boundaries to establish the reference, without authorizing work
+orders or interpreting the discovery coordinates as shared locations.
+
+Keep each agent's pose, attachments, active task locations, and turtle target
+consistent in its private frame, with explicit transforms for shared locations.
+Location-bearing messages need the relevant frame and observation step, and
+discovery/coordination state must be scoped to the simulation. Merge observations
+with freshness/conflict rules rather than preserving moving occupants, clear
+markers, vanished obstacles, or moving goals indefinitely. Repeated encounters
+must agree with the existing transform or trigger revalidation; wrapping and
+world dimensions require verified evidence.
+
+Worker/turtle banking, nearby support, and later multi-agent work must obey the
+same map-team boundary. Within a team, use fresh actual positions/capabilities
+before assigning location-dependent work. Identity and alignment remain required
+even for a relative shell-block request.
+
+**Implementation status:** workers and turtles now publish reconciled snapshots
+before action selection. Unique same-step encounters establish alignment, merge
+explored observations, and join map teams transitively. Normal mailbox traffic,
+including shell-block handoffs, is restricted to verified map teams. Typed
+dispenser hints include their simulation, private frame, and observation step;
+the receiving turtle translates them. Fresh peer position/capability reports are
+available only inside the team. A new simulation invalidates all old membership
+and locations. Ambiguous or incomplete discovery evidence defers joining.
+
+Repeat encounters infer proven wrapping periods; continuous straight relative
+motion and the first uniquely identified wrapped sighting can certify an exact
+axis size. A period inferred across an observation gap may be a multiple of the
+minimal dimension and is reported accordingly. Pathfinding and footprint checks
+use proven aliases without changing private poses or active targets. See
+[Map teams and coordinate alignment](map-teams.md) for the protocol, freshness
+rules, APIs, limitations, and validation. The [incoming-change audit](map-sync-review.md)
+preserves the findings about the original unsafe position/survey prototype.
+
+Scoring remains independent one-block work. Automatic bank collection, turtle
+deployment/staffing, dynamic scoring/turtle switching, combat roles, engagement
+timers, and assistance/counterattack policy remain separate turtle strategy work;
+the map/team prerequisites for those integrations are now available.
+
+## Earlier preliminary-test proposals
 
 The original scoring proposal for [MukkiAgent](../javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java) was:
 
@@ -14,29 +267,29 @@ The supplied [preliminary configuration](../server/conf/cse431prelim.json) start
 
 ## Simple proposal for every design decision
 
-| ID | Decision | Proposal for the preliminary test |
-| --- | --- | --- |
-| D01 | Coordination architecture | Let agents run independently. Share only a small table of current and pending roles for norm limits; leave out task allocation and auctions. |
-| D02 | Behavior representation | Use one Java enum for the scoring states above and a `switch` to choose the next action. |
-| D03 | Map and coordinate alignment | Keep a separate relative map for each agent. Do not merge maps or calculate the world's dimensions. If a required paired task needs alignment, align just that pair when they meet. |
-| D04 | Motion reconciliation | Move one cell per action. Update the local position only after a confirmed successful move. Do not attach other agents during ordinary travel. |
-| D05 | Exploration | Give agents different initial headings, then prefer reachable unvisited cells. Use a random legal move when stuck. Every agent explores until it can score. |
-| D06 | Map freshness and navigation | Use bounded BFS on the local map and check the next move against current percepts. Check space for both the agent and its carried block, including rotations. Refresh visible obstacles and occupants each step. |
-| D07 | Task complexity | Implement one-block tasks first. Check the actual preliminary tasks immediately; if necessary, add only the smallest required shape, with one fixed pair if cooperation is needed. Defer general assembly. |
-| D08 | Task selection | Among supported active tasks, choose one with known required dispensers and a goal, using the shortest estimated delivery route. Reject clearly expired or unreachable attempts. |
-| D09 | Assignment and ownership | Each agent keeps its chosen task until it completes or becomes invalid. Multiple agents may deliver the same repeatable task. If a pair is required, give it fixed leader/helper identities. |
-| D10 | Roles and staffing | Use workers for scoring when norms permit. Use an unrestricted scoring role such as constructor when needed for compliance or the selected fallback shape. Defer specialist scouts, defenders, and saboteurs. |
-| D11 | Block acquisition | Request only a block needed for the current attempt, confirm its appearance, and confirm attachment before leaving. No stockpiles or inventory manager. |
-| D12 | Assembly location | Bring the block to a currently valid goal and orient it there. For a required paired shape, use one goal as the meeting place. Defer remote assembly and space reservations. |
-| D13 | Connection protocol | Solo delivery needs no connection protocol. If D07 requires a pair, use matching `connect` actions between that fixed pair, verify the result, and release the helper correctly. Abandon after a short retry limit. |
-| D14 | Traffic and deadlock | Avoid currently occupied agent and block cells. After three blocked steps, take a random safe sidestep and plan again. No traffic reservation system. |
-| D15 | Replanning and deadlines | Keep a working plan. Retry a random action failure; change route after repeated blockage. Cancel if the task disappears, its deadline passes, or the required block is lost. Rediscover goals when they move. |
-| D16 | Clear events and energy | Move the agent and carried block out of marked cells. Prefer detours to clearing; stop optional clearing when energy is low. While deactivated, `skip`; after recovery, rebuild inventory from percepts. |
-| D17 | Norm policy | Comply with announced Carry limits, including dropping excess attachments before activation. Pause collection when the limit is zero. Use the role table, including pending adoptions, to respect Adopt limits; surplus agents seek a role zone to change roles. No deliberate-violation optimizer. |
-| D18 | Opponent awareness and defense | Treat other agents as occupied cells and reroute. Recover from lost blocks through D15. Defer enemy tracking, escorts, and attacks. |
-| D19 | Action and computation budget | Send one action per new `actionID`. Use `skip` for deliberate waiting. Bound BFS and retries so all agents respond within the server deadline. |
-| D20 | Simulation lifecycle | Reset maps, tasks, states, role tracking, and action IDs for each new simulation. After reconnecting, rebuild local state from fresh percepts. |
-| D21 | Evidence and observability | Log step, agent, state, action/result, and score; include task or norm details when they cause a failure. Save a replay and confirm a successful submission on the supplied setup. Defer a benchmark dashboard. |
+| ID  | Decision                       | Proposal for the preliminary test                                                                                                                                                                                                                                                                   |
+| --- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D01 | Coordination architecture      | Let agents run independently. Share only a small table of current and pending roles for norm limits; leave out task allocation and auctions.                                                                                                                                                        |
+| D02 | Behavior representation        | Use one Java enum for the scoring states above and a `switch` to choose the next action.                                                                                                                                                                                                            |
+| D03 | Map and coordinate alignment   | Keep a separate relative map for each agent. Do not merge maps or calculate the world's dimensions. If a required paired task needs alignment, align just that pair when they meet.                                                                                                                 |
+| D04 | Motion reconciliation          | Move one cell per action. Update the local position only after a confirmed successful move. Do not attach other agents during ordinary travel.                                                                                                                                                      |
+| D05 | Exploration                    | Give agents different initial headings, then prefer reachable unvisited cells. Use a random legal move when stuck. Every agent explores until it can score.                                                                                                                                         |
+| D06 | Map freshness and navigation   | Use bounded BFS on the local map and check the next move against current percepts. Check space for both the agent and its carried block, including rotations. Refresh visible obstacles and occupants each step.                                                                                    |
+| D07 | Task complexity                | Implement one-block tasks first. Check the actual preliminary tasks immediately; if necessary, add only the smallest required shape, with one fixed pair if cooperation is needed. Defer general assembly.                                                                                          |
+| D08 | Task selection                 | Among supported active tasks, choose one with known required dispensers and a goal, using the shortest estimated delivery route. Reject clearly expired or unreachable attempts.                                                                                                                    |
+| D09 | Assignment and ownership       | Each agent keeps its chosen task until it completes or becomes invalid. Multiple agents may deliver the same repeatable task. If a pair is required, give it fixed leader/helper identities.                                                                                                        |
+| D10 | Roles and staffing             | Use workers for scoring when norms permit. Use an unrestricted scoring role such as constructor when needed for compliance or the selected fallback shape. Defer specialist scouts, defenders, and saboteurs.                                                                                       |
+| D11 | Block acquisition              | Request only a block needed for the current attempt, confirm its appearance, and confirm attachment before leaving. No stockpiles or inventory manager.                                                                                                                                             |
+| D12 | Assembly location              | Bring the block to a currently valid goal and orient it there. For a required paired shape, use one goal as the meeting place. Defer remote assembly and space reservations.                                                                                                                        |
+| D13 | Connection protocol            | Solo delivery needs no connection protocol. If D07 requires a pair, use matching `connect` actions between that fixed pair, verify the result, and release the helper correctly. Abandon after a short retry limit.                                                                                 |
+| D14 | Traffic and deadlock           | Avoid currently occupied agent and block cells. After three blocked steps, take a random safe sidestep and plan again. No traffic reservation system.                                                                                                                                               |
+| D15 | Replanning and deadlines       | Keep a working plan. Retry a random action failure; change route after repeated blockage. Cancel if the task disappears, its deadline passes, or the required block is lost. Rediscover goals when they move.                                                                                       |
+| D16 | Clear events and energy        | Move the agent and carried block out of marked cells. Prefer detours to clearing; stop optional clearing when energy is low. While deactivated, `skip`; after recovery, rebuild inventory from percepts.                                                                                            |
+| D17 | Norm policy                    | Comply with announced Carry limits, including dropping excess attachments before activation. Pause collection when the limit is zero. Use the role table, including pending adoptions, to respect Adopt limits; surplus agents seek a role zone to change roles. No deliberate-violation optimizer. |
+| D18 | Opponent awareness and defense | Treat other agents as occupied cells and reroute. Recover from lost blocks through D15. Defer enemy tracking, escorts, and attacks.                                                                                                                                                                 |
+| D19 | Action and computation budget  | Send one action per new `actionID`. Use `skip` for deliberate waiting. Bound BFS and retries so all agents respond within the server deadline.                                                                                                                                                      |
+| D20 | Simulation lifecycle           | Reset maps, tasks, states, role tracking, and action IDs for each new simulation. After reconnecting, rebuild local state from fresh percepts.                                                                                                                                                      |
+| D21 | Evidence and observability     | Log step, agent, state, action/result, and score; include task or norm details when they cause a failure. Save a replay and confirm a successful submission on the supplied setup. Defer a benchmark dashboard.                                                                                     |
 
 For D10, worker and constructor have the same building actions, vision, and clearing capability in the [supplied roles](../server/conf/sim/roles/standard.json). Worker is configured to move two cells while empty, one with one or two attached things, and zero with three or more; constructor is configured for one cell at any permitted load. The supplied server JAR has a movement bug, verified in its bytecode: it attempts the first legal movement step before checking the speed limit, so even configured zero speed permits one step. The same behavior appears in the [pinned movement code](https://github.com/agentcontest/massim_2022/blob/v1.1.1/server/src/main/java/massim/game/GameState.java#L391). Verify the competition server before relying on constructor's intended advantage with larger loads.
 
@@ -46,15 +299,15 @@ All attachment handling must follow the [assignment scenario](../final_project_a
 
 Keep sabotage disabled for this preliminary test. The supplied local preliminary profile runs one team, so it cannot evaluate disruption of an opponent.
 
-| ID | Choice | Proposal for the preliminary test |
-| --- | --- | --- |
-| S01 | Staffing | Zero saboteurs. |
-| S02 | Deployment | No sabotage deployment trigger. Available agents explore or score. |
-| S03 | Patrol location | No enemy patrol route. |
-| S04 | Target selection | No attack targets. |
-| S05 | Attack distance | No attack policy. |
-| S06 | Movement prediction | No opponent movement prediction. |
-| S07 | Engagement limits | No engagement or pursuit states. |
+| ID  | Choice                    | Proposal for the preliminary test                                          |
+| --- | ------------------------- | -------------------------------------------------------------------------- |
+| S01 | Staffing                  | Zero saboteurs.                                                            |
+| S02 | Deployment                | No sabotage deployment trigger. Available agents explore or score.         |
+| S03 | Patrol location           | No enemy patrol route.                                                     |
+| S04 | Target selection          | No attack targets.                                                         |
+| S05 | Attack distance           | No attack policy.                                                          |
+| S06 | Movement prediction       | No opponent movement prediction.                                           |
+| S07 | Engagement limits         | No engagement or pursuit states.                                           |
 | S08 | Recovery and reassignment | Use the ordinary scoring recovery routine. No sabotage reassignment logic. |
 
 Also defer flexible defenders, multiple production groups, remote assembly, cached inventory, auctions, learned policies, and comparative sabotage experiments. None is needed to demonstrate a working scorer.
@@ -68,14 +321,11 @@ Also defer flexible defenders, multiple production groups, remote assembly, cach
 
 The completion check is concrete: all configured agents connect, the team records a nonzero score in a full run on the supplied preliminary setup, and it continues responding through the end. A custom one-block-only practice setup is useful for debugging but does not establish readiness for the supplied test. Record the configuration, revision, and replay for the successful run. Proposals remain unimplemented until verified in the client.
 
-
-
-
 ACTUAL DESIGN DECISIONS FOR NOW:
 
 Implementation: all MukkiAgents seek a role zone and adopt **worker** only,
 overriding the worker/digger staffing suggestion below. Each agent keeps its own
-map, confirms successful one-cell movement, uses bounded A* with a Manhattan
+map, confirms successful one-cell movement, uses bounded A\* with a Manhattan
 heuristic, prefers unvisited cells, sidesteps repeated blockage, and escapes
 clear-event markers. Deactivated agents skip. Only basic per-step logs are added.
 
@@ -86,54 +336,56 @@ task claims are disabled; no helper roles are used.
 Cooperation, norm handling, task cancellation, and inventory reconstruction
 after deactivation are deferred. No server role settings are changed.
 
-| Decision | Simple solution | Your notes and responses |
-| --- | --- | --- |
-| D01 Coordination | Independent agents; share only role counts for norms. | fine |
-| D02 Behavior | One small Java state machine. | fine: go to get role -> go  to do task (go to get resource -> go to goal) |
-| D03 Mapping | Separate local maps; align only a required cooperating pair. | fine. fuck coordination |
-| D04 Movement | Move one cell; update position after confirmed success. | sure |
-| D05 Exploration | Different starting headings; prefer unvisited cells. | fine |
-| D06 Navigation | Basic BFS; check the agent’s and block’s next cells. | do A*? **Response:** Yes, A* is a reasonable choice. For our one-cell moves, use Manhattan distance to guide the search toward the destination. Each candidate move must fit the agent and its attached blocks; a route that fits only the agent can fail. Keep the search within the current turn's time budget. |
-| D07 Task complexity | One-block delivery first; add only the smallest necessary fallback shape. | fine |
-| D08 Task selection | Choose the supported task with the shortest known delivery route. | sure |
-| D09 Ownership | Keep the current task until completion or cancellation. | ok. can we just do first come first serve bid on a task. **Response:** Yes, we could use a shared first-come claim for one delivery attempt. That needs no bidding calculation; an auction would compare agents' proposed costs. This claim would coordinate our own agents only. The game allows repeated submissions of the same task, so avoid permanently reserving the entire task name for one agent. |
-| D10 Staffing | Workers by default; constructors when required. | I feel like it should be worker by default, digger by need because there's so many obstacles **Response:** That is an option. Workers already clear adjacent obstacles with a role-specific success chance of 30%; diggers clear up to five cells away with a role-specific chance of 100%. General random failures still apply. Switching requires reaching a role zone. A digger cannot request, attach, or submit blocks under these settings, so it must switch back to resume scoring. |
-| D11 Acquisition | Collect only blocks needed for the current attempt. | yes |
-| D12 Assembly | Orient or assemble directly at a goal. | what does this mean? **Response:** Bring the block to a goal, then arrange it in the position the task requires relative to the submitting agent. Example: the task needs a block south of you at `(0,1)`, but you are carrying it east at `(1,0)`. Stand on a goal cell, rotate it south, then submit on a later turn. For a larger task, "assemble at a goal" means a submitting agent waits there while helpers bring and connect blocks. Only the submitting agent needs to stand on goal terrain. [Submission rules](../final_project_artifacts/scenario.md#submit) |
-| D13 Connections | Only implement connections if the required task needs a fixed pair. | what does this mean? **Response:** A one-block task needs no `connect` action. To join blocks carried by two different agents, position the blocks beside each other and have both agents issue matching `connect(partnerName,x,y)` actions in the same simulation step. Each uses its own carried block's local coordinates. A "fixed pair" means preassigning one leader and one helper instead of choosing partners dynamically. After a successful connection, the helper detaches from its block and the leader keeps the joined structure. This is optional cooperation code if we support tasks that need it. [Connection rules](../final_project_artifacts/scenario.md#connect) |
-| D14 Traffic | After repeated blockage, sidestep and recalculate the route. | sure |
-| D15 Replanning | Retry failures; cancel invalid tasks and rediscover moved goals. | lets just not do this for now. |
-| D16 Hazards | Escape marked cells; rebuild inventory after deactivation. | sure, forget about rebuild inventory after deactivation. |
-| D17 Norms | Follow carrying and role limits using simple checks. | no |
-| D18 Opponents | Avoid occupied cells; defer combat behavior. | forget opponents entirely for now |
-| D19 Action budget | One action per request; bounded searches and retries. | what does this m,ean? **Response:** Each new server request has an `actionID`; choose and send one game action for that ID. If our scheduler calls `step()` again with the same ID, do not send another action. Pathfinding also needs a time or node limit so it returns before the server's deadline, currently 2,000 ms. Our ten agents are stepped sequentially in one client, so their combined planning must fit the request window. Communication can still accompany an action. The suggested retry limit means avoiding endless waiting; your D15 note defers that recovery policy, so this explanation does not add it back. [Action request protocol](protocol.md#request-action) |
-| D20 Lifecycle | Reset state between simulations. | yes? **Response:** Yes. When a genuinely new simulation starts, forget the previous world's map and selected task, reset the state machine, and reset action-request tracking. Otherwise the agent could navigate toward a dispenser from the previous map or ignore new requests. A reconnect during the same simulation is a separate case; reconnecting alone does not mean a new world was created. |
-| D21 Evaluation | Basic logs and a replay showing successful scoring. | just basic logs please. |
+| Decision            | Simple solution                                                           | Your notes and responses                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D01 Coordination    | Independent agents; share only role counts for norms.                     | fine                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| D02 Behavior        | One small Java state machine.                                             | fine: go to get role -> go to do task (go to get resource -> go to goal)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| D03 Mapping         | Separate local maps; align only a required cooperating pair.              | fine. fuck coordination                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| D04 Movement        | Move one cell; update position after confirmed success.                   | sure                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| D05 Exploration     | Different starting headings; prefer unvisited cells.                      | fine                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| D06 Navigation      | Basic BFS; check the agent’s and block’s next cells.                      | do A*? **Response:** Yes, A* is a reasonable choice. For our one-cell moves, use Manhattan distance to guide the search toward the destination. Each candidate move must fit the agent and its attached blocks; a route that fits only the agent can fail. Keep the search within the current turn's time budget.                                                                                                                                                                                                                                                                                                                                                                            |
+| D07 Task complexity | One-block delivery first; add only the smallest necessary fallback shape. | fine                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| D08 Task selection  | Choose the supported task with the shortest known delivery route.         | sure                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| D09 Ownership       | Keep the current task until completion or cancellation.                   | ok. can we just do first come first serve bid on a task. **Response:** Yes, we could use a shared first-come claim for one delivery attempt. That needs no bidding calculation; an auction would compare agents' proposed costs. This claim would coordinate our own agents only. The game allows repeated submissions of the same task, so avoid permanently reserving the entire task name for one agent.                                                                                                                                                                                                                                                                                  |
+| D10 Staffing        | Workers by default; constructors when required.                           | I feel like it should be worker by default, digger by need because there's so many obstacles **Response:** That is an option. Workers already clear adjacent obstacles with a role-specific success chance of 30%; diggers clear up to five cells away with a role-specific chance of 100%. General random failures still apply. Switching requires reaching a role zone. A digger cannot request, attach, or submit blocks under these settings, so it must switch back to resume scoring.                                                                                                                                                                                                  |
+| D11 Acquisition     | Collect only blocks needed for the current attempt.                       | yes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| D12 Assembly        | Orient or assemble directly at a goal.                                    | what does this mean? **Response:** Bring the block to a goal, then arrange it in the position the task requires relative to the submitting agent. Example: the task needs a block south of you at `(0,1)`, but you are carrying it east at `(1,0)`. Stand on a goal cell, rotate it south, then submit on a later turn. For a larger task, "assemble at a goal" means a submitting agent waits there while helpers bring and connect blocks. Only the submitting agent needs to stand on goal terrain. [Submission rules](../final_project_artifacts/scenario.md#submit)                                                                                                                     |
+| D13 Connections     | Only implement connections if the required task needs a fixed pair.       | what does this mean? **Response:** A one-block task needs no `connect` action. To join blocks carried by two different agents, position the blocks beside each other and have both agents issue matching `connect(partnerName,x,y)` actions in the same simulation step. Each uses its own carried block's local coordinates. A "fixed pair" means preassigning one leader and one helper instead of choosing partners dynamically. After a successful connection, the helper detaches from its block and the leader keeps the joined structure. This is optional cooperation code if we support tasks that need it. [Connection rules](../final_project_artifacts/scenario.md#connect)      |
+| D14 Traffic         | After repeated blockage, sidestep and recalculate the route.              | sure                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| D15 Replanning      | Retry failures; cancel invalid tasks and rediscover moved goals.          | lets just not do this for now.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| D16 Hazards         | Escape marked cells; rebuild inventory after deactivation.                | sure, forget about rebuild inventory after deactivation.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| D17 Norms           | Follow carrying and role limits using simple checks.                      | no                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| D18 Opponents       | Avoid occupied cells; defer combat behavior.                              | forget opponents entirely for now                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| D19 Action budget   | One action per request; bounded searches and retries.                     | what does this m,ean? **Response:** Each new server request has an `actionID`; choose and send one game action for that ID. If our scheduler calls `step()` again with the same ID, do not send another action. Pathfinding also needs a time or node limit so it returns before the server's deadline, currently 2,000 ms. Our ten agents are stepped sequentially in one client, so their combined planning must fit the request window. Communication can still accompany an action. The suggested retry limit means avoiding endless waiting; your D15 note defers that recovery policy, so this explanation does not add it back. [Action request protocol](protocol.md#request-action) |
+| D20 Lifecycle       | Reset state between simulations.                                          | yes? **Response:** Yes. When a genuinely new simulation starts, forget the previous world's map and selected task, reset the state machine, and reset action-request tracking. Otherwise the agent could navigate toward a dispenser from the previous map or ignore new requests. A reconnect during the same simulation is a separate case; reconnecting alone does not mean a new world was created.                                                                                                                                                                                                                                                                                      |
+| D21 Evaluation      | Basic logs and a replay showing successful scoring.                       | just basic logs please.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
+| Role        | No attachments | 1 attached thing | 2 attached things | 3+ attached things |
+| ----------- | -------------: | ---------------: | ----------------: | -----------------: |
+| Default     |              1 |                1 |                 1 |                  1 |
+| Worker      |          **2** |                1 |                 1 |              **0** |
+| Constructor |              1 |                1 |                 1 |                  1 |
+| Explorer    |          **3** |            **0** |             **0** |              **0** |
+| Digger      |              1 |            **0** |             **0** |              **0** |
 
+If the bug is still in place, 0 actually still means 1. (But I think 0 still means they cannot pick up any new blocks?)
 
-| Role | No attachments | 1 attached thing | 2 attached things | 3+ attached things |
-| --- | ---: | ---: | ---: | ---: |
-| Default | 1 | 1 | 1 | 1 |
-| Worker | **2** | 1 | 1 | **0** |
-| Constructor | 1 | 1 | 1 | 1 |
-| Explorer | **3** | **0** | **0** | **0** |
-| Digger | 1 | **0** | **0** | **0** |
+All roles can see 5 except Explorer can see 7
 
-| Role | Clear range | Role-specific success chance | Can damage agents? |
-| --- | ---: | ---: | --- |
-| Default | 1 cell | 30% | No |
-| Worker | 1 cell | 30% | No |
-| Constructor | 1 cell | 30% | No |
-| Explorer | 1 cell | 30% | No |
-| Digger | **5 cells** | **100%** | **Yes** |
+| Role        | Clear range | Role-specific success chance | Can damage agents? |
+| ----------- | ----------: | ---------------------------: | ------------------ |
+| Default     |      1 cell |                          30% | No                 |
+| Worker      |      1 cell |                          30% | No                 |
+| Constructor |      1 cell |                          30% | No                 |
+| Explorer    |      1 cell |                          30% | No                 |
+| Digger      | **5 cells** |                     **100%** | **Yes**            |
 
 | Attached things | Worker movement per turn | Constructor movement per turn |
-| --- | ---: | ---: |
-| None | **2 cells** | 1 cell |
-| 1 | 1 cell | 1 cell |
-| 2 | 1 cell | 1 cell |
-| 3 or more | **0 cells** | **1 cell** |
+| --------------- | -----------------------: | ----------------------------: |
+| None            |              **2 cells** |                        1 cell |
+| 1               |                   1 cell |                        1 cell |
+| 2               |                   1 cell |                        1 cell |
+| 3 or more       |              **0 cells** |                    **1 cell** |
 
 bv
 

@@ -12,6 +12,9 @@ import massim.eismassim.EnvironmentInterface;
 import massim.javaagents.agents.Agent;
 import massim.javaagents.agents.BasicAgent;
 import massim.javaagents.agents.MukkiAgent;
+import massim.javaagents.agents.TurtleAnt;
+import massim.javaagents.agents.TurtleAntic;
+import massim.javaagents.agents.TurtleAntic2;
 import org.json.JSONObject;
 
 import java.io.IOException;
@@ -102,6 +105,15 @@ public class Scheduler implements AgentListener, EnvironmentListener{
                 case "MukkiAgent":
                     agent = new MukkiAgent(agentConf.name, mailService);
                     break;
+                case "TurtleAnt":
+                    agent = new TurtleAnt(agentConf.name, mailService);
+                    break;
+                case "TurtleAntic":
+                    agent = new TurtleAntic(agentConf.name, mailService);
+                    break;
+                case "TurtleAntic2":
+                    agent = new TurtleAntic2(agentConf.name, mailService);
+                    break;
                 // [add further types here]
                 default:
                     System.out.println("Unknown agent type/class " + agentConf.className);
@@ -147,6 +159,9 @@ public class Scheduler implements AgentListener, EnvironmentListener{
                 ag.setPercepts(addList, delList);
             } catch (PerceiveException ignored) { }
         });
+
+        // Complete same-step discovery/map exchange before choosing any actions.
+        newPerceptAgents.forEach(Agent::prepareStep);
 
         // step all agents which have new percepts
         newPerceptAgents.forEach(agent -> {

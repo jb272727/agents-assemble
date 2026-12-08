@@ -2,33 +2,29 @@ package massim.javaagents;
 
 import eis.iilang.Percept;
 import massim.javaagents.agents.Agent;
+import massim.javaagents.agents.MapSyncManager;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.Vector;
-import java.util.logging.Logger;
 
 /**
  * A simple register for agents that forwards messages.
  */
 public class MailService {
 
-    private Map<String, Agent> register = new HashMap<>();
-    private Map<String, List<Agent>> agentsByTeam = new HashMap<>();
-    private Map<String, String> teamForAgent = new HashMap<>();
-    private Logger logger = Logger.getLogger("agents");
+    private final Map<String, Agent> register = new HashMap<>();
+    private final MapSyncManager maps = new MapSyncManager();
+
+    public MapSyncManager maps() { return maps; }
 
     /**
      * Registers an agent with this mail service. The agent will now receive messages.
      * @param agent the agent to register
-     * @param team the agent's team (needed for broadcasts)
+     * @param team configured faction; discovery establishes the smaller map teams
      */
     void registerAgent(Agent agent, String team){
+        maps.register(agent, team);
         register.put(agent.getName(), agent);
-        agentsByTeam.putIfAbsent(team, new Vector<>());
-        agentsByTeam.get(team).add(agent);
-        teamForAgent.put(agent.getName(), team);
     }
 
     /**
@@ -38,25 +34,23 @@ public class MailService {
      * @param from the agent sending the message
      */
     public void sendMessage(Percept message, String to, String from){
-
+        if (!maps.sameTeam(from, to)) return;
         Agent recipient = register.get(to);
 
-        if(recipient == null) {
-            logger.warning("Cannot deliver message to " + to + "; unknown target,");
-        }
-        else{
-            recipient.handleMessage(message, from);
-        }
+        if (recipient != null) recipient.handleMessage(message, from);
+    }
+
+    public boolean sameTeam(String first, String second) {
+        return maps.sameTeam(first, second);
     }
 
     /**
-     * Sends a message to all agents of the sender's team (except the sender).
+     * Sends a message only to the sender's verified map team (except the sender).
      * @param message the message to broadcast
      * @param sender the sending agent
      */
     public void broadcast(Percept message, String sender) {
-        agentsByTeam.get(teamForAgent.get(sender)).stream()
-                .map(Agent::getName)
+        maps.teamMembers(sender).stream()
                 .filter(ag -> !ag.equals(sender))
                 .forEach(ag -> sendMessage(message, ag, sender));
     }

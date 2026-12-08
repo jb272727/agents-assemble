@@ -59,6 +59,11 @@ The same Java commands work on Ubuntu.
 
 ## Where to implement behavior
 
+Optional `TurtleAnt`, `TurtleAntic`, and `TurtleAntic2` behaviors are also registered with the
+scheduler. See [Turtle dispenser behaviors](turtle-behaviors.md) for selection,
+shared controller structure, shell-block handoffs, and regression checks.
+The authoritative `javaagents/conf/MukkiAgents/` lineup still uses ten workers.
+
 - `javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java` is our
   editable agent. `step()` answers each action request once. The strategy seeks
   a role zone, adopts `worker`, and independently attempts one-block deliveries.
@@ -81,6 +86,12 @@ to the required offset, and submits. Agents may attempt the same repeatable task
 there are no shared task claims or helper agents. Progress follows actual
 server action results. Server role definitions are unchanged.
 
+Workers and turtles also participate in [map-team discovery and sharing](map-teams.md).
+The scheduler prepares all updated snapshots before choosing actions. The mailbox
+routes normal messages only within a verified map team; sharing a configured
+faction alone does not authorize coordination. Each behavior keeps its private
+pose and target coordinates, with explicit frame conversion for shared locations.
+
 Agents avoid occupied cells, escape clear-event markers, and clear adjacent
 obstacles only when trapped and energy permits. Norm compliance, task
 cancellation, inventory reconstruction after deactivation, and multi-agent
@@ -92,6 +103,11 @@ Run the dependency-free regression checks in PowerShell:
 ```powershell
 .\scripts\test-strategy.ps1
 ```
+
+Add `-FullMatch` to run a 400-step ten-worker engine match after the regression
+suites. It verifies every reported aligned peer position and inferred map period
+against the engine's hidden absolute positions/dimensions. Those absolute values
+are used only in the test harness; production agents do not receive them.
 
 Maven compiles these check classes; the script explicitly runs them after the
 build. On Ubuntu, build with `sh ./mvnw package`, then run:
@@ -172,7 +188,9 @@ commit `a213453d493c618e6a575af85a34edea5a8e9d0e`. That release declares
 JAR names. The root POM is a small local aggregator for these three modules.
 The module POMs use Java's release-17 compiler option, and the two assembly
 plugins are pinned to version 3.7.1. The scheduler registration and
-`MukkiAgent` are local additions; other imported Java source is unchanged.
+`MukkiAgent` are local additions. The turtle behaviors also extend the scheduler,
+agent mailbox helpers, observation parser, and local navigation; the server's
+simulation rules remain in the supplied JARs.
 The EIS dependency repository URL uses `raw.githubusercontent.com` in place of
 the obsolete `raw.github.com` hostname from the original POM.
 The existing `COPYING.txt` contains the project's AGPL license.

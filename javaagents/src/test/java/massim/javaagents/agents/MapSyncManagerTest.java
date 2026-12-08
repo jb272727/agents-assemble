@@ -9,7 +9,7 @@ public final class MapSyncManagerTest {
         reciprocalFramesAndMovement();
         translationThroughThreeFrames();
         localSharedRoundTrips();
-        System.out.println("Map coordinate translation checks passed (discovery and team merging are not implemented).");
+        System.out.println("Map coordinate translation checks passed.");
     }
 
     private static void encounterInAnAlreadyAlignedFrame() {

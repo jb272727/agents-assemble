@@ -46,6 +46,13 @@ Documentation
 [MukkiAgent strategy design decisions](docs/strategy-decisions.md) reviews strong
 2022 teams and tracks our architecture, scoring, coordination, and saboteur choices.
 
+[Turtle dispenser behaviors](docs/turtle-behaviors.md) explains the optional
+TurtleAnt, TurtleAntic, and TurtleAntic2 classes, safe solo baiting, configuration,
+and shell-block handoffs.
+
+[Map teams and coordinate alignment](docs/map-teams.md) describes verified
+encounters, transitive map/team merging, scoped messaging, and wrapping inference.
+
 [protocol.md](docs/protocol.md) describes the _MASSim_ protocol, i.e. message formats for communicating with the _MASSim_ server.
 
 [eismassim.md](docs/eismassim.md) explains _EISMASSim_, a Java library using the Environment Interface Standard (EIS) to communicate with the _MASSim_ server, that can be used with platforms which support the EIS.

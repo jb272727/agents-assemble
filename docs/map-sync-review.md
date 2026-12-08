@@ -1,5 +1,12 @@
 # Map-sync incoming-change audit (December 7, 2026)
 
+**Historical audit of the incoming prototype.** The subsequent implementation
+addresses the map/team prerequisites identified here. Current behavior, APIs,
+remaining strategy scope, and validation are documented in
+[Map teams and coordinate alignment](map-teams.md) and the
+[accepted map-team policy](strategy-decisions.md#accepted-map-team-policy-december-7-2026).
+Descriptions of missing behavior below refer to the original incoming changes.
+
 Reviewed all three incoming commits from `way226`, relative to `6db0278`:
 `46cfb60` (started map sync), `a1cda13` (agent pos sync), and `e079503`
 (new file for map syncing). This is an audited integration of the useful

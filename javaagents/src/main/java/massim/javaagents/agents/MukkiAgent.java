@@ -41,6 +41,7 @@ public class MukkiAgent extends Agent {
     private boolean active;
     private boolean startPending;
     private long planningDeadline;
+    private Observation prepared;
 
     public MukkiAgent(String name, MailService mailbox) {
         super(name, mailbox);
@@ -74,29 +75,41 @@ public class MukkiAgent extends Agent {
 
     @Override
     public void handleMessage(Percept message, String sender) {
-        // No map sharing, role coordination, or partner protocol in this strategy.
+        // Map discovery/exchange uses the shared infrastructure, not behavior broadcasts.
     }
 
     @Override
-    public Action step() {
+    public void prepareStep() {
         Observation observation = new Observation(getPercepts());
         if (observation.ended) {
             if (active) {
                 say("simulation ended; score=" + observation.score);
                 reset();
             }
-            return null;
+            prepared = null;
+            return;
         }
         if (startPending || observation.step >= 0 && lastStep >= 0 && observation.step < lastStep) {
             reset();
             startPending = false;
         }
-        if (observation.actionId < 0 || observation.step < 0 || observation.actionId <= lastId) return null;
+        if (observation.actionId < 0 || observation.step < 0 || observation.actionId <= lastId) return;
+        if (!active) beginMapSimulation();
         active = true;
         reconcile(observation);
         lastId = observation.actionId;
         lastStep = observation.step;
         map.observe(observation, position, carriedBlock);
+        shareMap(observation, map, position, carriedBlock == null ? Set.of() : Set.of(carriedBlock));
+        prepared = observation;
+    }
+
+    @Override
+    public Action step() {
+        prepareStep();
+        if (prepared == null) return null;
+        Observation observation = prepared;
+        prepared = null;
         planningDeadline = System.nanoTime() + PLANNING_BUDGET_NANOS;
 
         Action action = chooseAction(observation);
@@ -109,6 +122,8 @@ public class MukkiAgent extends Agent {
     }
 
     private void reset() {
+        endMapSimulation();
+        prepared = null;
         map.clear();
         state = State.SEEK_ROLE;
         position = Point.ZERO;
@@ -183,10 +198,10 @@ public class MukkiAgent extends Agent {
         }
         if (carriedBlock == null) {
             state = State.GET_BLOCK;
-            if (!position.equals(attempt.pickup)) {
+            if (!map.sameTile(position, attempt.pickup)) {
                 return followOrExplore(map.route(position, null, Set.of(attempt.pickup), null, false, planningDeadline), observation);
             }
-            Point offset = attempt.dispenser.subtract(position);
+            Point offset = map.relative(position, attempt.dispenser);
             String direction = Direction.toward(offset).name;
             if (observation.blockAt(offset, attempt.task.blockType())) {
                 if (observation.attached.contains(offset)) return new Action("skip");
@@ -216,8 +231,8 @@ public class MukkiAgent extends Agent {
                 for (Direction direction : Direction.values()) {
                     Point pickup = dispenser.subtract(direction.offset);
                     if (!map.fits(pickup, null, false)) continue;
-                    int estimate = position.distance(pickup) + goals.stream()
-                            .mapToInt(pickup::distance).min().orElse(0);
+                    int estimate = map.distance(position, pickup) + goals.stream()
+                            .mapToInt(p -> map.distance(pickup, p)).min().orElse(0);
                     candidates.add(new Attempt(task, dispenser, pickup, estimate));
                 }
             }
