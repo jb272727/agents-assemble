@@ -1,117 +1,112 @@
-# Running MukkiAgent through Guacamole
+# Running MukkiAgent through Guacamole on Debian
 
-The assignment's `prelimtestsignup.md` specifies the competition host
-`debcse431-comp`. The supplied `cse431prelim.json` specifies port `12300`,
-10 agents per team, and the team `MukkiGames` with usernames
-`aMukkiGames1` through `aMukkiGames10` and password `1`.
-The sign-up instructions also mention credentials sent separately: use those
-credentials if they differ from this supplied configuration.
+Updated December 8, 2026 for the final match. The authoritative client profile is
+`javaagents/conf/MukkiAgents/`. The original `team-mukki.json` attachment in Prof.
+Heflin's December 7 email confirms the current team entry; older preliminary
+profiles and supplied preliminary server JSON describe different credentials.
 
-The preliminary configuration runs 400 steps. The project PDF describes a
-500-step preliminary demonstration, so follow the instructor's live settings.
-The current MukkiAgent seeks the `worker` role and attempts independent
-one-block deliveries. Check authentication and actual match logs to verify
-connectivity and scoring separately.
+## Accounts and configuration
 
-## 1. Open the assigned Ubuntu desktop
+| Purpose | Account or setting |
+| --- | --- |
+| Guacamole login | `431team02`; use the Guacamole account password. |
+| Guacamole connection | `cse431-02`. |
+| Debian login / SCP | `cseuser`; use the Debian student account password. |
+| Assigned Debian machine | Verified hostname `debcse431tmpl`, IP `128.180.120.123`. |
+| MASSim server | `cse431-comp.cse.lehigh.edu`, port `12300`. |
+| MASSim team | `MG`. |
+| MASSim usernames | `agentMG1`, `agentMG2`, and so on. |
+| MASSim password | `foster`, verified from the instructor's attachment. |
 
-Open <https://guacamole.cse.lehigh.edu>, sign in, and select the Ubuntu machine
-assigned to your team. The [department's Guacamole guide](https://docs.cse.lehigh.edu/guacamole/)
-describes login and clipboard use. This desktop is where the agent process runs;
-the competition simulation runs separately on `debcse431-comp`.
+`eismassimconfig.json` uses `name-prefix: connectionMG`,
+`username-prefix: agentMG`, `start-index: 1`, and `count: -1`.
+`javaagentsconfig.json` uses `agent-prefix: MG`, `entity-prefix: connectionMG`,
+`team: MG`, `class: MukkiAgent`, `start-index: 1`, and `count: -1`.
+Both counts must remain `-1`: EIS discovers connection capacity and the scheduler
+creates the matching Java controllers. Current active team size comes from the
+simulation's initial percept. Do not substitute the Guacamole login for the
+MASSim team or username prefix. The older supplied `debcse431-comp` hostname
+does not resolve on the assigned Debian machine. The FQDN above was recovered
+from the previous deployment and resolves to `128.180.120.127`.
 
-Open Terminal with Ctrl+Alt+T and run:
+Map size, match length, tasks, block types and event frequency are controlled by
+the competition server. The implemented live profile reads the exposed facts;
+the client JSON does not need those announced ranges entered manually.
 
-```sh
-whoami
-hostname
-getent hosts debcse431-comp
-ip -4 -brief address
-java -version
-```
-
-Record the Ubuntu username and the non-loopback IPv4 address. Java must be
-version 17 or newer. `getent` should print an address for the competition host.
-
-## 2. Package the agent on Windows
+## Build a current package on Windows
 
 From the `agents-assemble` repository root in PowerShell:
 
 ```powershell
-.\scripts\package-prelim.ps1
+.\scripts\package-prelim.ps1 -PackageName mukki-final
 ```
 
-This builds the current source and creates `target/mukki-prelim.zip`, containing
-the source, Maven wrapper, connection profiles, `runMukki.sh`, and a prebuilt
-runnable JAR. A global Maven installation is unnecessary. Rebuilding on Debian
-requires a JDK 17+ and internet access for Maven and dependencies on the first
-build. Running the included JAR only requires Java 17+.
+This performs a clean build and creates `target/mukki-final.zip`, containing the
+current source, Maven wrapper, connection profiles, documentation, launcher and
+a runnable JAR with dependencies. Each package uses fresh staging, so removed
+source files from an older package cannot leak into the new archive.
 
-## 3. Transfer the ZIP to Ubuntu
+## Transfer to Debian
 
-The assignment specifies SCP/SFTP to the assigned machine's IP address. The
-current Debian student account is `cseuser` (lowercase), as confirmed by `whoami`.
-If off campus, connect your Windows PC to the Lehigh VPN
-before attempting this transfer. Substitute the username returned by `whoami`
-if the assigned account differs.
-
-From PowerShell at the repository root, replacing `UBUNTU_IP` with that machine's
-actual address:
+Connect this Windows PC to Lehigh VPN if needed, then run from the repository root:
 
 ```powershell
-scp .\target\mukki-prelim.zip cseuser@UBUNTU_IP:~/
+scp .\target\mukki-final.zip cseuser@128.180.120.123:~/
 ```
 
-Enter the Ubuntu account password when SCP prompts. The Ubuntu login and the
-MASSim team credentials serve different purposes.
+Enter the Debian student account password when prompted. A working Guacamole
+session alone does not prove direct SSH access from this Windows PC. Direct SSH
+to the assigned IP worked after connecting Lehigh VPN on December 8.
 
-If SSH is unavailable, upload `target/mukki-prelim.zip` through Guacamole's
-file transfer panel if your assigned connection exposes one. On connections
-with SFTP enabled, open the Guacamole menu with Ctrl+Alt+Shift, select the
-filesystem under Devices, and upload the ZIP to the home directory. If there
-is no transfer panel, ask for the assigned machine's supported upload method.
-See the [Guacamole file transfer documentation](https://guacamole.apache.org/doc/gug/using-guacamole.html#transferring-files).
+If this Guacamole connection supports file transfer, its sidebar also supports
+uploads. Availability depends on the connection's configuration. See the
+[Guacamole file transfer documentation](https://guacamole.apache.org/doc/gug/using-guacamole.html#transferring-files)
+and [Lehigh Guacamole guide](https://docs.cse.lehigh.edu/guacamole/).
 
-## 4. Extract, check credentials, and launch on Ubuntu
+## Launch the transferred package
 
-In the Ubuntu terminal:
+In the Debian terminal, check:
 
 ```sh
-cd ~
-unzip mukki-prelim.zip
-cd mukki-prelim
-nano javaagents/conf/MukkiAgents/eismassimconfig.json
+whoami
+hostname
+java -version
+getent hosts cse431-comp.cse.lehigh.edu
 ```
 
-Check the `host`, `username-prefix`, `password`, `start-index`, and `count`
-against the instructor's credentials. The included settings match the supplied
-preliminary JSON; the host is `debcse431-comp` and count is `10`. Save any changes
-with Ctrl+O, Enter, then Ctrl+X. Finally:
+Java must be 17 or newer; the assigned machine was verified to have Java 21.
+Extract into a fresh directory to keep earlier copies intact, then run the
+newly packaged JAR:
 
 ```sh
-sh runMukki.sh
+release_dir="$HOME/mukki-run-$(date +%Y%m%d-%H%M%S)"
+unzip "$HOME/mukki-final.zip" -d "$release_dir"
+cd "$release_dir/mukki-final"
+sh runMukki.sh --skip-build
 ```
 
-The launcher compiles all three modules, then runs the newly built JAR. It
-works from any working directory and stops if compilation fails.
-Use `sh run.sh` or `sh runMukki.sh --skip-build` to run the prebuilt JAR without
-compiling. Use `sh runMukki.sh --build-only` to compile without connecting.
+`sh run.sh` is a shortcut for the same prebuilt launch. Java 17+ is sufficient;
+this route needs neither Maven downloads nor a JDK on Debian. The launcher works
+from any directory, checks the Java version and uses the selected profile's
+absolute path. Packaged shell scripts have Linux line endings.
 
-The instructor controls the competition server and match start. Launching this
-agent does not start a match. Stop the agent with Ctrl+C when finished.
+To rebuild after editing Java source on Debian, use `sh runMukki.sh` instead.
+That requires a JDK 17+ and internet access on the first Maven build.
+`sh runMukki.sh --build-only` builds without connecting. Editing the JSON files
+requires restarting the client, but no Java rebuild.
 
-## Recognize a successful connection
+The instructor controls match start. Stop a running older copy with Ctrl+C before
+launching the new one; only one client process should use these agent usernames.
+Check for `authentication acknowledged` for the discovered roster, then percepts
+and agent actions when the server starts the simulation. Live authentication has
+not been established merely by checking the attachment or building this ZIP.
 
-Startup should show `MukkiAgent loaded; preferred role=worker` for 10 agents,
-followed by `authentication acknowledged` for each connection. Percepts begin
-when the server starts the team's simulation.
+## Connection troubleshooting
 
-- `unknown host` means the machine cannot resolve `debcse431-comp`. If
-  `getent hosts debcse431-comp` also prints nothing on the assigned machine,
-  obtain the competition server's IP or corrected hostname from the instructor.
-- `Connection refused` means the host was reached but the configured port is
-  not accepting connections at that moment.
-- `authentication denied` means the username or password does not match the
-  server's configured team.
-- `Unknown agent type/class` means the class name in the agent configuration
-  does not match its scheduler registration, or an older JAR was launched.
+- `unknown host`: check `getent hosts cse431-comp.cse.lehigh.edu` on Debian.
+- `Connection refused`: the configured server port is not accepting connections.
+- `authentication denied`: check `agentMG` plus the numeric index and the final
+  password against the instructor's current team entry.
+- `Unknown agent type/class`: verify `class: MukkiAgent` and launch the JAR from
+  the newly extracted package.
+- Java version error: install/select Java 17+ before launching.

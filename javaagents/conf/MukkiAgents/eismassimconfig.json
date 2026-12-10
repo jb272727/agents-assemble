@@ -1,6 +1,6 @@
 {
   "scenario": "assemble2020",
-  "host": "debcse431-comp",
+  "host": "cse431-comp.cse.lehigh.edu",
   "port": 12300,
   "scheduling": false,
   "timeout": 1500,
@@ -11,7 +11,7 @@
     {
       "name-prefix": "connectionMG",
       "username-prefix": "agentMG",
-      "password": "1",
+      "password": "foster",
       "print-iilang": false,
       "print-json": false,
       "start-index": 1,

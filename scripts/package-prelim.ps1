@@ -1,3 +1,8 @@
+param(
+    [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_-]*$')]
+    [string]$PackageName = 'mukki-prelim'
+)
+
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
 Push-Location -LiteralPath $repositoryRoot
@@ -5,7 +10,10 @@ try {
     & .\mvnw.cmd -B -ntp clean package
     if ($LASTEXITCODE -ne 0) { throw 'Maven build failed; no deployment package was created.' }
 
-    $bundleRoot = Join-Path $repositoryRoot 'target\mukki-prelim'
+    # A fresh staging directory prevents removed/renamed source from an older
+    # package leaking into the new archive.
+    $stagingRoot = Join-Path $repositoryRoot ('target\packages\' + [guid]::NewGuid().ToString('N'))
+    $bundleRoot = Join-Path $stagingRoot $PackageName
     New-Item -ItemType Directory -Path $bundleRoot -Force | Out-Null
     foreach ($file in @('pom.xml', 'mvnw', 'mvnw.cmd', 'runMukki.sh', 'README.md', 'COPYING.txt')) {
         Copy-Item -LiteralPath $file -Destination $bundleRoot
@@ -30,13 +38,13 @@ try {
         [System.IO.File]::WriteAllText($path, $content, $utf8)
     }
 
-    $archivePath = Join-Path $repositoryRoot 'target\mukki-prelim.zip'
+    $archivePath = Join-Path $repositoryRoot "target\$PackageName.zip"
     # jar creates portable ZIP paths and directory metadata for Linux unzip.
-    & jar --create --file $archivePath --no-manifest -C (Join-Path $repositoryRoot 'target') mukki-prelim
+    & jar --create --file $archivePath --no-manifest -C $stagingRoot $PackageName
     if ($LASTEXITCODE -ne 0) { throw 'Creating the deployment ZIP failed.' }
     Write-Output "Deployment package: $archivePath"
-    Write-Output 'On Debian: unzip mukki-prelim.zip, cd mukki-prelim, then sh runMukki.sh'
-    Write-Output 'To run the included JAR without rebuilding: sh run.sh'
+    Write-Output "On Debian: unzip $PackageName.zip, cd $PackageName, then sh runMukki.sh --skip-build"
+    Write-Output 'To rebuild on Debian instead: sh runMukki.sh'
 }
 finally {
     Pop-Location

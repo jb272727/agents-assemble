@@ -11,12 +11,13 @@ usage() {
 Usage: sh runMukki.sh [--config NAME] [--skip-build | --build-only]
 
 Build the current source, then connect MukkiAgent to the competition server.
-  --config NAME   Use javaagents/conf/NAME (default: MukkiAgents, 10 agents).
+  --config NAME   Use javaagents/conf/NAME (default: MukkiAgents, automatic roster).
   --skip-build    Run the existing JAR without Maven or a JDK.
   --build-only    Compile and package without connecting to a server.
   --help         Show this help.
 
 Requires Java 17+; compiling also requires javac and first-build internet access.
+For a transferred package, use: sh runMukki.sh --skip-build
 The competition server controls match start. Stop the agents with Ctrl+C.
 EOF
 }
@@ -56,6 +57,15 @@ done
 
 if ! command -v java >/dev/null 2>&1; then
     echo 'Java 17+ is required. On Debian: sudo apt install openjdk-17-jdk' >&2
+    exit 1
+fi
+java_major=$(java -XshowSettings:properties -version 2>&1 |
+    sed -n 's/^[[:space:]]*java.specification.version = //p' | tr -d '\r')
+case "$java_major" in
+    ''|*[!0-9]*) echo 'Java 17+ is required. Check java -version.' >&2; exit 1 ;;
+esac
+if [ "$java_major" -lt 17 ]; then
+    echo "Java 17+ is required; found Java $java_major." >&2
     exit 1
 fi
 

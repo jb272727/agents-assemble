@@ -1,0 +1,35 @@
+[
+  {
+    "game": 1,
+    "name": "Small mixed-task game",
+    "teamSize": 10,
+    "mapSize": 50,
+    "steps": 400,
+    "taskSize": [1, 3],
+    "blockTypes": 2,
+    "eventChance": 5,
+    "seed": 29
+  },
+  {
+    "game": 2,
+    "name": "Medium mixed-task game",
+    "teamSize": 25,
+    "mapSize": 75,
+    "steps": 600,
+    "taskSize": [1, 4],
+    "blockTypes": 3,
+    "eventChance": 10,
+    "seed": 43
+  },
+  {
+    "game": 3,
+    "name": "Large assembly game",
+    "teamSize": 40,
+    "mapSize": 100,
+    "steps": 800,
+    "taskSize": [2, 4],
+    "blockTypes": 4,
+    "eventChance": 20,
+    "seed": 97
+  }
+]

@@ -125,5 +125,6 @@ reservation per shell tile and one physical donation at a time. Once no queued
 request can use current stock, deferred donations are replenished; an active
 refill trip is not interrupted. Sustained banking and
 full-length competitive tuning across final conditions remain separate work.
-The instructor's team attachment and real final password still require local
-verification; implementing discovery does not supply those credentials.
+The instructor's `team-mukki.json` attachment is now verified and the authoritative
+connection profile is updated. Live authentication still requires the competition
+network; see [Debian deployment](preliminary-server.md).

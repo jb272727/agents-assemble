@@ -3,8 +3,10 @@
 Prof. Heflin's December 7 email changes the preparation requirements beyond the
 ten-agent preliminary profile. The [complete pasted email](#complete-pasted-email)
 is preserved below, including its copied header and presentation markup. The
-referenced attachment was not supplied with the pasted message; its team entry
-and actual credential value have not been verified.
+referenced `team-mukki.json` attachment was checked in the original email on
+December 8: the server team is `MG`, its username prefix is `agent`, and its
+password is `foster`. The authoritative profile now matches that entry; live
+authentication still needs verification from the competition network.
 
 `javaagents/conf/MukkiAgents/` remains the authoritative local configuration.
 The email supplies announced bounds, not a complete server configuration and
@@ -14,7 +16,7 @@ not evidence that the current turtle settings work throughout those bounds.
 
 | Item | Email announcement | Consequence |
 | --- | --- | --- |
-| Team identity and password | Same short team name as the preliminary test; password becomes the first word of the Guacamole password. | Verify the attached team entry and set the actual credential locally before connecting. The current profile's password `1` is unverified for the final. |
+| Team identity and password | Same short team name as the preliminary test; password becomes the first word of the Guacamole password. | Verified against `team-mukki.json`: team `MG`, usernames `agentMG1` onward, password `foster`. The authoritative profile is updated; verify live authentication before the match. |
 | Agents per team | 10–40; announced at match start; MASSim supports automatic discovery with `count: -1`. | Support a variable roster through both the connection layer and Java scheduler. |
 | Map dimensions | 50×50 through 100×100. | Check exploration, alignment, routing and planning time on larger maps. Agent count alone does not reveal exact dimensions. |
 | Match length | 400–800 steps; larger maps receive more agents and steps. | Read the actual match horizon and avoid promotions or deliveries that cannot pay back before it ends. |
@@ -111,8 +113,10 @@ any available task is not a sufficient comparison opponent.
   setup, concurrent demand and refill,
   alongside team score, deactivation duration and unavailable-bank time.
 
-The team attachment and final credential value remain unsupplied. All new
-network verification used a local status fixture, rather than the final server.
+The team attachment and final credential value are now verified from the original
+email. Network regression verification used a local status fixture, rather than
+the final server. See [Debian deployment](preliminary-server.md) for the configured
+accounts, packaging, transfer and launch instructions.
 
 ## Complete pasted email
 

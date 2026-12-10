@@ -63,6 +63,61 @@ against the single-team `SimplifiedConfig.json`; it is for development, not a
 competitive evaluation. Stop the agent process with Ctrl+C after the simulation.
 The same Java commands work on Ubuntu.
 
+## Watch three local self-play games
+
+From `agents-assemble/` in PowerShell, choose **one** command and run the other
+games whenever you want:
+
+```powershell
+.\runSelfPlay.ps1 -Game 1
+.\runSelfPlay.ps1 -Game 2
+.\runSelfPlay.ps1 -Game 3
+```
+
+| Game | Agents per team | Map | Steps | Task sizes | Block types | Event chance | Seed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1: small, mixed tasks | 10 | 50x50 | 400 | 1-3 | 2 | 5% | 29 |
+| 2: medium, mixed tasks | 25 | 75x75 | 600 | 1-4 | 3 | 10% | 43 |
+| 3: large, assembly | 40 | 100x100 | 800 | 2-4 | 4 | 20% | 97 |
+
+These are representative presets within Prof. Heflin's email ranges. His exact
+three classroom configurations were not supplied. Unannounced settings retain
+the preliminary configuration: cave terrain, 8-12 dispensers per block type,
+moving goals, task durations, roles, norms and random action failures. Those are
+local practice assumptions; the final email does not confirm them. Edit
+`server/conf/MukkiSelfPlayPresets.json` to adjust the preset variables.
+
+The launcher builds the current source, starts the bundled server, and starts
+two separate Java agent processes using that same freshly built JAR. Every run
+copies `javaagents/conf/MukkiAgents/`, preserving its current class, automatic
+roster discovery (`count: -1` in both layers), turtle policy and planning settings.
+Only local connection settings and team identity are replaced: team `MG` versus
+team `Mirror`, both on localhost with disposable practice credentials. Separate
+JVMs isolate team communication and static state. The server schedules exactly
+one two-team game with round-robin mode, which avoids the bundled server's
+manual-schedule bug.
+
+After **all** agents authenticate, the launcher opens
+<http://localhost:8000/> and waits for Enter before starting. Watch there, then
+press Enter in PowerShell when finished to close the monitor and release both
+ports. Ctrl+C stops an ongoing game and cleans up its processes. Games run as fast
+as agent replies allow. Logs, effective server/client configurations, final
+scores and browser-compatible replays are saved in a unique directory under
+`javaagents/target/self-play/`; a Maven **clean** deletes that directory. For
+replaying a saved game, see [the monitor documentation](monitor.md).
+
+Useful options:
+
+- `-SkipBuild`: reuse the existing agent JAR after you have built current source.
+- `-Seed 123`: change the map/event seed for another practice run. Scheduling and
+  wall-clock planning limits can still change outcomes with the same seed.
+- `-NoBrowser`: open the printed monitor URL yourself.
+- `-Port 12301 -MonitorPort 8001`: use different ports when the defaults are busy.
+- `-PrepareOnly`: generate and print the configuration directory without building
+  or starting Java.
+- `-Steps 10 -AutoStart -NoBrowser`: run a short connection/monitor check with no
+  prompts; `-AutoStart` also closes the monitor automatically at completion.
+
 ## Where to implement behavior
 
 Optional `TurtleAnt`, `TurtleAntic`, and `TurtleAntic2` behaviors are also registered with the
@@ -246,12 +301,12 @@ local schedule.
 
 All these clients connect to `localhost`. Restart the Java agent process after
 editing the JSON files; client configuration changes do not require a rebuild.
-The `MukkiAgents` profile for the remote competition server still creates only
-your 10 agents.
+The `MukkiAgents` profile for the remote competition server discovers its roster
+automatically with `count: -1` in both configuration files.
 
 See [Running MukkiAgent through Guacamole](preliminary-server.md) for the
-10-agent `MukkiGames` configuration, Ubuntu transfer, and launch instructions.
-`MukkiAgents` connects to `debcse431-comp`; `MukkiLocal` connects to localhost.
+verified final `MG` configuration, Debian transfer, and launch instructions.
+`MukkiAgents` connects to `cse431-comp.cse.lehigh.edu`; `MukkiLocal` connects to localhost.
 
 On Debian or Ubuntu, use the launcher from any working directory:
 
@@ -259,7 +314,7 @@ On Debian or Ubuntu, use the launcher from any working directory:
 sh /path/to/agents-assemble/runMukki.sh
 ```
 
-It builds the current source with the Maven wrapper, then starts the 10-agent
+It builds the current source with the Maven wrapper, then starts the automatic-roster
 competition profile. Use `--skip-build` to run the existing JAR or `--build-only`
 to compile without connecting. `--config MukkiLocal` selects the local profile;
 start a compatible local simulation server separately. This launcher leaves

@@ -36,6 +36,23 @@ The build requires Maven and some JDK >= 17.
 Run `mvn package` in the main directory. Maven should automatically
 fetch all necessary dependencies.
 
+Watch MukkiAgents self-play
+--------------------------
+
+From this directory in PowerShell, run one game at a time:
+
+```powershell
+.\runSelfPlay.ps1 -Game 1
+.\runSelfPlay.ps1 -Game 2
+.\runSelfPlay.ps1 -Game 3
+```
+
+Each command builds current source, connects two isolated copies of the live
+MukkiAgents profile to a local server, and opens the browser monitor. Press Enter
+when the browser is ready. The three practice presets range from 10 agents per
+team on a 50x50 map for 400 steps to 40 per team on a 100x100 map for 800 steps.
+See [self-play settings and controls](docs/development.md#watch-three-local-self-play-games).
+
 Documentation
 -------------
 
