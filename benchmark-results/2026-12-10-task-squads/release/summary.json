@@ -1,0 +1,3670 @@
+{
+  "turtles": 0,
+  "ourScore": 810,
+  "seed": 97,
+  "policySettings": {
+    "traffic-age": 8,
+    "reentry-cooldown": 40,
+    "clean-setup": true,
+    "live-adaptation": {
+      "minimum-useful-turns": 24,
+      "max-active": 4,
+      "hazard-memory-turns": 12,
+      "agents-per-turtle": 10,
+      "minimum-energy": 50,
+      "enabled": true
+    },
+    "max-setup-turns": 13,
+    "protect-solo-turns": 16,
+    "assembly-first": true,
+    "prepare-constructor": true,
+    "idle-turns": 4,
+    "dispenser-upper-bound": 0,
+    "activity-based-release": true,
+    "bank-idle-turns": 8,
+    "clear-adjacent-damage": 16,
+    "dynamic": true,
+    "reuse-bank-stock": true,
+    "enemy-observations": 3,
+    "search-nodes-per-turn": 12000,
+    "entry-distance": 3,
+    "max-active": 1,
+    "min-dwell-turns": 4,
+    "min-dispenser-upper-bound": 9,
+    "name": "live-stock-aware",
+    "reuse-constructor": true,
+    "step-recharge": 1,
+    "min-alternative-distance": 8,
+    "prioritize-scoring": true
+  },
+  "liveMatchProfiles": [
+    {
+      "agent": "MG1",
+      "profile": {
+        "lastVisibleHazard": 785,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG2",
+      "profile": {
+        "lastVisibleHazard": 573,
+        "eventProbability": null,
+        "lastDeactivated": 476,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG3",
+      "profile": {
+        "lastVisibleHazard": 701,
+        "eventProbability": null,
+        "lastDeactivated": 476,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG4",
+      "profile": {
+        "lastVisibleHazard": 624,
+        "eventProbability": null,
+        "lastDeactivated": 349,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG5",
+      "profile": {
+        "lastVisibleHazard": 765,
+        "eventProbability": null,
+        "lastDeactivated": 237,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG6",
+      "profile": {
+        "lastVisibleHazard": 788,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG7",
+      "profile": {
+        "lastVisibleHazard": 654,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG8",
+      "profile": {
+        "lastVisibleHazard": 794,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG9",
+      "profile": {
+        "lastVisibleHazard": 547,
+        "eventProbability": null,
+        "lastDeactivated": 237,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG10",
+      "profile": {
+        "lastVisibleHazard": 521,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG11",
+      "profile": {
+        "lastVisibleHazard": 749,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG12",
+      "profile": {
+        "lastVisibleHazard": 573,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG13",
+      "profile": {
+        "lastVisibleHazard": 604,
+        "eventProbability": null,
+        "lastDeactivated": 202,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG14",
+      "profile": {
+        "lastVisibleHazard": 750,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG15",
+      "profile": {
+        "lastVisibleHazard": 644,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG16",
+      "profile": {
+        "lastVisibleHazard": 726,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG17",
+      "profile": {
+        "lastVisibleHazard": 701,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG18",
+      "profile": {
+        "lastVisibleHazard": 700,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG19",
+      "profile": {
+        "lastVisibleHazard": 756,
+        "eventProbability": null,
+        "lastDeactivated": 630,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG20",
+      "profile": {
+        "lastVisibleHazard": 644,
+        "eventProbability": null,
+        "lastDeactivated": 476,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG21",
+      "profile": {
+        "lastVisibleHazard": 733,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG22",
+      "profile": {
+        "lastVisibleHazard": 744,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG23",
+      "profile": {
+        "lastVisibleHazard": 702,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG24",
+      "profile": {
+        "lastVisibleHazard": 672,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG25",
+      "profile": {
+        "lastVisibleHazard": 747,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG26",
+      "profile": {
+        "lastVisibleHazard": 747,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG27",
+      "profile": {
+        "lastVisibleHazard": 790,
+        "eventProbability": null,
+        "lastDeactivated": 476,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG28",
+      "profile": {
+        "lastVisibleHazard": 652,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG29",
+      "profile": {
+        "lastVisibleHazard": 722,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG30",
+      "profile": {
+        "lastVisibleHazard": 719,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG31",
+      "profile": {
+        "lastVisibleHazard": 747,
+        "eventProbability": null,
+        "lastDeactivated": 476,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG32",
+      "profile": {
+        "lastVisibleHazard": 675,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG33",
+      "profile": {
+        "lastVisibleHazard": 172,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG34",
+      "profile": {
+        "lastVisibleHazard": 756,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG35",
+      "profile": {
+        "lastVisibleHazard": 586,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG36",
+      "profile": {
+        "lastVisibleHazard": 750,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG37",
+      "profile": {
+        "lastVisibleHazard": 770,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG38",
+      "profile": {
+        "lastVisibleHazard": 484,
+        "eventProbability": null,
+        "lastDeactivated": 476,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG39",
+      "profile": {
+        "lastVisibleHazard": 144,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG40",
+      "profile": {
+        "lastVisibleHazard": 726,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    }
+  ],
+  "startPositions": [
+    {
+      "identity": "agentA1",
+      "x": 66,
+      "y": 32
+    },
+    {
+      "identity": "agentA2",
+      "x": 34,
+      "y": 86
+    },
+    {
+      "identity": "agentA3",
+      "x": 94,
+      "y": 82
+    },
+    {
+      "identity": "agentA4",
+      "x": 14,
+      "y": 27
+    },
+    {
+      "identity": "agentA5",
+      "x": 58,
+      "y": 32
+    },
+    {
+      "identity": "agentA6",
+      "x": 12,
+      "y": 59
+    },
+    {
+      "identity": "agentA7",
+      "x": 73,
+      "y": 56
+    },
+    {
+      "identity": "agentA8",
+      "x": 91,
+      "y": 56
+    },
+    {
+      "identity": "agentA9",
+      "x": 69,
+      "y": 21
+    },
+    {
+      "identity": "agentA10",
+      "x": 78,
+      "y": 32
+    },
+    {
+      "identity": "agentA11",
+      "x": 34,
+      "y": 85
+    },
+    {
+      "identity": "agentA12",
+      "x": 55,
+      "y": 2
+    },
+    {
+      "identity": "agentA13",
+      "x": 57,
+      "y": 32
+    },
+    {
+      "identity": "agentA14",
+      "x": 29,
+      "y": 71
+    },
+    {
+      "identity": "agentA15",
+      "x": 61,
+      "y": 37
+    },
+    {
+      "identity": "agentA16",
+      "x": 30,
+      "y": 70
+    },
+    {
+      "identity": "agentA17",
+      "x": 96,
+      "y": 44
+    },
+    {
+      "identity": "agentA18",
+      "x": 83,
+      "y": 46
+    },
+    {
+      "identity": "agentA19",
+      "x": 70,
+      "y": 20
+    },
+    {
+      "identity": "agentA20",
+      "x": 90,
+      "y": 57
+    },
+    {
+      "identity": "agentA21",
+      "x": 95,
+      "y": 45
+    },
+    {
+      "identity": "agentA22",
+      "x": 13,
+      "y": 58
+    },
+    {
+      "identity": "agentA23",
+      "x": 9,
+      "y": 93
+    },
+    {
+      "identity": "agentA24",
+      "x": 77,
+      "y": 95
+    },
+    {
+      "identity": "agentA25",
+      "x": 58,
+      "y": 31
+    },
+    {
+      "identity": "agentA26",
+      "x": 91,
+      "y": 57
+    },
+    {
+      "identity": "agentA27",
+      "x": 79,
+      "y": 31
+    },
+    {
+      "identity": "agentA28",
+      "x": 61,
+      "y": 58
+    },
+    {
+      "identity": "agentA29",
+      "x": 55,
+      "y": 1
+    },
+    {
+      "identity": "agentA30",
+      "x": 88,
+      "y": 83
+    },
+    {
+      "identity": "agentA31",
+      "x": 54,
+      "y": 2
+    },
+    {
+      "identity": "agentA32",
+      "x": 47,
+      "y": 35
+    },
+    {
+      "identity": "agentA33",
+      "x": 10,
+      "y": 92
+    },
+    {
+      "identity": "agentA34",
+      "x": 61,
+      "y": 38
+    },
+    {
+      "identity": "agentA35",
+      "x": 77,
+      "y": 94
+    },
+    {
+      "identity": "agentA36",
+      "x": 74,
+      "y": 55
+    },
+    {
+      "identity": "agentA37",
+      "x": 73,
+      "y": 61
+    },
+    {
+      "identity": "agentA38",
+      "x": 74,
+      "y": 60
+    },
+    {
+      "identity": "agentA39",
+      "x": 68,
+      "y": 30
+    },
+    {
+      "identity": "agentA40",
+      "x": 87,
+      "y": 84
+    },
+    {
+      "identity": "agentB1",
+      "x": 66,
+      "y": 32
+    },
+    {
+      "identity": "agentB2",
+      "x": 34,
+      "y": 86
+    },
+    {
+      "identity": "agentB3",
+      "x": 94,
+      "y": 82
+    },
+    {
+      "identity": "agentB4",
+      "x": 14,
+      "y": 27
+    },
+    {
+      "identity": "agentB5",
+      "x": 58,
+      "y": 32
+    },
+    {
+      "identity": "agentB6",
+      "x": 12,
+      "y": 59
+    },
+    {
+      "identity": "agentB7",
+      "x": 73,
+      "y": 56
+    },
+    {
+      "identity": "agentB8",
+      "x": 91,
+      "y": 56
+    },
+    {
+      "identity": "agentB9",
+      "x": 69,
+      "y": 21
+    },
+    {
+      "identity": "agentB10",
+      "x": 78,
+      "y": 32
+    },
+    {
+      "identity": "agentB11",
+      "x": 34,
+      "y": 85
+    },
+    {
+      "identity": "agentB12",
+      "x": 55,
+      "y": 2
+    },
+    {
+      "identity": "agentB13",
+      "x": 57,
+      "y": 32
+    },
+    {
+      "identity": "agentB14",
+      "x": 29,
+      "y": 71
+    },
+    {
+      "identity": "agentB15",
+      "x": 61,
+      "y": 37
+    },
+    {
+      "identity": "agentB16",
+      "x": 30,
+      "y": 70
+    },
+    {
+      "identity": "agentB17",
+      "x": 96,
+      "y": 44
+    },
+    {
+      "identity": "agentB18",
+      "x": 83,
+      "y": 46
+    },
+    {
+      "identity": "agentB19",
+      "x": 70,
+      "y": 20
+    },
+    {
+      "identity": "agentB20",
+      "x": 90,
+      "y": 57
+    },
+    {
+      "identity": "agentB21",
+      "x": 95,
+      "y": 45
+    },
+    {
+      "identity": "agentB22",
+      "x": 13,
+      "y": 58
+    },
+    {
+      "identity": "agentB23",
+      "x": 9,
+      "y": 93
+    },
+    {
+      "identity": "agentB24",
+      "x": 77,
+      "y": 95
+    },
+    {
+      "identity": "agentB25",
+      "x": 58,
+      "y": 31
+    },
+    {
+      "identity": "agentB26",
+      "x": 91,
+      "y": 57
+    },
+    {
+      "identity": "agentB27",
+      "x": 79,
+      "y": 31
+    },
+    {
+      "identity": "agentB28",
+      "x": 61,
+      "y": 58
+    },
+    {
+      "identity": "agentB29",
+      "x": 55,
+      "y": 1
+    },
+    {
+      "identity": "agentB30",
+      "x": 88,
+      "y": 83
+    },
+    {
+      "identity": "agentB31",
+      "x": 54,
+      "y": 2
+    },
+    {
+      "identity": "agentB32",
+      "x": 47,
+      "y": 35
+    },
+    {
+      "identity": "agentB33",
+      "x": 10,
+      "y": 92
+    },
+    {
+      "identity": "agentB34",
+      "x": 61,
+      "y": 38
+    },
+    {
+      "identity": "agentB35",
+      "x": 77,
+      "y": 94
+    },
+    {
+      "identity": "agentB36",
+      "x": 74,
+      "y": 55
+    },
+    {
+      "identity": "agentB37",
+      "x": 73,
+      "y": 61
+    },
+    {
+      "identity": "agentB38",
+      "x": 74,
+      "y": 60
+    },
+    {
+      "identity": "agentB39",
+      "x": 68,
+      "y": 30
+    },
+    {
+      "identity": "agentB40",
+      "x": 87,
+      "y": 84
+    }
+  ],
+  "effectiveDynamicCap": 4,
+  "result": {
+    "A": {"score": 810},
+    "B": {"score": 1090}
+  },
+  "initialStateHash": "fa55855376d9c67ae944db0a03c80ee3c4a770e14fa66d346af952368704dcbd",
+  "opponent": "self",
+  "margin": -280,
+  "slowTurns": [],
+  "maxPreparationMs": 62,
+  "profile": "plentiful",
+  "policyStaffing": true,
+  "ourSide": "A",
+  "strategyMetrics": [
+    {
+      "agent": "MG1",
+      "counters": {
+        "discard": 2,
+        "admission.deadline": 2,
+        "agreementsAccepted": 3,
+        "hazard.escapedWithStock": 2,
+        "deliveryBlocked": 3,
+        "turns.RECOVER": 44,
+        "admission.claimedSite": 752,
+        "admission.incompleteSchedule.NONE": 42,
+        "cancel.courier": 2,
+        "cancel.builder": 1,
+        "carriedBlockTurns": 203,
+        "admission.shapeOrBase.TURN_BUDGET": 2,
+        "carryingTurns": 203,
+        "repair.noFeasibleCrew": 7,
+        "turns.BUILD/0": 70,
+        "route.NODE_LIMIT": 44,
+        "repairs": 2,
+        "admission.shapeOrBase.NONE": 107,
+        "admission.incompleteSchedule.TURN_BUDGET": 3,
+        "turns.SEEK_ROLE": 23,
+        "turns.EXPLORE": 466,
+        "admission.noGoal": 22,
+        "commits": 3,
+        "turns.COURIER": 193,
+        "proposals": 1,
+        "discardedBlocks": 2,
+        "turns.AGREE/0": 4
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG2",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 6,
+        "agreementsAccepted": 3,
+        "admission.shapeOrBase.NO_PATH": 1,
+        "admission.noCrew": 14,
+        "turns.RECOVER": 20,
+        "admission.claimedSite": 814,
+        "admission.incompleteSchedule.NONE": 41,
+        "cancel.courier": 2,
+        "cancel.builder": 2,
+        "carriedBlockTurns": 94,
+        "carryingTurns": 94,
+        "admission.shapeOrBase.TURN_BUDGET": 2,
+        "turns.BUILD/0": 39,
+        "route.NODE_LIMIT": 5,
+        "admission.shapeOrBase.NONE": 112,
+        "admission.incompleteSchedule.TURN_BUDGET": 9,
+        "turns.SEEK_ROLE": 20,
+        "admission.noGoal": 33,
+        "turns.EXPLORE": 600,
+        "commits": 1,
+        "turns.COURIER": 118,
+        "proposals": 2,
+        "discardedBlocks": 1,
+        "turns.AGREE/0": 3
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG3",
+      "counters": {
+        "discard": 3,
+        "cancel.courier": 4,
+        "cancel.builder": 1,
+        "agreementsAccepted": 5,
+        "carriedBlockTurns": 211,
+        "repair.builderRoute.NODE_LIMIT": 7,
+        "carryingTurns": 211,
+        "deliveryBlocked": 3,
+        "turns.BUILD/0": 45,
+        "route.NODE_LIMIT": 49,
+        "turns.RECOVER": 60,
+        "admission.incompleteSchedule.TURN_BUDGET": 1,
+        "admission.shapeOrBase.NONE": 203,
+        "turns.SEEK_ROLE": 120,
+        "turns.EXPLORE": 380,
+        "admission.shapeOrBase.NODE_LIMIT": 3,
+        "commits": 1,
+        "admission.claimedSite": 672,
+        "turns.COURIER": 193,
+        "proposals": 1,
+        "discardedBlocks": 3,
+        "turns.AGREE/0": 2,
+        "admission.incompleteSchedule.NONE": 20
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG4",
+      "counters": {
+        "turns.BUILD/1": 1,
+        "admission.deadline": 6,
+        "cancel.builder": 1,
+        "deliveryEstimateErrorTurns": -22,
+        "repair.builderRoute.NODE_LIMIT": 5,
+        "carriedBlockTurns": 66,
+        "carryingTurns": 63,
+        "repair.noFeasibleCrew": 10,
+        "turns.BUILD/0": 121,
+        "route.NODE_LIMIT": 9,
+        "deliveries": 1,
+        "repairs": 4,
+        "admission.shapeOrBase.NONE": 162,
+        "turns.SEEK_ROLE": 104,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 535,
+        "admission.claimedSite": 679,
+        "commits": 4,
+        "proposals": 2,
+        "admission.incompleteSchedule.NONE": 40,
+        "turns.AGREE/0": 39
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG5",
+      "counters": {
+        "discard": 5,
+        "agreementsAccepted": 7,
+        "admission.shapeOrBase.NO_PATH": 15,
+        "admission.noCrew": 2,
+        "repair.builderRoute.NODE_LIMIT": 7,
+        "hazard.escapedWithStock": 5,
+        "deliveryBlocked": 8,
+        "turns.RECOVER": 78,
+        "admission.claimedSite": 660,
+        "admission.incompleteSchedule.NONE": 26,
+        "cancel.courier": 5,
+        "cancel.builder": 2,
+        "carriedBlockTurns": 248,
+        "admission.shapeOrBase.TURN_BUDGET": 2,
+        "carryingTurns": 248,
+        "turns.BUILD/0": 65,
+        "route.NODE_LIMIT": 88,
+        "admission.shapeOrBase.NONE": 163,
+        "admission.incompleteSchedule.TURN_BUDGET": 19,
+        "turns.SEEK_ROLE": 1,
+        "turns.EXPLORE": 443,
+        "admission.noGoal": 42,
+        "admission.shapeOrBase.NODE_LIMIT": 2,
+        "commits": 2,
+        "turns.COURIER": 209,
+        "proposals": 2,
+        "discardedBlocks": 5,
+        "turns.AGREE/0": 4
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG6",
+      "counters": {
+        "turns.BUILD/2": 14,
+        "turns.BUILD/1": 8,
+        "admission.deadline": 1,
+        "turns.BUILD/3": 1,
+        "cancel.builder": 1,
+        "deliveryEstimateErrorTurns": 21,
+        "carriedBlockTurns": 108,
+        "hazard.escapedWithStock": 3,
+        "repair.noFeasibleCrew": 7,
+        "admission.shapeOrBase.TURN_BUDGET": 2,
+        "carryingTurns": 63,
+        "turns.BUILD/0": 101,
+        "deliveries": 3,
+        "admission.shapeOrBase.NONE": 187,
+        "turns.SEEK_ROLE": 129,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 543,
+        "commits": 2,
+        "admission.claimedSite": 765,
+        "proposals": 2,
+        "turns.AGREE/0": 4,
+        "admission.incompleteSchedule.NONE": 32
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG7",
+      "counters": {
+        "cancel.courier": 1,
+        "discard": 1,
+        "cancel.builder": 1,
+        "agreementsAccepted": 1,
+        "carriedBlockTurns": 44,
+        "repair.noFeasibleCrew": 1,
+        "admission.shapeOrBase.TURN_BUDGET": 5,
+        "carryingTurns": 44,
+        "deliveryBlocked": 3,
+        "turns.BUILD/0": 85,
+        "route.NODE_LIMIT": 25,
+        "turns.RECOVER": 20,
+        "admission.shapeOrBase.NONE": 166,
+        "turns.SEEK_ROLE": 80,
+        "turns.EXPLORE": 572,
+        "commits": 1,
+        "admission.claimedSite": 940,
+        "turns.COURIER": 41,
+        "proposals": 1,
+        "discardedBlocks": 1,
+        "turns.AGREE/0": 2,
+        "admission.incompleteSchedule.NONE": 17
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG8",
+      "counters": {
+        "discard": 3,
+        "admission.deadline": 15,
+        "agreementsAccepted": 1,
+        "repair.builderRoute.NODE_LIMIT": 3,
+        "hazard.escapedWithStock": 3,
+        "turns.RECOVER": 60,
+        "admission.claimedSite": 847,
+        "admission.incompleteSchedule.NODE_LIMIT": 3,
+        "admission.incompleteSchedule.NONE": 36,
+        "cancel.courier": 1,
+        "cancel.builder": 2,
+        "carriedBlockTurns": 233,
+        "admission.shapeOrBase.TURN_BUDGET": 2,
+        "repair.noFeasibleCrew": 11,
+        "carryingTurns": 233,
+        "turns.BUILD/0": 115,
+        "route.NODE_LIMIT": 14,
+        "repairs": 1,
+        "admission.shapeOrBase.NONE": 166,
+        "admission.incompleteSchedule.TURN_BUDGET": 3,
+        "turns.SEEK_ROLE": 15,
+        "turns.EXPLORE": 520,
+        "admission.noGoal": 34,
+        "commits": 3,
+        "turns.COURIER": 85,
+        "proposals": 2,
+        "discardedBlocks": 3,
+        "turns.AGREE/0": 5
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG9",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 6,
+        "deliveryEstimateErrorTurns": 22,
+        "agreementsAccepted": 3,
+        "hazard.escapedWithStock": 6,
+        "deliveryBlocked": 1,
+        "turns.RECOVER": 20,
+        "admission.claimedSite": 789,
+        "admission.incompleteSchedule.NONE": 37,
+        "cancel.courier": 2,
+        "turns.BUILD/1": 1,
+        "carriedBlockTurns": 129,
+        "carryingTurns": 126,
+        "admission.shapeOrBase.TURN_BUDGET": 2,
+        "turns.BUILD/0": 92,
+        "deliveries": 1,
+        "route.NODE_LIMIT": 25,
+        "admission.shapeOrBase.NONE": 168,
+        "turns.SEEK_ROLE": 56,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 530,
+        "commits": 1,
+        "turns.COURIER": 99,
+        "proposals": 1,
+        "discardedBlocks": 1,
+        "turns.AGREE/0": 2
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG10",
+      "counters": {
+        "cancel.courier": 1,
+        "agreement.unavailableOrIncompatibleStock": 1,
+        "agreementsAccepted": 3,
+        "admission.shapeOrBase.NO_PATH": 45,
+        "admission.noCrew": 9,
+        "carriedBlockTurns": 132,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "carryingTurns": 132,
+        "route.NODE_LIMIT": 2,
+        "turns.RECOVER": 2,
+        "admission.incompleteSchedule.TURN_BUDGET": 2,
+        "admission.shapeOrBase.NONE": 175,
+        "turns.SEEK_ROLE": 40,
+        "turns.EXPLORE": 620,
+        "admission.claimedSite": 886,
+        "turns.COURIER": 138,
+        "admission.incompleteSchedule.NONE": 32
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG11",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 4,
+        "cancel.builder": 1,
+        "carriedBlockTurns": 55,
+        "carryingTurns": 55,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "turns.BUILD/0": 55,
+        "turns.RECOVER": 20,
+        "repairs": 1,
+        "admission.incompleteSchedule.TURN_BUDGET": 8,
+        "admission.shapeOrBase.NONE": 98,
+        "turns.SEEK_ROLE": 33,
+        "turns.EXPLORE": 689,
+        "admission.noGoal": 34,
+        "admission.claimedSite": 1065,
+        "commits": 2,
+        "proposals": 1,
+        "discardedBlocks": 1,
+        "admission.incompleteSchedule.NONE": 48,
+        "turns.AGREE/0": 3
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG12",
+      "counters": {
+        "discard": 1,
+        "cancel.courier": 2,
+        "admission.deadline": 14,
+        "agreementsAccepted": 2,
+        "route.NO_PATH": 4,
+        "admission.noCrew": 27,
+        "carriedBlockTurns": 54,
+        "carryingTurns": 54,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "deliveryBlocked": 1,
+        "route.NODE_LIMIT": 7,
+        "turns.RECOVER": 21,
+        "admission.incompleteSchedule.TURN_BUDGET": 2,
+        "admission.shapeOrBase.NONE": 117,
+        "turns.SEEK_ROLE": 23,
+        "turns.EXPLORE": 686,
+        "admission.noGoal": 15,
+        "admission.claimedSite": 1137,
+        "turns.COURIER": 70,
+        "discardedBlocks": 1,
+        "admission.incompleteSchedule.NONE": 13
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG13",
+      "counters": {
+        "discard": 2,
+        "admission.deadline": 10,
+        "agreementsAccepted": 6,
+        "hazard.escapedWithStock": 5,
+        "deliveryBlocked": 1,
+        "turns.RECOVER": 62,
+        "admission.claimedSite": 774,
+        "admission.incompleteSchedule.NONE": 31,
+        "cancel.courier": 3,
+        "cancel.builder": 1,
+        "carriedBlockTurns": 253,
+        "admission.shapeOrBase.TURN_BUDGET": 2,
+        "repair.noFeasibleCrew": 11,
+        "carryingTurns": 253,
+        "turns.BUILD/0": 67,
+        "route.NODE_LIMIT": 6,
+        "repairs": 1,
+        "admission.shapeOrBase.NONE": 174,
+        "admission.incompleteSchedule.TURN_BUDGET": 3,
+        "turns.SEEK_ROLE": 2,
+        "turns.EXPLORE": 506,
+        "admission.noGoal": 43,
+        "admission.shapeOrBase.NODE_LIMIT": 13,
+        "commits": 2,
+        "turns.COURIER": 160,
+        "proposals": 1,
+        "discardedBlocks": 2,
+        "turns.AGREE/0": 3
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG14",
+      "counters": {
+        "admission.deadline": 20,
+        "agreementsAccepted": 1,
+        "admission.shapeOrBase.NO_PATH": 3,
+        "carriedBlockTurns": 87,
+        "admission.shapeOrBase.TURN_BUDGET": 4,
+        "carryingTurns": 87,
+        "route.NODE_LIMIT": 4,
+        "admission.shapeOrBase.NONE": 128,
+        "admission.incompleteSchedule.TURN_BUDGET": 6,
+        "turns.SEEK_ROLE": 95,
+        "turns.EXPLORE": 612,
+        "admission.claimedSite": 876,
+        "turns.COURIER": 93,
+        "admission.incompleteSchedule.NONE": 39
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG15",
+      "counters": {
+        "cancel.courier": 2,
+        "admission.deadline": 4,
+        "agreementsAccepted": 6,
+        "carriedBlockTurns": 123,
+        "admission.shapeOrBase.TURN_BUDGET": 5,
+        "carryingTurns": 123,
+        "deliveryBlocked": 2,
+        "route.NODE_LIMIT": 20,
+        "admission.incompleteSchedule.TURN_BUDGET": 13,
+        "admission.shapeOrBase.NONE": 169,
+        "turns.SEEK_ROLE": 4,
+        "admission.noGoal": 41,
+        "turns.EXPLORE": 525,
+        "admission.claimedSite": 577,
+        "admission.incompleteSchedule.NODE_LIMIT": 2,
+        "turns.COURIER": 271,
+        "admission.incompleteSchedule.NONE": 25
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG16",
+      "counters": {
+        "turns.BUILD/2": 7,
+        "turns.BUILD/1": 9,
+        "turns.BUILD/3": 1,
+        "admission.deadline": 7,
+        "deliveryEstimateErrorTurns": 4,
+        "agreementsAccepted": 1,
+        "carriedBlockTurns": 105,
+        "carryingTurns": 74,
+        "turns.BUILD/0": 46,
+        "deliveries": 3,
+        "admission.shapeOrBase.NONE": 101,
+        "turns.SEEK_ROLE": 136,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 557,
+        "admission.claimedSite": 898,
+        "commits": 1,
+        "admission.incompleteSchedule.NODE_LIMIT": 1,
+        "turns.COURIER": 42,
+        "proposals": 1,
+        "admission.incompleteSchedule.NONE": 20,
+        "turns.AGREE/0": 2
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG17",
+      "counters": {
+        "cancel.courier": 1,
+        "discard": 1,
+        "admission.deadline": 3,
+        "agreementsAccepted": 2,
+        "admission.noCrew": 4,
+        "carriedBlockTurns": 74,
+        "admission.shapeOrBase.TURN_BUDGET": 3,
+        "carryingTurns": 74,
+        "route.NODE_LIMIT": 4,
+        "turns.RECOVER": 20,
+        "admission.shapeOrBase.NONE": 268,
+        "admission.incompleteSchedule.TURN_BUDGET": 6,
+        "turns.SEEK_ROLE": 6,
+        "turns.EXPLORE": 665,
+        "admission.claimedSite": 855,
+        "turns.COURIER": 109,
+        "admission.incompleteSchedule.NO_PATH": 1,
+        "discardedBlocks": 1,
+        "admission.incompleteSchedule.NONE": 87
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG18",
+      "counters": {
+        "admission.deadline": 10,
+        "cancel.builder": 1,
+        "admission.shapeOrBase.NO_PATH": 5,
+        "repair.noFeasibleCrew": 8,
+        "admission.shapeOrBase.TURN_BUDGET": 7,
+        "turns.BUILD/0": 61,
+        "repairs": 1,
+        "admission.shapeOrBase.NONE": 167,
+        "admission.incompleteSchedule.TURN_BUDGET": 10,
+        "turns.SEEK_ROLE": 31,
+        "turns.EXPLORE": 705,
+        "admission.noGoal": 18,
+        "commits": 2,
+        "admission.claimedSite": 926,
+        "admission.incompleteSchedule.NODE_LIMIT": 2,
+        "proposals": 1,
+        "turns.AGREE/0": 3,
+        "admission.incompleteSchedule.NONE": 45
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG19",
+      "counters": {
+        "admission.deadline": 4,
+        "agreementsAccepted": 3,
+        "repair.builderRoute.NODE_LIMIT": 7,
+        "hazard.escapedWithStock": 2,
+        "turns.RECOVER": 5,
+        "admission.claimedSite": 712,
+        "admission.incompleteSchedule.NODE_LIMIT": 1,
+        "admission.incompleteSchedule.NONE": 35,
+        "cancel.courier": 2,
+        "cancel.builder": 1,
+        "agreement.unavailableOrIncompatibleStock": 3,
+        "carriedBlockTurns": 208,
+        "carryingTurns": 208,
+        "admission.shapeOrBase.TURN_BUDGET": 5,
+        "turns.BUILD/0": 29,
+        "route.NODE_LIMIT": 20,
+        "admission.shapeOrBase.NONE": 116,
+        "admission.incompleteSchedule.TURN_BUDGET": 8,
+        "turns.SEEK_ROLE": 37,
+        "admission.noGoal": 8,
+        "turns.EXPLORE": 538,
+        "commits": 1,
+        "turns.COURIER": 189,
+        "proposals": 1,
+        "turns.AGREE/0": 2
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG20",
+      "counters": {
+        "admission.deadline": 17,
+        "deliveryEstimateErrorTurns": 23,
+        "agreementsAccepted": 1,
+        "admission.noCrew": 2,
+        "hazard.escapedWithStock": 2,
+        "admission.claimedSite": 601,
+        "admission.incompleteSchedule.NODE_LIMIT": 3,
+        "admission.incompleteSchedule.NONE": 39,
+        "turns.BUILD/1": 2,
+        "cancel.courier": 1,
+        "cancel.builder": 1,
+        "carriedBlockTurns": 125,
+        "admission.shapeOrBase.TURN_BUDGET": 11,
+        "repair.noFeasibleCrew": 7,
+        "carryingTurns": 120,
+        "turns.BUILD/0": 186,
+        "deliveries": 2,
+        "route.NODE_LIMIT": 6,
+        "admission.shapeOrBase.NONE": 111,
+        "admission.incompleteSchedule.TURN_BUDGET": 16,
+        "turns.SEEK_ROLE": 11,
+        "completedBuilds": 2,
+        "turns.EXPLORE": 544,
+        "admission.noGoal": 36,
+        "commits": 3,
+        "turns.COURIER": 51,
+        "proposals": 3,
+        "turns.AGREE/0": 6
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG21",
+      "counters": {
+        "discard": 2,
+        "admission.deadline": 11,
+        "deliveryEstimateErrorTurns": 9,
+        "agreementsAccepted": 5,
+        "admission.shapeOrBase.NO_PATH": 4,
+        "deliveryBlocked": 4,
+        "turns.RECOVER": 40,
+        "admission.claimedSite": 790,
+        "admission.incompleteSchedule.NONE": 52,
+        "turns.BUILD/2": 1,
+        "turns.BUILD/1": 7,
+        "cancel.courier": 3,
+        "carriedBlockTurns": 180,
+        "admission.shapeOrBase.TURN_BUDGET": 4,
+        "carryingTurns": 168,
+        "turns.BUILD/0": 64,
+        "deliveries": 2,
+        "route.NODE_LIMIT": 33,
+        "admission.shapeOrBase.NONE": 247,
+        "admission.incompleteSchedule.TURN_BUDGET": 2,
+        "turns.SEEK_ROLE": 9,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 527,
+        "commits": 1,
+        "turns.COURIER": 150,
+        "proposals": 1,
+        "discardedBlocks": 2,
+        "turns.AGREE/0": 2
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG22",
+      "counters": {
+        "admission.shapeOrBase.NONE": 158,
+        "admission.deadline": 19,
+        "turns.SEEK_ROLE": 123,
+        "turns.EXPLORE": 677,
+        "admission.claimedSite": 1020,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "admission.incompleteSchedule.NONE": 39
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG23",
+      "counters": {
+        "admission.deadline": 16,
+        "admission.incompleteSchedule.TURN_BUDGET": 7,
+        "admission.shapeOrBase.NONE": 135,
+        "turns.SEEK_ROLE": 137,
+        "turns.EXPLORE": 663,
+        "admission.claimedSite": 975,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "admission.incompleteSchedule.NONE": 42
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG24",
+      "counters": {
+        "admission.shapeOrBase.NONE": 125,
+        "admission.deadline": 11,
+        "admission.incompleteSchedule.TURN_BUDGET": 1,
+        "turns.SEEK_ROLE": 127,
+        "turns.EXPLORE": 673,
+        "admission.claimedSite": 1088,
+        "admission.shapeOrBase.NO_PATH": 3,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "admission.incompleteSchedule.NONE": 24
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG25",
+      "counters": {
+        "cancel.courier": 3,
+        "discard": 2,
+        "admission.deadline": 7,
+        "agreementsAccepted": 6,
+        "hazard.escapedWithStock": 2,
+        "carriedBlockTurns": 181,
+        "carryingTurns": 181,
+        "admission.shapeOrBase.TURN_BUDGET": 2,
+        "deliveryBlocked": 6,
+        "route.NODE_LIMIT": 56,
+        "turns.RECOVER": 55,
+        "admission.incompleteSchedule.TURN_BUDGET": 4,
+        "admission.shapeOrBase.NONE": 162,
+        "turns.SEEK_ROLE": 11,
+        "turns.EXPLORE": 547,
+        "admission.noGoal": 34,
+        "admission.claimedSite": 923,
+        "turns.COURIER": 187,
+        "discardedBlocks": 2,
+        "admission.incompleteSchedule.NONE": 25
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG26",
+      "counters": {
+        "admission.shapeOrBase.NONE": 178,
+        "admission.deadline": 11,
+        "admission.incompleteSchedule.TURN_BUDGET": 10,
+        "turns.SEEK_ROLE": 12,
+        "admission.noGoal": 37,
+        "turns.EXPLORE": 788,
+        "admission.claimedSite": 1052,
+        "admission.shapeOrBase.TURN_BUDGET": 4,
+        "admission.incompleteSchedule.NONE": 49
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG27",
+      "counters": {
+        "admission.deadline": 3,
+        "cancel.builder": 1,
+        "agreementsAccepted": 5,
+        "carriedBlockTurns": 199,
+        "carryingTurns": 199,
+        "turns.BUILD/0": 44,
+        "repairs": 1,
+        "admission.incompleteSchedule.TURN_BUDGET": 3,
+        "admission.shapeOrBase.NONE": 77,
+        "turns.SEEK_ROLE": 92,
+        "turns.EXPLORE": 426,
+        "commits": 2,
+        "admission.claimedSite": 618,
+        "proposals": 1,
+        "turns.COURIER": 235,
+        "turns.AGREE/0": 3,
+        "admission.incompleteSchedule.NONE": 22
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG28",
+      "counters": {
+        "cancel.courier": 1,
+        "admission.deadline": 2,
+        "agreementsAccepted": 1,
+        "admission.shapeOrBase.TURN_BUDGET": 3,
+        "deliveryBlocked": 1,
+        "route.NODE_LIMIT": 5,
+        "admission.incompleteSchedule.TURN_BUDGET": 5,
+        "admission.shapeOrBase.NONE": 132,
+        "turns.SEEK_ROLE": 121,
+        "turns.EXPLORE": 659,
+        "admission.claimedSite": 1012,
+        "turns.COURIER": 20,
+        "admission.incompleteSchedule.NONE": 29
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG29",
+      "counters": {
+        "admission.deadline": 6,
+        "admission.incompleteSchedule.TURN_BUDGET": 6,
+        "admission.shapeOrBase.NONE": 118,
+        "turns.SEEK_ROLE": 50,
+        "admission.noGoal": 15,
+        "turns.EXPLORE": 750,
+        "admission.claimedSite": 1121,
+        "admission.incompleteSchedule.NONE": 47
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG30",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 18,
+        "cancel.builder": 1,
+        "admission.shapeOrBase.NO_PATH": 8,
+        "carriedBlockTurns": 75,
+        "repair.builderRoute.NODE_LIMIT": 7,
+        "carryingTurns": 75,
+        "turns.BUILD/0": 84,
+        "route.NODE_LIMIT": 7,
+        "turns.RECOVER": 20,
+        "admission.shapeOrBase.NONE": 110,
+        "turns.SEEK_ROLE": 145,
+        "turns.EXPLORE": 549,
+        "admission.claimedSite": 898,
+        "commits": 1,
+        "proposals": 1,
+        "discardedBlocks": 1,
+        "turns.AGREE/0": 2,
+        "admission.incompleteSchedule.NONE": 31
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG31",
+      "counters": {
+        "discard": 2,
+        "admission.deadline": 5,
+        "agreementsAccepted": 2,
+        "route.NO_PATH": 4,
+        "hazard.escapedWithStock": 1,
+        "deliveryBlocked": 3,
+        "turns.RECOVER": 40,
+        "admission.claimedSite": 829,
+        "admission.incompleteSchedule.NONE": 41,
+        "cancel.courier": 2,
+        "cancel.builder": 2,
+        "carriedBlockTurns": 111,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "carryingTurns": 111,
+        "repair.noFeasibleCrew": 7,
+        "turns.BUILD/0": 75,
+        "route.NODE_LIMIT": 21,
+        "admission.shapeOrBase.NONE": 180,
+        "admission.incompleteSchedule.TURN_BUDGET": 2,
+        "turns.SEEK_ROLE": 49,
+        "turns.EXPLORE": 549,
+        "admission.noGoal": 16,
+        "commits": 2,
+        "turns.COURIER": 83,
+        "proposals": 2,
+        "discardedBlocks": 2,
+        "turns.AGREE/0": 4
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG32",
+      "counters": {
+        "admission.deadline": 6,
+        "agreementsAccepted": 1,
+        "hazard.escapedWithStock": 4,
+        "carriedBlockTurns": 46,
+        "carryingTurns": 46,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "route.NODE_LIMIT": 5,
+        "admission.shapeOrBase.NONE": 15,
+        "turns.SEEK_ROLE": 602,
+        "turns.EXPLORE": 144,
+        "admission.claimedSite": 215,
+        "turns.COURIER": 54,
+        "admission.incompleteSchedule.NONE": 2
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG33",
+      "counters": {
+        "cancel.courier": 2,
+        "discard": 1,
+        "admission.deadline": 3,
+        "agreementsAccepted": 4,
+        "carriedBlockTurns": 185,
+        "admission.shapeOrBase.TURN_BUDGET": 3,
+        "carryingTurns": 185,
+        "deliveryBlocked": 7,
+        "route.NODE_LIMIT": 62,
+        "turns.RECOVER": 10,
+        "admission.shapeOrBase.NONE": 107,
+        "turns.SEEK_ROLE": 101,
+        "turns.EXPLORE": 475,
+        "admission.claimedSite": 769,
+        "turns.COURIER": 214,
+        "discardedBlocks": 1,
+        "admission.incompleteSchedule.NONE": 28
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG34",
+      "counters": {
+        "admission.deadline": 9,
+        "deliveryEstimateErrorTurns": 21,
+        "agreementsAccepted": 1,
+        "hazard.escapedWithStock": 5,
+        "admission.claimedSite": 884,
+        "admission.incompleteSchedule.NODE_LIMIT": 1,
+        "admission.incompleteSchedule.NONE": 52,
+        "cancel.courier": 1,
+        "turns.BUILD/1": 1,
+        "carriedBlockTurns": 68,
+        "carryingTurns": 65,
+        "admission.shapeOrBase.TURN_BUDGET": 4,
+        "turns.BUILD/0": 79,
+        "route.NODE_LIMIT": 2,
+        "deliveries": 1,
+        "admission.shapeOrBase.NONE": 120,
+        "admission.incompleteSchedule.TURN_BUDGET": 9,
+        "turns.SEEK_ROLE": 8,
+        "completedBuilds": 1,
+        "admission.noGoal": 37,
+        "turns.EXPLORE": 690,
+        "commits": 1,
+        "turns.COURIER": 20,
+        "proposals": 1,
+        "turns.AGREE/0": 2
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG35",
+      "counters": {
+        "cancel.courier": 1,
+        "turns.BUILD/1": 1,
+        "deliveryEstimateErrorTurns": 6,
+        "agreementsAccepted": 1,
+        "carriedBlockTurns": 43,
+        "admission.shapeOrBase.TURN_BUDGET": 4,
+        "carryingTurns": 41,
+        "deliveryBlocked": 1,
+        "turns.BUILD/0": 57,
+        "route.NODE_LIMIT": 4,
+        "deliveries": 1,
+        "admission.incompleteSchedule.TURN_BUDGET": 3,
+        "admission.shapeOrBase.NONE": 92,
+        "turns.SEEK_ROLE": 67,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 662,
+        "commits": 1,
+        "admission.claimedSite": 995,
+        "turns.COURIER": 11,
+        "proposals": 1,
+        "turns.AGREE/0": 2,
+        "admission.incompleteSchedule.NONE": 53
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG36",
+      "counters": {
+        "admission.deadline": 6,
+        "deliveryEstimateErrorTurns": 20,
+        "agreementsAccepted": 2,
+        "admission.shapeOrBase.NO_PATH": 3,
+        "hazard.escapedWithStock": 4,
+        "admission.claimedSite": 746,
+        "admission.incompleteSchedule.NONE": 36,
+        "turns.BUILD/2": 8,
+        "turns.BUILD/1": 41,
+        "turns.BUILD/3": 1,
+        "carriedBlockTurns": 252,
+        "carryingTurns": 189,
+        "admission.shapeOrBase.TURN_BUDGET": 3,
+        "turns.BUILD/0": 41,
+        "route.NODE_LIMIT": 7,
+        "deliveries": 3,
+        "admission.shapeOrBase.NONE": 95,
+        "admission.incompleteSchedule.TURN_BUDGET": 3,
+        "turns.SEEK_ROLE": 58,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 513,
+        "commits": 1,
+        "turns.COURIER": 136,
+        "proposals": 1,
+        "turns.AGREE/0": 2
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG37",
+      "counters": {
+        "admission.incompleteSchedule.TURN_BUDGET": 11,
+        "admission.shapeOrBase.NONE": 167,
+        "admission.deadline": 13,
+        "turns.SEEK_ROLE": 44,
+        "admission.noGoal": 5,
+        "turns.EXPLORE": 756,
+        "admission.claimedSite": 1087,
+        "admission.shapeOrBase.NO_PATH": 7,
+        "admission.incompleteSchedule.NODE_LIMIT": 3,
+        "admission.shapeOrBase.TURN_BUDGET": 3,
+        "admission.incompleteSchedule.NONE": 42
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG38",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 2,
+        "cancel.builder": 3,
+        "carriedBlockTurns": 50,
+        "carryingTurns": 50,
+        "repair.noFeasibleCrew": 20,
+        "admission.shapeOrBase.TURN_BUDGET": 12,
+        "turns.BUILD/0": 178,
+        "route.NODE_LIMIT": 7,
+        "turns.RECOVER": 2,
+        "repairs": 1,
+        "admission.incompleteSchedule.TURN_BUDGET": 13,
+        "admission.shapeOrBase.NONE": 133,
+        "turns.SEEK_ROLE": 54,
+        "turns.EXPLORE": 559,
+        "admission.claimedSite": 752,
+        "commits": 4,
+        "proposals": 3,
+        "discardedBlocks": 1,
+        "admission.incompleteSchedule.NONE": 27,
+        "turns.AGREE/0": 7
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG39",
+      "counters": {
+        "cancel.courier": 1,
+        "admission.deadline": 17,
+        "agreementsAccepted": 3,
+        "carriedBlockTurns": 136,
+        "hazard.escapedWithStock": 3,
+        "carryingTurns": 136,
+        "admission.shapeOrBase.TURN_BUDGET": 7,
+        "route.NODE_LIMIT": 7,
+        "turns.RECOVER": 2,
+        "admission.shapeOrBase.NONE": 172,
+        "admission.incompleteSchedule.TURN_BUDGET": 16,
+        "turns.SEEK_ROLE": 15,
+        "admission.noGoal": 30,
+        "turns.EXPLORE": 637,
+        "admission.claimedSite": 811,
+        "admission.incompleteSchedule.NODE_LIMIT": 1,
+        "turns.COURIER": 146,
+        "admission.incompleteSchedule.NONE": 34
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "MG40",
+      "counters": {
+        "admission.deadline": 4,
+        "cancel.builder": 1,
+        "repair.noFeasibleCrew": 7,
+        "turns.BUILD/0": 34,
+        "admission.incompleteSchedule.TURN_BUDGET": 4,
+        "admission.shapeOrBase.NONE": 123,
+        "turns.SEEK_ROLE": 151,
+        "turns.EXPLORE": 613,
+        "admission.claimedSite": 964,
+        "commits": 1,
+        "proposals": 1,
+        "admission.incompleteSchedule.NONE": 25,
+        "turns.AGREE/0": 2
+      },
+      "team": "ours"
+    },
+    {
+      "agent": "OP1",
+      "counters": {
+        "discard": 3,
+        "admission.deadline": 6,
+        "agreementsAccepted": 7,
+        "route.NO_PATH": 1,
+        "admission.shapeOrBase.NO_PATH": 5,
+        "hazard.escapedWithStock": 4,
+        "repair.builderRoute.NODE_LIMIT": 4,
+        "deliveryBlocked": 5,
+        "turns.RECOVER": 76,
+        "admission.claimedSite": 775,
+        "admission.incompleteSchedule.NONE": 17,
+        "cancel.courier": 5,
+        "cancel.builder": 1,
+        "carriedBlockTurns": 281,
+        "carryingTurns": 281,
+        "admission.shapeOrBase.TURN_BUDGET": 2,
+        "repair.noFeasibleCrew": 3,
+        "turns.BUILD/0": 30,
+        "route.NODE_LIMIT": 47,
+        "admission.shapeOrBase.NONE": 185,
+        "admission.incompleteSchedule.TURN_BUDGET": 4,
+        "turns.SEEK_ROLE": 25,
+        "admission.noGoal": 26,
+        "turns.EXPLORE": 417,
+        "admission.shapeOrBase.NODE_LIMIT": 2,
+        "commits": 1,
+        "turns.COURIER": 250,
+        "proposals": 1,
+        "discardedBlocks": 3,
+        "turns.AGREE/0": 2
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP2",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 2,
+        "agreementsAccepted": 3,
+        "admission.noCrew": 14,
+        "admission.shapeOrBase.NO_PATH": 30,
+        "deliveryBlocked": 3,
+        "turns.RECOVER": 28,
+        "admission.claimedSite": 678,
+        "admission.incompleteSchedule.NODE_LIMIT": 1,
+        "admission.incompleteSchedule.NONE": 29,
+        "cancel.courier": 2,
+        "cancel.builder": 2,
+        "carriedBlockTurns": 140,
+        "carryingTurns": 140,
+        "admission.shapeOrBase.TURN_BUDGET": 2,
+        "repair.noFeasibleCrew": 12,
+        "turns.BUILD/0": 64,
+        "route.NODE_LIMIT": 37,
+        "repairs": 1,
+        "admission.shapeOrBase.NONE": 189,
+        "admission.incompleteSchedule.TURN_BUDGET": 12,
+        "turns.SEEK_ROLE": 17,
+        "admission.noGoal": 47,
+        "turns.EXPLORE": 559,
+        "admission.shapeOrBase.NODE_LIMIT": 1,
+        "commits": 3,
+        "turns.COURIER": 127,
+        "proposals": 2,
+        "discardedBlocks": 1,
+        "turns.AGREE/0": 5
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP3",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 22,
+        "deliveryEstimateErrorTurns": 14,
+        "repair.builderRoute.NODE_LIMIT": 11,
+        "turns.RECOVER": 20,
+        "admission.claimedSite": 689,
+        "admission.incompleteSchedule.NODE_LIMIT": 1,
+        "admission.incompleteSchedule.NONE": 26,
+        "turns.BUILD/1": 1,
+        "cancel.builder": 1,
+        "carriedBlockTurns": 137,
+        "admission.shapeOrBase.TURN_BUDGET": 3,
+        "carryingTurns": 134,
+        "repair.noFeasibleCrew": 1,
+        "turns.BUILD/0": 149,
+        "route.NODE_LIMIT": 10,
+        "deliveries": 1,
+        "repairs": 2,
+        "admission.shapeOrBase.NONE": 167,
+        "admission.incompleteSchedule.TURN_BUDGET": 5,
+        "turns.SEEK_ROLE": 143,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 481,
+        "commits": 4,
+        "proposals": 2,
+        "discardedBlocks": 1,
+        "turns.AGREE/0": 6
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP4",
+      "counters": {
+        "admission.deadline": 1,
+        "admission.incompleteSchedule.TURN_BUDGET": 3,
+        "admission.shapeOrBase.NONE": 182,
+        "cancel.builder": 1,
+        "turns.SEEK_ROLE": 92,
+        "turns.EXPLORE": 697,
+        "commits": 1,
+        "admission.claimedSite": 946,
+        "proposals": 1,
+        "turns.BUILD/0": 9,
+        "admission.incompleteSchedule.NONE": 60,
+        "turns.AGREE/0": 2
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP5",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 4,
+        "deliveryEstimateErrorTurns": 39,
+        "admission.noCrew": 3,
+        "repair.builderRoute.NODE_LIMIT": 7,
+        "turns.RECOVER": 20,
+        "admission.claimedSite": 936,
+        "admission.incompleteSchedule.NONE": 22,
+        "turns.BUILD/2": 7,
+        "turns.BUILD/1": 7,
+        "turns.BUILD/3": 1,
+        "cancel.builder": 1,
+        "carriedBlockTurns": 118,
+        "admission.shapeOrBase.TURN_BUDGET": 2,
+        "carryingTurns": 88,
+        "turns.BUILD/0": 134,
+        "deliveries": 3,
+        "route.NODE_LIMIT": 6,
+        "admission.shapeOrBase.NONE": 170,
+        "admission.incompleteSchedule.TURN_BUDGET": 5,
+        "turns.SEEK_ROLE": 1,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 626,
+        "admission.noGoal": 47,
+        "commits": 2,
+        "proposals": 2,
+        "discardedBlocks": 1,
+        "turns.AGREE/0": 4
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP6",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 22,
+        "agreementsAccepted": 5,
+        "route.NO_PATH": 6,
+        "hazard.escapedWithStock": 4,
+        "deliveryBlocked": 3,
+        "turns.RECOVER": 20,
+        "admission.claimedSite": 772,
+        "admission.incompleteSchedule.NONE": 8,
+        "cancel.courier": 1,
+        "cancel.builder": 1,
+        "carriedBlockTurns": 168,
+        "carryingTurns": 168,
+        "repair.noFeasibleCrew": 6,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "turns.BUILD/0": 42,
+        "route.NODE_LIMIT": 11,
+        "admission.incompleteSchedule.TURN_BUDGET": 3,
+        "admission.shapeOrBase.NONE": 47,
+        "turns.SEEK_ROLE": 128,
+        "turns.EXPLORE": 423,
+        "commits": 1,
+        "turns.COURIER": 185,
+        "proposals": 1,
+        "discardedBlocks": 1,
+        "turns.AGREE/0": 2
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP7",
+      "counters": {
+        "turns.BUILD/1": 1,
+        "admission.deadline": 18,
+        "deliveryEstimateErrorTurns": 13,
+        "route.NO_PATH": 1,
+        "admission.shapeOrBase.NO_PATH": 9,
+        "carriedBlockTurns": 75,
+        "carryingTurns": 72,
+        "admission.shapeOrBase.TURN_BUDGET": 5,
+        "turns.BUILD/0": 99,
+        "route.NODE_LIMIT": 3,
+        "deliveries": 1,
+        "admission.incompleteSchedule.TURN_BUDGET": 4,
+        "admission.shapeOrBase.NONE": 186,
+        "turns.SEEK_ROLE": 94,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 604,
+        "admission.claimedSite": 790,
+        "commits": 1,
+        "proposals": 1,
+        "admission.incompleteSchedule.NONE": 54,
+        "turns.AGREE/0": 2
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP8",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 20,
+        "agreementsAccepted": 2,
+        "hazard.escapedWithStock": 3,
+        "deliveryBlocked": 4,
+        "turns.RECOVER": 20,
+        "admission.claimedSite": 736,
+        "admission.incompleteSchedule.NODE_LIMIT": 1,
+        "admission.incompleteSchedule.NONE": 76,
+        "cancel.courier": 1,
+        "cancel.builder": 1,
+        "carriedBlockTurns": 54,
+        "admission.shapeOrBase.TURN_BUDGET": 4,
+        "carryingTurns": 54,
+        "repair.noFeasibleCrew": 7,
+        "turns.BUILD/0": 52,
+        "route.NODE_LIMIT": 32,
+        "admission.shapeOrBase.NONE": 174,
+        "admission.incompleteSchedule.TURN_BUDGET": 1,
+        "turns.SEEK_ROLE": 10,
+        "turns.EXPLORE": 632,
+        "admission.noGoal": 41,
+        "commits": 1,
+        "turns.COURIER": 84,
+        "proposals": 1,
+        "discardedBlocks": 1,
+        "turns.AGREE/0": 2
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP9",
+      "counters": {
+        "cancel.courier": 2,
+        "discard": 1,
+        "admission.deadline": 23,
+        "agreementsAccepted": 3,
+        "admission.shapeOrBase.NO_PATH": 3,
+        "hazard.escapedWithStock": 3,
+        "carriedBlockTurns": 152,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "carryingTurns": 152,
+        "route.NODE_LIMIT": 7,
+        "turns.RECOVER": 25,
+        "admission.shapeOrBase.NONE": 126,
+        "admission.incompleteSchedule.TURN_BUDGET": 1,
+        "turns.SEEK_ROLE": 91,
+        "turns.EXPLORE": 510,
+        "admission.claimedSite": 829,
+        "turns.COURIER": 174,
+        "discardedBlocks": 1,
+        "admission.incompleteSchedule.NONE": 24
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP10",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 14,
+        "deliveryEstimateErrorTurns": -4,
+        "agreementsAccepted": 2,
+        "admission.noCrew": 32,
+        "admission.shapeOrBase.NO_PATH": 2,
+        "hazard.escapedWithStock": 4,
+        "turns.RECOVER": 20,
+        "admission.claimedSite": 852,
+        "admission.incompleteSchedule.NODE_LIMIT": 1,
+        "admission.incompleteSchedule.NONE": 20,
+        "turns.BUILD/2": 7,
+        "turns.BUILD/1": 14,
+        "cancel.courier": 1,
+        "turns.BUILD/3": 1,
+        "carriedBlockTurns": 169,
+        "admission.shapeOrBase.TURN_BUDGET": 10,
+        "carryingTurns": 132,
+        "turns.BUILD/0": 53,
+        "route.NODE_LIMIT": 1,
+        "deliveries": 3,
+        "admission.shapeOrBase.NONE": 176,
+        "admission.incompleteSchedule.TURN_BUDGET": 1,
+        "turns.SEEK_ROLE": 45,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 574,
+        "commits": 1,
+        "proposals": 1,
+        "turns.COURIER": 84,
+        "discardedBlocks": 1,
+        "turns.AGREE/0": 2
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP11",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 24,
+        "agreementsAccepted": 3,
+        "repair.builderRoute.NODE_LIMIT": 7,
+        "turns.RECOVER": 27,
+        "admission.claimedSite": 569,
+        "admission.incompleteSchedule.NODE_LIMIT": 1,
+        "admission.incompleteSchedule.NONE": 52,
+        "cancel.courier": 1,
+        "cancel.builder": 1,
+        "carriedBlockTurns": 213,
+        "carryingTurns": 213,
+        "admission.shapeOrBase.TURN_BUDGET": 3,
+        "turns.BUILD/0": 49,
+        "route.NODE_LIMIT": 6,
+        "admission.shapeOrBase.NONE": 154,
+        "admission.incompleteSchedule.TURN_BUDGET": 13,
+        "turns.SEEK_ROLE": 30,
+        "admission.noGoal": 48,
+        "turns.EXPLORE": 506,
+        "commits": 1,
+        "turns.COURIER": 186,
+        "proposals": 1,
+        "discardedBlocks": 1,
+        "turns.AGREE/0": 2
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP12",
+      "counters": {
+        "admission.deadline": 2,
+        "agreementsAccepted": 1,
+        "admission.shapeOrBase.NO_PATH": 57,
+        "carriedBlockTurns": 50,
+        "admission.shapeOrBase.TURN_BUDGET": 3,
+        "carryingTurns": 50,
+        "admission.shapeOrBase.NONE": 177,
+        "admission.incompleteSchedule.TURN_BUDGET": 5,
+        "turns.SEEK_ROLE": 41,
+        "admission.noGoal": 37,
+        "turns.EXPLORE": 696,
+        "admission.claimedSite": 937,
+        "turns.COURIER": 63,
+        "admission.incompleteSchedule.NONE": 7
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP13",
+      "counters": {
+        "admission.deadline": 8,
+        "agreementsAccepted": 2,
+        "admission.shapeOrBase.NO_PATH": 19,
+        "carriedBlockTurns": 93,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "carryingTurns": 93,
+        "route.NODE_LIMIT": 9,
+        "admission.shapeOrBase.NONE": 138,
+        "admission.incompleteSchedule.TURN_BUDGET": 8,
+        "turns.SEEK_ROLE": 5,
+        "turns.EXPLORE": 648,
+        "admission.noGoal": 46,
+        "admission.claimedSite": 908,
+        "turns.COURIER": 147,
+        "admission.incompleteSchedule.NONE": 23
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP14",
+      "counters": {
+        "discard": 1,
+        "cancel.courier": 1,
+        "admission.deadline": 2,
+        "agreementsAccepted": 1,
+        "admission.shapeOrBase.NO_PATH": 32,
+        "carriedBlockTurns": 84,
+        "carryingTurns": 84,
+        "deliveryBlocked": 3,
+        "route.NODE_LIMIT": 27,
+        "turns.RECOVER": 20,
+        "admission.shapeOrBase.NONE": 116,
+        "admission.incompleteSchedule.TURN_BUDGET": 1,
+        "turns.SEEK_ROLE": 123,
+        "turns.EXPLORE": 584,
+        "admission.claimedSite": 983,
+        "turns.COURIER": 73,
+        "discardedBlocks": 1,
+        "admission.incompleteSchedule.NONE": 24
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP15",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 1,
+        "cancel.builder": 1,
+        "admission.shapeOrBase.NO_PATH": 16,
+        "repair.builderRoute.NODE_LIMIT": 5,
+        "carriedBlockTurns": 39,
+        "repair.noFeasibleCrew": 2,
+        "carryingTurns": 39,
+        "admission.shapeOrBase.TURN_BUDGET": 2,
+        "turns.BUILD/0": 24,
+        "turns.RECOVER": 20,
+        "admission.shapeOrBase.NONE": 253,
+        "admission.incompleteSchedule.TURN_BUDGET": 1,
+        "turns.SEEK_ROLE": 3,
+        "turns.EXPLORE": 751,
+        "admission.noGoal": 48,
+        "admission.shapeOrBase.NODE_LIMIT": 1,
+        "commits": 1,
+        "admission.claimedSite": 984,
+        "admission.incompleteSchedule.NODE_LIMIT": 2,
+        "proposals": 1,
+        "discardedBlocks": 1,
+        "admission.incompleteSchedule.NONE": 50,
+        "turns.AGREE/0": 2
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP16",
+      "counters": {
+        "admission.shapeOrBase.NONE": 146,
+        "admission.incompleteSchedule.TURN_BUDGET": 7,
+        "turns.SEEK_ROLE": 135,
+        "turns.EXPLORE": 665,
+        "admission.claimedSite": 1042,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "admission.incompleteSchedule.NONE": 15
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP17",
+      "counters": {
+        "admission.incompleteSchedule.TURN_BUDGET": 2,
+        "admission.shapeOrBase.NONE": 270,
+        "admission.deadline": 6,
+        "turns.SEEK_ROLE": 4,
+        "turns.EXPLORE": 796,
+        "admission.claimedSite": 1124,
+        "admission.noCrew": 4,
+        "admission.shapeOrBase.NO_PATH": 2,
+        "admission.incompleteSchedule.NO_PATH": 3,
+        "admission.incompleteSchedule.NONE": 66
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP18",
+      "counters": {
+        "turns.BUILD/2": 9,
+        "turns.BUILD/1": 6,
+        "admission.deadline": 30,
+        "turns.BUILD/3": 1,
+        "deliveryEstimateErrorTurns": -9,
+        "admission.shapeOrBase.NO_PATH": 4,
+        "carriedBlockTurns": 73,
+        "admission.shapeOrBase.TURN_BUDGET": 6,
+        "carryingTurns": 41,
+        "turns.BUILD/0": 57,
+        "deliveries": 3,
+        "admission.incompleteSchedule.TURN_BUDGET": 14,
+        "admission.shapeOrBase.NONE": 175,
+        "turns.SEEK_ROLE": 32,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 693,
+        "admission.noGoal": 19,
+        "commits": 1,
+        "admission.claimedSite": 913,
+        "proposals": 1,
+        "turns.AGREE/0": 2,
+        "admission.incompleteSchedule.NONE": 44
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP19",
+      "counters": {
+        "discard": 1,
+        "admission.deadline": 9,
+        "deliveryEstimateErrorTurns": 12,
+        "agreementsAccepted": 3,
+        "admission.shapeOrBase.NO_PATH": 1,
+        "deliveryBlocked": 4,
+        "turns.RECOVER": 23,
+        "admission.claimedSite": 627,
+        "admission.incompleteSchedule.NONE": 37,
+        "turns.BUILD/1": 1,
+        "cancel.courier": 2,
+        "carriedBlockTurns": 165,
+        "admission.shapeOrBase.TURN_BUDGET": 4,
+        "carryingTurns": 162,
+        "turns.BUILD/0": 70,
+        "route.NODE_LIMIT": 38,
+        "deliveries": 1,
+        "admission.shapeOrBase.NONE": 168,
+        "admission.incompleteSchedule.TURN_BUDGET": 4,
+        "turns.SEEK_ROLE": 96,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 449,
+        "commits": 1,
+        "turns.COURIER": 159,
+        "proposals": 1,
+        "discardedBlocks": 1,
+        "turns.AGREE/0": 2
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP20",
+      "counters": {
+        "discard": 2,
+        "admission.deadline": 1,
+        "cancel.builder": 2,
+        "carriedBlockTurns": 107,
+        "repair.builderRoute.NODE_LIMIT": 5,
+        "admission.shapeOrBase.TURN_BUDGET": 5,
+        "repair.noFeasibleCrew": 3,
+        "carryingTurns": 107,
+        "turns.BUILD/0": 127,
+        "route.NODE_LIMIT": 5,
+        "turns.RECOVER": 21,
+        "repairs": 1,
+        "admission.incompleteSchedule.TURN_BUDGET": 2,
+        "admission.shapeOrBase.NONE": 185,
+        "turns.SEEK_ROLE": 8,
+        "turns.EXPLORE": 639,
+        "admission.noGoal": 43,
+        "commits": 3,
+        "admission.claimedSite": 821,
+        "proposals": 2,
+        "discardedBlocks": 2,
+        "turns.AGREE/0": 5,
+        "admission.incompleteSchedule.NONE": 56
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP21",
+      "counters": {
+        "admission.shapeOrBase.NONE": 304,
+        "admission.deadline": 19,
+        "admission.incompleteSchedule.TURN_BUDGET": 10,
+        "turns.SEEK_ROLE": 7,
+        "turns.EXPLORE": 793,
+        "admission.claimedSite": 973,
+        "admission.shapeOrBase.NO_PATH": 9,
+        "admission.shapeOrBase.TURN_BUDGET": 6,
+        "admission.incompleteSchedule.NONE": 71
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP22",
+      "counters": {
+        "discard": 2,
+        "cancel.courier": 2,
+        "admission.deadline": 11,
+        "cancel.builder": 1,
+        "agreementsAccepted": 2,
+        "carriedBlockTurns": 140,
+        "admission.shapeOrBase.TURN_BUDGET": 9,
+        "carryingTurns": 140,
+        "deliveryBlocked": 6,
+        "turns.BUILD/0": 45,
+        "route.NODE_LIMIT": 57,
+        "turns.RECOVER": 43,
+        "admission.incompleteSchedule.TURN_BUDGET": 4,
+        "admission.shapeOrBase.NONE": 83,
+        "turns.SEEK_ROLE": 134,
+        "turns.EXPLORE": 508,
+        "commits": 1,
+        "admission.claimedSite": 963,
+        "turns.COURIER": 68,
+        "proposals": 1,
+        "discardedBlocks": 2,
+        "turns.AGREE/0": 2,
+        "admission.incompleteSchedule.NONE": 16
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP23",
+      "counters": {
+        "cancel.courier": 2,
+        "admission.deadline": 15,
+        "agreementsAccepted": 3,
+        "hazard.escapedWithStock": 5,
+        "carriedBlockTurns": 84,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "carryingTurns": 84,
+        "route.NODE_LIMIT": 2,
+        "turns.RECOVER": 2,
+        "admission.incompleteSchedule.TURN_BUDGET": 3,
+        "admission.shapeOrBase.NONE": 93,
+        "turns.SEEK_ROLE": 157,
+        "turns.EXPLORE": 525,
+        "admission.claimedSite": 835,
+        "turns.COURIER": 116,
+        "admission.incompleteSchedule.NONE": 15
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP24",
+      "counters": {
+        "turns.BUILD/2": 7,
+        "turns.BUILD/1": 10,
+        "turns.BUILD/3": 1,
+        "admission.deadline": 27,
+        "cancel.builder": 1,
+        "deliveryEstimateErrorTurns": 57,
+        "admission.shapeOrBase.NO_PATH": 17,
+        "carriedBlockTurns": 65,
+        "carryingTurns": 32,
+        "admission.shapeOrBase.TURN_BUDGET": 4,
+        "turns.BUILD/0": 112,
+        "deliveries": 3,
+        "route.NODE_LIMIT": 2,
+        "admission.shapeOrBase.NONE": 89,
+        "admission.incompleteSchedule.TURN_BUDGET": 1,
+        "turns.SEEK_ROLE": 49,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 617,
+        "admission.noGoal": 29,
+        "commits": 2,
+        "admission.claimedSite": 914,
+        "proposals": 2,
+        "admission.incompleteSchedule.NONE": 15,
+        "turns.AGREE/0": 4
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP25",
+      "counters": {
+        "cancel.courier": 3,
+        "discard": 1,
+        "admission.deadline": 10,
+        "agreementsAccepted": 4,
+        "route.NO_PATH": 1,
+        "admission.shapeOrBase.NO_PATH": 3,
+        "carriedBlockTurns": 207,
+        "hazard.escapedWithStock": 3,
+        "admission.shapeOrBase.TURN_BUDGET": 2,
+        "carryingTurns": 207,
+        "deliveryBlocked": 6,
+        "route.NODE_LIMIT": 51,
+        "turns.RECOVER": 23,
+        "admission.incompleteSchedule.TURN_BUDGET": 4,
+        "admission.shapeOrBase.NONE": 127,
+        "turns.SEEK_ROLE": 6,
+        "turns.EXPLORE": 496,
+        "admission.noGoal": 45,
+        "admission.claimedSite": 699,
+        "turns.COURIER": 275,
+        "discardedBlocks": 1,
+        "admission.incompleteSchedule.NONE": 23
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP26",
+      "counters": {
+        "discard": 1,
+        "cancel.courier": 1,
+        "admission.deadline": 4,
+        "agreementsAccepted": 1,
+        "admission.noCrew": 1,
+        "admission.shapeOrBase.NO_PATH": 41,
+        "carriedBlockTurns": 44,
+        "carryingTurns": 44,
+        "admission.shapeOrBase.TURN_BUDGET": 9,
+        "deliveryBlocked": 3,
+        "route.NODE_LIMIT": 24,
+        "turns.RECOVER": 20,
+        "admission.incompleteSchedule.TURN_BUDGET": 12,
+        "admission.shapeOrBase.NONE": 208,
+        "turns.SEEK_ROLE": 7,
+        "turns.EXPLORE": 742,
+        "admission.noGoal": 43,
+        "admission.claimedSite": 992,
+        "turns.COURIER": 31,
+        "discardedBlocks": 1,
+        "admission.incompleteSchedule.NONE": 44
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP27",
+      "counters": {
+        "admission.deadline": 12,
+        "deliveryEstimateErrorTurns": 45,
+        "admission.shapeOrBase.NO_PATH": 2,
+        "repair.builderRoute.NODE_LIMIT": 1,
+        "hazard.escapedWithStock": 5,
+        "admission.claimedSite": 626,
+        "admission.incompleteSchedule.NONE": 14,
+        "turns.BUILD/2": 6,
+        "turns.BUILD/1": 9,
+        "turns.BUILD/3": 1,
+        "cancel.builder": 1,
+        "reusedBlocks": 1,
+        "carriedBlockTurns": 293,
+        "carryingTurns": 261,
+        "repair.noFeasibleCrew": 7,
+        "turns.BUILD/0": 269,
+        "deliveries": 5,
+        "route.NODE_LIMIT": 3,
+        "repairs": 2,
+        "admission.shapeOrBase.NONE": 123,
+        "turns.SEEK_ROLE": 76,
+        "completedBuilds": 3,
+        "turns.EXPLORE": 429,
+        "commits": 6,
+        "proposals": 4,
+        "turns.AGREE/0": 10
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP28",
+      "counters": {
+        "cancel.courier": 1,
+        "discard": 2,
+        "admission.deadline": 13,
+        "cancel.builder": 2,
+        "agreementsAccepted": 3,
+        "repair.builderRoute.NODE_LIMIT": 5,
+        "carriedBlockTurns": 293,
+        "repair.noFeasibleCrew": 9,
+        "carryingTurns": 293,
+        "turns.BUILD/0": 147,
+        "route.NODE_LIMIT": 11,
+        "turns.RECOVER": 45,
+        "repairs": 1,
+        "admission.shapeOrBase.NONE": 110,
+        "admission.incompleteSchedule.TURN_BUDGET": 2,
+        "turns.SEEK_ROLE": 131,
+        "turns.EXPLORE": 287,
+        "commits": 3,
+        "admission.claimedSite": 471,
+        "turns.COURIER": 185,
+        "proposals": 2,
+        "discardedBlocks": 2,
+        "admission.incompleteSchedule.NONE": 31,
+        "turns.AGREE/0": 5
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP29",
+      "counters": {
+        "admission.deadline": 1,
+        "agreementsAccepted": 3,
+        "carriedBlockTurns": 215,
+        "admission.shapeOrBase.TURN_BUDGET": 3,
+        "carryingTurns": 215,
+        "route.NODE_LIMIT": 2,
+        "admission.shapeOrBase.NONE": 65,
+        "admission.incompleteSchedule.TURN_BUDGET": 12,
+        "turns.SEEK_ROLE": 57,
+        "admission.noGoal": 21,
+        "turns.EXPLORE": 486,
+        "admission.claimedSite": 728,
+        "turns.COURIER": 257,
+        "admission.incompleteSchedule.NONE": 9
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP30",
+      "counters": {
+        "admission.deadline": 18,
+        "cancel.builder": 1,
+        "carriedBlockTurns": 46,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "carryingTurns": 46,
+        "turns.BUILD/0": 65,
+        "route.NODE_LIMIT": 5,
+        "repairs": 1,
+        "admission.shapeOrBase.NONE": 102,
+        "turns.SEEK_ROLE": 135,
+        "turns.EXPLORE": 597,
+        "commits": 2,
+        "admission.claimedSite": 919,
+        "proposals": 1,
+        "admission.incompleteSchedule.NONE": 33,
+        "turns.AGREE/0": 3
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP31",
+      "counters": {
+        "admission.shapeOrBase.NONE": 210,
+        "admission.deadline": 10,
+        "admission.incompleteSchedule.TURN_BUDGET": 3,
+        "turns.SEEK_ROLE": 75,
+        "admission.noGoal": 3,
+        "turns.EXPLORE": 725,
+        "admission.claimedSite": 984,
+        "admission.shapeOrBase.TURN_BUDGET": 5,
+        "admission.incompleteSchedule.NONE": 50
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP32",
+      "counters": {
+        "admission.deadline": 10,
+        "cancel.builder": 1,
+        "admission.shapeOrBase.NO_PATH": 7,
+        "repair.noFeasibleCrew": 7,
+        "turns.BUILD/0": 28,
+        "route.NODE_LIMIT": 7,
+        "admission.shapeOrBase.NONE": 34,
+        "admission.incompleteSchedule.TURN_BUDGET": 2,
+        "turns.SEEK_ROLE": 597,
+        "turns.EXPLORE": 173,
+        "commits": 1,
+        "admission.claimedSite": 225,
+        "proposals": 1,
+        "admission.incompleteSchedule.NONE": 8,
+        "turns.AGREE/0": 2
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP33",
+      "counters": {
+        "discard": 2,
+        "cancel.courier": 4,
+        "admission.deadline": 19,
+        "agreementsAccepted": 6,
+        "route.NO_PATH": 3,
+        "carriedBlockTurns": 280,
+        "carryingTurns": 280,
+        "deliveryBlocked": 3,
+        "route.NODE_LIMIT": 32,
+        "turns.RECOVER": 45,
+        "admission.shapeOrBase.NONE": 93,
+        "admission.incompleteSchedule.TURN_BUDGET": 4,
+        "turns.SEEK_ROLE": 123,
+        "turns.EXPLORE": 320,
+        "admission.claimedSite": 574,
+        "turns.COURIER": 312,
+        "discardedBlocks": 2,
+        "admission.incompleteSchedule.NONE": 16
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP34",
+      "counters": {
+        "cancel.courier": 1,
+        "admission.deadline": 7,
+        "agreementsAccepted": 2,
+        "carriedBlockTurns": 60,
+        "admission.shapeOrBase.TURN_BUDGET": 5,
+        "carryingTurns": 60,
+        "route.NODE_LIMIT": 5,
+        "admission.incompleteSchedule.TURN_BUDGET": 1,
+        "admission.shapeOrBase.NONE": 156,
+        "turns.SEEK_ROLE": 7,
+        "admission.noGoal": 44,
+        "turns.EXPLORE": 710,
+        "admission.claimedSite": 884,
+        "admission.incompleteSchedule.NODE_LIMIT": 1,
+        "turns.COURIER": 83,
+        "admission.incompleteSchedule.NONE": 63
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP35",
+      "counters": {
+        "turns.BUILD/2": 1,
+        "turns.BUILD/1": 6,
+        "admission.deadline": 8,
+        "deliveryEstimateErrorTurns": 10,
+        "carriedBlockTurns": 44,
+        "carryingTurns": 34,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "turns.BUILD/0": 56,
+        "deliveries": 2,
+        "route.NODE_LIMIT": 1,
+        "admission.incompleteSchedule.TURN_BUDGET": 6,
+        "admission.shapeOrBase.NONE": 188,
+        "turns.SEEK_ROLE": 86,
+        "completedBuilds": 1,
+        "turns.EXPLORE": 649,
+        "admission.claimedSite": 904,
+        "commits": 1,
+        "proposals": 1,
+        "admission.incompleteSchedule.NONE": 39,
+        "turns.AGREE/0": 2
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP36",
+      "counters": {
+        "cancel.courier": 1,
+        "admission.deadline": 1,
+        "cancel.builder": 1,
+        "agreementsAccepted": 2,
+        "admission.shapeOrBase.NO_PATH": 54,
+        "carriedBlockTurns": 73,
+        "repair.noFeasibleCrew": 7,
+        "carryingTurns": 73,
+        "turns.BUILD/0": 92,
+        "route.NODE_LIMIT": 15,
+        "admission.incompleteSchedule.TURN_BUDGET": 2,
+        "admission.shapeOrBase.NONE": 113,
+        "turns.SEEK_ROLE": 61,
+        "turns.EXPLORE": 559,
+        "admission.claimedSite": 747,
+        "commits": 1,
+        "turns.COURIER": 86,
+        "proposals": 1,
+        "turns.AGREE/0": 2,
+        "admission.incompleteSchedule.NONE": 40
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP37",
+      "counters": {
+        "admission.deadline": 16,
+        "admission.incompleteSchedule.TURN_BUDGET": 8,
+        "admission.shapeOrBase.NONE": 213,
+        "turns.SEEK_ROLE": 56,
+        "turns.EXPLORE": 744,
+        "admission.claimedSite": 1012,
+        "admission.shapeOrBase.TURN_BUDGET": 3,
+        "admission.incompleteSchedule.NONE": 51
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP38",
+      "counters": {
+        "cancel.courier": 2,
+        "discard": 1,
+        "admission.deadline": 21,
+        "agreementsAccepted": 2,
+        "hazard.escapedWithStock": 5,
+        "carriedBlockTurns": 81,
+        "admission.shapeOrBase.TURN_BUDGET": 7,
+        "carryingTurns": 81,
+        "deliveryBlocked": 2,
+        "route.NODE_LIMIT": 15,
+        "turns.RECOVER": 20,
+        "admission.shapeOrBase.NONE": 120,
+        "admission.incompleteSchedule.TURN_BUDGET": 10,
+        "turns.SEEK_ROLE": 79,
+        "turns.EXPLORE": 600,
+        "admission.claimedSite": 976,
+        "turns.COURIER": 101,
+        "discardedBlocks": 1,
+        "admission.incompleteSchedule.NONE": 16
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP39",
+      "counters": {
+        "cancel.courier": 2,
+        "discard": 1,
+        "admission.deadline": 17,
+        "agreementsAccepted": 4,
+        "carriedBlockTurns": 160,
+        "carryingTurns": 160,
+        "route.NODE_LIMIT": 16,
+        "turns.RECOVER": 20,
+        "admission.shapeOrBase.NONE": 123,
+        "turns.SEEK_ROLE": 17,
+        "admission.noGoal": 34,
+        "turns.EXPLORE": 512,
+        "admission.claimedSite": 770,
+        "turns.COURIER": 251,
+        "discardedBlocks": 1,
+        "admission.incompleteSchedule.NONE": 24
+      },
+      "team": "opponent"
+    },
+    {
+      "agent": "OP40",
+      "counters": {
+        "discard": 1,
+        "cancel.courier": 1,
+        "admission.deadline": 1,
+        "cancel.builder": 1,
+        "agreementsAccepted": 2,
+        "admission.shapeOrBase.NO_PATH": 29,
+        "carriedBlockTurns": 102,
+        "repair.builderRoute.NODE_LIMIT": 7,
+        "admission.shapeOrBase.TURN_BUDGET": 1,
+        "carryingTurns": 102,
+        "turns.BUILD/0": 73,
+        "route.NODE_LIMIT": 14,
+        "turns.RECOVER": 9,
+        "admission.shapeOrBase.NONE": 123,
+        "turns.SEEK_ROLE": 90,
+        "turns.EXPLORE": 558,
+        "commits": 1,
+        "admission.claimedSite": 840,
+        "turns.COURIER": 68,
+        "proposals": 1,
+        "discardedBlocks": 1,
+        "turns.AGREE/0": 2,
+        "admission.incompleteSchedule.NONE": 23
+      },
+      "team": "opponent"
+    }
+  ],
+  "steps": 800,
+  "dynamicCap": -1,
+  "maxLocalTeamPlanningMs": 702,
+  "planningBudgetMs": 35,
+  "matchHorizon": 800,
+  "turtleMetrics": [],
+  "maxAgentPlanningMs": 51,
+  "searchNodesPerTurn": 12000,
+  "wallSeconds": 224.874641,
+  "teamSize": 40,
+  "opponentScore": 1090,
+  "maxMmdTurnMs": 0,
+  "metrics": {
+    "oursMapPositionErrors": 0,
+    "oursLateActions": 0,
+    "oursSubmissions": 10,
+    "oursRequests": 66,
+    "oursActions": 32000,
+    "activeTurtleTurns": 0,
+    "oursFailedMovesIntoTurtle": 0,
+    "opponentActions": 32000,
+    "oursSharedTurtleAttachmentTurns": 0,
+    "oursDeniedCollectionActionsByTurtle": 0,
+    "maxActiveTurtles": 0,
+    "opponentFailedActions": 583,
+    "opponentLateActions": 0,
+    "opponentSubmissions": 11,
+    "opponentCollections": 65,
+    "oursFailedActions": 635,
+    "oursBankCollections": 0,
+    "oursOwnPositionErrors": 0,
+    "oursCollections": 66,
+    "opponentRequests": 65
+  },
+  "adaptiveSourceSwitches": 0,
+  "mmdTurnsOver2000Ms": 0
+}

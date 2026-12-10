@@ -1,0 +1,2228 @@
+{
+  "turtles": 0,
+  "ourScore": 120,
+  "seed": 97,
+  "policySettings": {
+    "traffic-age": 8,
+    "reentry-cooldown": 40,
+    "clean-setup": true,
+    "live-adaptation": {
+      "minimum-useful-turns": 24,
+      "max-active": 4,
+      "hazard-memory-turns": 12,
+      "agents-per-turtle": 10,
+      "minimum-energy": 50,
+      "enabled": true
+    },
+    "max-setup-turns": 13,
+    "protect-solo-turns": 16,
+    "assembly-first": true,
+    "prepare-constructor": true,
+    "idle-turns": 4,
+    "dispenser-upper-bound": 0,
+    "activity-based-release": true,
+    "bank-idle-turns": 8,
+    "clear-adjacent-damage": 16,
+    "dynamic": true,
+    "reuse-bank-stock": true,
+    "enemy-observations": 3,
+    "search-nodes-per-turn": 12000,
+    "entry-distance": 3,
+    "max-active": 1,
+    "min-dwell-turns": 4,
+    "min-dispenser-upper-bound": 9,
+    "name": "live-stock-aware",
+    "reuse-constructor": true,
+    "step-recharge": 1,
+    "min-alternative-distance": 8,
+    "prioritize-scoring": true
+  },
+  "liveMatchProfiles": [
+    {
+      "agent": "MG1",
+      "profile": {
+        "lastVisibleHazard": 783,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG2",
+      "profile": {
+        "lastVisibleHazard": 343,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG3",
+      "profile": {
+        "lastVisibleHazard": 722,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG4",
+      "profile": {
+        "lastVisibleHazard": 748,
+        "eventProbability": null,
+        "lastDeactivated": 320,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG5",
+      "profile": {
+        "lastVisibleHazard": 597,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG6",
+      "profile": {
+        "lastVisibleHazard": 737,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG7",
+      "profile": {
+        "lastVisibleHazard": 794,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG8",
+      "profile": {
+        "lastVisibleHazard": 748,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG9",
+      "profile": {
+        "lastVisibleHazard": 797,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG10",
+      "profile": {
+        "lastVisibleHazard": 574,
+        "eventProbability": null,
+        "lastDeactivated": 61,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG11",
+      "profile": {
+        "lastVisibleHazard": 642,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG12",
+      "profile": {
+        "lastVisibleHazard": 352,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG13",
+      "profile": {
+        "lastVisibleHazard": 558,
+        "eventProbability": null,
+        "lastDeactivated": 57,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG14",
+      "profile": {
+        "lastVisibleHazard": 794,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG15",
+      "profile": {
+        "lastVisibleHazard": 794,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG16",
+      "profile": {
+        "lastVisibleHazard": 541,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG17",
+      "profile": {
+        "lastVisibleHazard": 689,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG18",
+      "profile": {
+        "lastVisibleHazard": 740,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG19",
+      "profile": {
+        "lastVisibleHazard": 786,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG20",
+      "profile": {
+        "lastVisibleHazard": 748,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG21",
+      "profile": {
+        "lastVisibleHazard": 746,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG22",
+      "profile": {
+        "lastVisibleHazard": 722,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG23",
+      "profile": {
+        "lastVisibleHazard": 783,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG24",
+      "profile": {
+        "lastVisibleHazard": 763,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG25",
+      "profile": {
+        "lastVisibleHazard": 520,
+        "eventProbability": null,
+        "lastDeactivated": 57,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG26",
+      "profile": {
+        "lastVisibleHazard": 708,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG27",
+      "profile": {
+        "lastVisibleHazard": 743,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG28",
+      "profile": {
+        "lastVisibleHazard": 748,
+        "eventProbability": null,
+        "lastDeactivated": 759,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG29",
+      "profile": {
+        "lastVisibleHazard": 795,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG30",
+      "profile": {
+        "lastVisibleHazard": 790,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG31",
+      "profile": {
+        "lastVisibleHazard": 783,
+        "eventProbability": null,
+        "lastDeactivated": 794,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG32",
+      "profile": {
+        "lastVisibleHazard": 449,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG33",
+      "profile": {
+        "lastVisibleHazard": 699,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG34",
+      "profile": {
+        "lastVisibleHazard": 664,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG35",
+      "profile": {
+        "lastVisibleHazard": 639,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG36",
+      "profile": {
+        "lastVisibleHazard": 763,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG37",
+      "profile": {
+        "lastVisibleHazard": 748,
+        "eventProbability": null,
+        "lastDeactivated": 757,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG38",
+      "profile": {
+        "lastVisibleHazard": 610,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG39",
+      "profile": {
+        "lastVisibleHazard": 682,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    },
+    {
+      "agent": "MG40",
+      "profile": {
+        "lastVisibleHazard": 540,
+        "eventProbability": null,
+        "lastDeactivated": -1,
+        "totalSteps": 800,
+        "observedBlockTypes": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "remainingTurns": 1,
+        "teamSize": 40,
+        "dispenserCountExact": false,
+        "width": null,
+        "discoveredSourcesByType": {
+          "b2": 12,
+          "b3": 12,
+          "b0": 8,
+          "b1": 10
+        },
+        "step": 799,
+        "largestObservedTask": 4,
+        "height": null
+      }
+    }
+  ],
+  "startPositions": [
+    {
+      "identity": "agentA1",
+      "x": 66,
+      "y": 32
+    },
+    {
+      "identity": "agentA2",
+      "x": 34,
+      "y": 86
+    },
+    {
+      "identity": "agentA3",
+      "x": 94,
+      "y": 82
+    },
+    {
+      "identity": "agentA4",
+      "x": 14,
+      "y": 27
+    },
+    {
+      "identity": "agentA5",
+      "x": 58,
+      "y": 32
+    },
+    {
+      "identity": "agentA6",
+      "x": 12,
+      "y": 59
+    },
+    {
+      "identity": "agentA7",
+      "x": 73,
+      "y": 56
+    },
+    {
+      "identity": "agentA8",
+      "x": 91,
+      "y": 56
+    },
+    {
+      "identity": "agentA9",
+      "x": 69,
+      "y": 21
+    },
+    {
+      "identity": "agentA10",
+      "x": 78,
+      "y": 32
+    },
+    {
+      "identity": "agentA11",
+      "x": 34,
+      "y": 85
+    },
+    {
+      "identity": "agentA12",
+      "x": 55,
+      "y": 2
+    },
+    {
+      "identity": "agentA13",
+      "x": 57,
+      "y": 32
+    },
+    {
+      "identity": "agentA14",
+      "x": 29,
+      "y": 71
+    },
+    {
+      "identity": "agentA15",
+      "x": 61,
+      "y": 37
+    },
+    {
+      "identity": "agentA16",
+      "x": 30,
+      "y": 70
+    },
+    {
+      "identity": "agentA17",
+      "x": 96,
+      "y": 44
+    },
+    {
+      "identity": "agentA18",
+      "x": 83,
+      "y": 46
+    },
+    {
+      "identity": "agentA19",
+      "x": 70,
+      "y": 20
+    },
+    {
+      "identity": "agentA20",
+      "x": 90,
+      "y": 57
+    },
+    {
+      "identity": "agentA21",
+      "x": 95,
+      "y": 45
+    },
+    {
+      "identity": "agentA22",
+      "x": 13,
+      "y": 58
+    },
+    {
+      "identity": "agentA23",
+      "x": 9,
+      "y": 93
+    },
+    {
+      "identity": "agentA24",
+      "x": 77,
+      "y": 95
+    },
+    {
+      "identity": "agentA25",
+      "x": 58,
+      "y": 31
+    },
+    {
+      "identity": "agentA26",
+      "x": 91,
+      "y": 57
+    },
+    {
+      "identity": "agentA27",
+      "x": 79,
+      "y": 31
+    },
+    {
+      "identity": "agentA28",
+      "x": 61,
+      "y": 58
+    },
+    {
+      "identity": "agentA29",
+      "x": 55,
+      "y": 1
+    },
+    {
+      "identity": "agentA30",
+      "x": 88,
+      "y": 83
+    },
+    {
+      "identity": "agentA31",
+      "x": 54,
+      "y": 2
+    },
+    {
+      "identity": "agentA32",
+      "x": 47,
+      "y": 35
+    },
+    {
+      "identity": "agentA33",
+      "x": 10,
+      "y": 92
+    },
+    {
+      "identity": "agentA34",
+      "x": 61,
+      "y": 38
+    },
+    {
+      "identity": "agentA35",
+      "x": 77,
+      "y": 94
+    },
+    {
+      "identity": "agentA36",
+      "x": 74,
+      "y": 55
+    },
+    {
+      "identity": "agentA37",
+      "x": 73,
+      "y": 61
+    },
+    {
+      "identity": "agentA38",
+      "x": 74,
+      "y": 60
+    },
+    {
+      "identity": "agentA39",
+      "x": 68,
+      "y": 30
+    },
+    {
+      "identity": "agentA40",
+      "x": 87,
+      "y": 84
+    },
+    {
+      "identity": "agentB1",
+      "x": 66,
+      "y": 32
+    },
+    {
+      "identity": "agentB2",
+      "x": 34,
+      "y": 86
+    },
+    {
+      "identity": "agentB3",
+      "x": 94,
+      "y": 82
+    },
+    {
+      "identity": "agentB4",
+      "x": 14,
+      "y": 27
+    },
+    {
+      "identity": "agentB5",
+      "x": 58,
+      "y": 32
+    },
+    {
+      "identity": "agentB6",
+      "x": 12,
+      "y": 59
+    },
+    {
+      "identity": "agentB7",
+      "x": 73,
+      "y": 56
+    },
+    {
+      "identity": "agentB8",
+      "x": 91,
+      "y": 56
+    },
+    {
+      "identity": "agentB9",
+      "x": 69,
+      "y": 21
+    },
+    {
+      "identity": "agentB10",
+      "x": 78,
+      "y": 32
+    },
+    {
+      "identity": "agentB11",
+      "x": 34,
+      "y": 85
+    },
+    {
+      "identity": "agentB12",
+      "x": 55,
+      "y": 2
+    },
+    {
+      "identity": "agentB13",
+      "x": 57,
+      "y": 32
+    },
+    {
+      "identity": "agentB14",
+      "x": 29,
+      "y": 71
+    },
+    {
+      "identity": "agentB15",
+      "x": 61,
+      "y": 37
+    },
+    {
+      "identity": "agentB16",
+      "x": 30,
+      "y": 70
+    },
+    {
+      "identity": "agentB17",
+      "x": 96,
+      "y": 44
+    },
+    {
+      "identity": "agentB18",
+      "x": 83,
+      "y": 46
+    },
+    {
+      "identity": "agentB19",
+      "x": 70,
+      "y": 20
+    },
+    {
+      "identity": "agentB20",
+      "x": 90,
+      "y": 57
+    },
+    {
+      "identity": "agentB21",
+      "x": 95,
+      "y": 45
+    },
+    {
+      "identity": "agentB22",
+      "x": 13,
+      "y": 58
+    },
+    {
+      "identity": "agentB23",
+      "x": 9,
+      "y": 93
+    },
+    {
+      "identity": "agentB24",
+      "x": 77,
+      "y": 95
+    },
+    {
+      "identity": "agentB25",
+      "x": 58,
+      "y": 31
+    },
+    {
+      "identity": "agentB26",
+      "x": 91,
+      "y": 57
+    },
+    {
+      "identity": "agentB27",
+      "x": 79,
+      "y": 31
+    },
+    {
+      "identity": "agentB28",
+      "x": 61,
+      "y": 58
+    },
+    {
+      "identity": "agentB29",
+      "x": 55,
+      "y": 1
+    },
+    {
+      "identity": "agentB30",
+      "x": 88,
+      "y": 83
+    },
+    {
+      "identity": "agentB31",
+      "x": 54,
+      "y": 2
+    },
+    {
+      "identity": "agentB32",
+      "x": 47,
+      "y": 35
+    },
+    {
+      "identity": "agentB33",
+      "x": 10,
+      "y": 92
+    },
+    {
+      "identity": "agentB34",
+      "x": 61,
+      "y": 38
+    },
+    {
+      "identity": "agentB35",
+      "x": 77,
+      "y": 94
+    },
+    {
+      "identity": "agentB36",
+      "x": 74,
+      "y": 55
+    },
+    {
+      "identity": "agentB37",
+      "x": 73,
+      "y": 61
+    },
+    {
+      "identity": "agentB38",
+      "x": 74,
+      "y": 60
+    },
+    {
+      "identity": "agentB39",
+      "x": 68,
+      "y": 30
+    },
+    {
+      "identity": "agentB40",
+      "x": 87,
+      "y": 84
+    }
+  ],
+  "effectiveDynamicCap": 4,
+  "result": {
+    "A": {"score": 120},
+    "B": {"score": 0}
+  },
+  "initialStateHash": "fa55855376d9c67ae944db0a03c80ee3c4a770e14fa66d346af952368704dcbd",
+  "opponent": "self",
+  "margin": 120,
+  "profile": "plentiful",
+  "policyStaffing": true,
+  "ourSide": "A",
+  "strategyMetrics": [
+    {
+      "agent": "MG1",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG2",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG3",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG4",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG5",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG6",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG7",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG8",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG9",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG10",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG11",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG12",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG13",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG14",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG15",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG16",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG17",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG18",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG19",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG20",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG21",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG22",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG23",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG24",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG25",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG26",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG27",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG28",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG29",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG30",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG31",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG32",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG33",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG34",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG35",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG36",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG37",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG38",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG39",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "MG40",
+      "counters": {},
+      "team": "ours"
+    },
+    {
+      "agent": "OP1",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP2",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP3",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP4",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP5",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP6",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP7",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP8",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP9",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP10",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP11",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP12",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP13",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP14",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP15",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP16",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP17",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP18",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP19",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP20",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP21",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP22",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP23",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP24",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP25",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP26",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP27",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP28",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP29",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP30",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP31",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP32",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP33",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP34",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP35",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP36",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP37",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP38",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP39",
+      "counters": {},
+      "team": "opponent"
+    },
+    {
+      "agent": "OP40",
+      "counters": {},
+      "team": "opponent"
+    }
+  ],
+  "steps": 800,
+  "dynamicCap": -1,
+  "maxLocalTeamPlanningMs": 4486,
+  "planningBudgetMs": 35,
+  "matchHorizon": 800,
+  "turtleMetrics": [
+    {
+      "agent": "MG2",
+      "successfulRotationsNearEnemy": 0,
+      "fullShellTurns": 24,
+      "friendlyNearbyTurns": 0,
+      "guardTurns": 23,
+      "enemyNearbyTurns": 0,
+      "deactivatedTurns": 0,
+      "finalEnergy": 78,
+      "firstGuardStep": 276,
+      "transitions": [
+        {
+          "reason": "fresh enemy use; affordable setup; aligned support; supported opportunity",
+          "step": 265,
+          "event": "promote",
+          "target": "Point[x=74, y=61]"
+        },
+        {
+          "reason": "no recent use",
+          "step": 298,
+          "event": "release",
+          "target": "Point[x=74, y=61]"
+        },
+        {
+          "reason": "handoff and shell released",
+          "step": 301,
+          "event": "scoring",
+          "target": "Point[x=74, y=61]"
+        }
+      ],
+      "firstFullShellStep": 275,
+      "target": [
+        8,
+        47
+      ]
+    },
+    {
+      "agent": "MG4",
+      "successfulRotationsNearEnemy": 0,
+      "fullShellTurns": 0,
+      "friendlyNearbyTurns": 8,
+      "guardTurns": 0,
+      "enemyNearbyTurns": 7,
+      "deactivatedTurns": 0,
+      "finalEnergy": 78,
+      "firstGuardStep": -1,
+      "transitions": [
+        {
+          "reason": "fresh enemy use; affordable setup; aligned support; recent hazard",
+          "step": 741,
+          "event": "promote",
+          "target": "Point[x=-226, y=-52]"
+        },
+        {
+          "reason": "setup expired",
+          "step": 752,
+          "event": "release",
+          "target": "Point[x=-226, y=-52]"
+        },
+        {
+          "reason": "handoff and shell released",
+          "step": 752,
+          "event": "scoring",
+          "target": "Point[x=-226, y=-52]"
+        }
+      ],
+      "firstFullShellStep": -1,
+      "target": [
+        88,
+        75
+      ]
+    },
+    {
+      "agent": "MG7",
+      "successfulRotationsNearEnemy": 3,
+      "fullShellTurns": 13,
+      "friendlyNearbyTurns": 0,
+      "guardTurns": 12,
+      "enemyNearbyTurns": 24,
+      "deactivatedTurns": 0,
+      "finalEnergy": 78,
+      "firstGuardStep": 195,
+      "transitions": [
+        {
+          "reason": "fresh enemy use; affordable setup; aligned support; supported opportunity",
+          "step": 185,
+          "event": "promote",
+          "target": "Point[x=-3, y=18]"
+        },
+        {
+          "reason": "no recent use",
+          "step": 206,
+          "event": "release",
+          "target": "Point[x=-3, y=18]"
+        },
+        {
+          "reason": "handoff and shell released",
+          "step": 209,
+          "event": "scoring",
+          "target": "Point[x=-3, y=18]"
+        }
+      ],
+      "firstFullShellStep": 194,
+      "target": [
+        70,
+        74
+      ]
+    },
+    {
+      "agent": "MG12",
+      "successfulRotationsNearEnemy": 2,
+      "fullShellTurns": 6,
+      "friendlyNearbyTurns": 8,
+      "guardTurns": 5,
+      "enemyNearbyTurns": 6,
+      "deactivatedTurns": 0,
+      "finalEnergy": 78,
+      "firstGuardStep": 401,
+      "transitions": [
+        {
+          "reason": "fresh enemy use; affordable setup; aligned support; supported opportunity",
+          "step": 391,
+          "event": "promote",
+          "target": "Point[x=-71, y=-11]"
+        },
+        {
+          "reason": "no recent use",
+          "step": 405,
+          "event": "release",
+          "target": "Point[x=-71, y=-11]"
+        },
+        {
+          "reason": "handoff and shell released",
+          "step": 408,
+          "event": "scoring",
+          "target": "Point[x=-71, y=-11]"
+        }
+      ],
+      "firstFullShellStep": 400,
+      "target": [
+        84,
+        91
+      ]
+    },
+    {
+      "agent": "MG16",
+      "successfulRotationsNearEnemy": 0,
+      "fullShellTurns": 6,
+      "friendlyNearbyTurns": 0,
+      "guardTurns": 5,
+      "enemyNearbyTurns": 0,
+      "deactivatedTurns": 0,
+      "finalEnergy": 78,
+      "firstGuardStep": 550,
+      "transitions": [
+        {
+          "reason": "fresh enemy use; affordable setup; aligned support; recent hazard",
+          "step": 540,
+          "event": "promote",
+          "target": "Point[x=-97, y=1]"
+        },
+        {
+          "reason": "no recent use",
+          "step": 554,
+          "event": "release",
+          "target": "Point[x=-97, y=1]"
+        },
+        {
+          "reason": "handoff and shell released",
+          "step": 557,
+          "event": "scoring",
+          "target": "Point[x=-97, y=1]"
+        }
+      ],
+      "firstFullShellStep": 549,
+      "target": [
+        33,
+        71
+      ]
+    },
+    {
+      "agent": "MG36",
+      "successfulRotationsNearEnemy": 1,
+      "fullShellTurns": 7,
+      "friendlyNearbyTurns": 5,
+      "guardTurns": 5,
+      "enemyNearbyTurns": 10,
+      "deactivatedTurns": 0,
+      "finalEnergy": 78,
+      "firstGuardStep": 156,
+      "transitions": [
+        {
+          "reason": "fresh enemy use; affordable setup; aligned support; supported opportunity",
+          "step": 144,
+          "event": "promote",
+          "target": "Point[x=-12, y=-22]"
+        },
+        {
+          "reason": "no recent use",
+          "step": 160,
+          "event": "release",
+          "target": "Point[x=-12, y=-22]"
+        },
+        {
+          "reason": "handoff and shell released",
+          "step": 163,
+          "event": "scoring",
+          "target": "Point[x=-12, y=-22]"
+        }
+      ],
+      "firstFullShellStep": 154,
+      "target": [
+        62,
+        33
+      ]
+    }
+  ],
+  "searchNodesPerTurn": 12000,
+  "wallSeconds": 340.9116531,
+  "teamSize": 40,
+  "opponentScore": 0,
+  "maxMmdTurnMs": 0,
+  "metrics": {
+    "oursMapPositionErrors": 0,
+    "oursLateActions": 55,
+    "oursSubmissions": 3,
+    "oursRequests": 36,
+    "oursActions": 32000,
+    "activeTurtleTurns": 124,
+    "oursFailedMovesIntoTurtle": 0,
+    "opponentActions": 32000,
+    "oursSharedTurtleAttachmentTurns": 0,
+    "oursDeniedCollectionActionsByTurtle": 0,
+    "maxActiveTurtles": 1,
+    "opponentFailedActions": 609,
+    "opponentLateActions": 80,
+    "opponentCollections": 21,
+    "oursFailedActions": 576,
+    "oursBankCollections": 0,
+    "oursOwnPositionErrors": 0,
+    "opponentRequests": 20,
+    "oursCollections": 35
+  },
+  "adaptiveSourceSwitches": 0,
+  "mmdTurnsOver2000Ms": 0
+}

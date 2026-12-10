@@ -1,6 +1,6 @@
 # MukkiAgent strategy decisions
 
-Updated December 8, 2026. The December 1 preliminary-test proposals are preserved
+Updated December 10, 2026. The December 1 preliminary-test proposals are preserved
 below as historical context. The accepted turtle policy below is
 the current policy for turtle work.
 
@@ -322,22 +322,27 @@ engagement timers, and routed combat assistance now use those map/team prerequis
 
 ## Implemented assembly policy (December 7, 2026)
 
-Goal #2 is implemented through per-worker builder/courier coordination. Preserve
-all task requirements, choose a goal-near builder from available aligned workers,
-and recruit a capable courier with a feasible pickup/delivery estimate before the
-deadline. Protect already carried solo deliveries. Reserve the agent, delivery,
-assembly area, and pickup source; never assign work across unverified map frames.
+Updated December 10, 2026 following the self-play diagnosis. Goal #2 uses complete
+builder/courier task agreements. Each feasible proposal names an owner and a
+source, pickup, staging pose, delivery pose and estimate for every required block.
+Every assigned courier accepts the same manifest revision before the builder
+commits and anyone collects. A smaller crew may reserve several explicitly
+planned trips. Protect active solo deliveries and verified map-team boundaries.
 
 Build the connected shape at a current goal in the required final orientation.
-Use one active courier per builder, matching future-turn connection actions,
-confirmed connections and detaches, and a fresh unloaded peer report before the
-next delivery. Reuse released couriers for larger shapes. Check the full typed
-structure before submission. Unsupported/inaccessible shapes retain the solo
-fallback. Expiring commitments, failed-action retries, block-loss detection,
-blocked-site avoidance, task cancellation, and helper-loss recovery are active.
+Couriers collect in parallel and stage outside the structure; connections remain
+ordered, with matching future-turn actions, confirmed detachment and a fresh
+unloaded peer report before advancing. Feasible site proposals replace the
+goal-distance election, permitting independent concurrent squads. Missing helpers
+and delayed deliveries repair the remaining schedule with renewed agreement.
+Warnings attempt loaded escape, and cancelled work checks inventory reuse before
+discarding blocks. These changes preserve the accepted turtle policy above;
+fresh collection intent protects an assigned source throughout the approach.
+Check the full typed structure and current goal terrain before submission.
 
 The engine regression suite demonstrates two-agent two-block scoring and larger
-two-agent tasks, including four blocks with three courier deliveries. See
+two-agent tasks, including four blocks with three courier deliveries, full-task
+acceptance barriers, parallel squads, retained-root repair and loaded escape. See
 [development details and validation](development.md#multi-block-assembly). These
 in-process tests establish behavior, not competitive throughput.
 

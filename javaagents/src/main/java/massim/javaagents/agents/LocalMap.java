@@ -41,10 +41,12 @@ final class LocalMap {
     }
     private SearchBudget searchBudget = new SearchBudget();
     static long planningDeadline(long wallBudgetNanos) {
-        return SEARCH_NODES_PER_TURN > 0 ? Long.MAX_VALUE : System.nanoTime() + wallBudgetNanos;
+        // A node allowance supplements the live time allowance; it must never disable it.
+        return System.nanoTime() + wallBudgetNanos;
     }
     private static final int EXPLORATION_TARGETS = 48;
-    private static final int GOAL_MEMORY_STEPS = 5;
+    enum SearchFailure { NONE, NO_TARGET, DEADLINE, NODE_LIMIT, TURN_BUDGET, NO_PATH }
+    private SearchFailure searchFailure = SearchFailure.NONE;
     private static final class Cell {
         int step = -1;
         boolean obstacle;
@@ -70,6 +72,7 @@ final class LocalMap {
 
     private final Map<Point, Cell> cells = new HashMap<>();
     private final Map<Point, Cell> ownCells = new HashMap<>();
+    private List<Tile> latestObservation = List.of();
     private final Map<Point, String> dispenserHints = new HashMap<>();
     private final Set<Point> visited = new HashSet<>();
     private final Set<Point> ownVisited = new HashSet<>();
@@ -115,6 +118,7 @@ final class LocalMap {
     void clear() {
         cells.clear();
         ownCells.clear();
+        latestObservation = List.of();
         dispenserHints.clear();
         visited.clear();
         ownVisited.clear();
@@ -204,6 +208,7 @@ final class LocalMap {
                 c.goal, c.role, c.dispenser, c.conflict)));
         return result;
     }
+    List<Tile> observedTiles() { return latestObservation; }
 
     void merge(Collection<Tile> incoming, Point offset) {
         for (Tile tile : incoming) {
@@ -274,13 +279,28 @@ final class LocalMap {
         });
         Set<Point> seen = new HashSet<>();
         visible.keySet().forEach(p -> seen.add(topology.key(p)));
+        latestObservation = seen.stream().map(p -> {
+            Cell c = cells.get(p);
+            return new Tile(p, c.step, c.obstacle, c.occupied, c.marked, c.goal, c.role, c.dispenser, c.conflict);
+        }).toList();
         dispenserHints.keySet().removeIf(p -> seen.contains(topology.key(p)));
         ownVisited.add(position);
         visited.add(topology.key(position));
     }
 
     Set<Point> roles() { return matching(c -> c.role); }
-    Set<Point> goals() { return matching(c -> c.goal && c.step >= currentStep - GOAL_MEMORY_STEPS); }
+    // An unseen zone is uncertain, not absent. Newer empty observations remove moved zones.
+    Set<Point> goals() { return matching(c -> c.goal); }
+    int goalAge(Point goal) {
+        Cell cell = cells.get(topology.key(goal));
+        return cell == null ? Integer.MAX_VALUE : Math.max(0, currentStep - cell.step);
+    }
+    boolean goalRemoved(Point goal) {
+        Cell cell = cells.get(topology.key(goal));
+        return cell != null && !cell.conflict && !cell.goal;
+    }
+    SearchFailure searchFailure() { return searchFailure; }
+    boolean canSearch(long deadline) { return System.nanoTime() < deadline && (searchBudget.limit < 0 || searchBudget.remaining > 0); }
     Set<Point> dispensers(String type) {
         Set<Point> result = matching(c -> type.equals(c.dispenser));
         dispenserHints.forEach((p, t) -> { if (type.equals(t)) result.add(near(p)); });
@@ -400,11 +420,14 @@ final class LocalMap {
     /** A* includes quarter-turns so a carried block can fit around corners. */
     private Route search(Point start, Set<Point> blocks, Set<Point> targets, Set<Point> requiredBlocks,
                          boolean allowMarkers, boolean escaping, long deadline) {
-        if (targets.isEmpty() || System.nanoTime() >= deadline) return null;
+        searchFailure = SearchFailure.NONE;
+        if (targets.isEmpty()) { searchFailure = SearchFailure.NO_TARGET; return null; }
+        if (System.nanoTime() >= deadline) { searchFailure = SearchFailure.DEADLINE; return null; }
         Set<Point> canonicalTargets = new HashSet<>();
         targets.forEach(p -> canonicalTargets.add(topology.key(p)));
         targets = canonicalTargets;
         PriorityQueue<Node> open = new PriorityQueue<>(Comparator.comparingInt(Node::estimate)
+                .thenComparing(Comparator.comparingInt(Node::cost).reversed())
                 .thenComparingLong(Node::order));
         Map<Pose, Integer> costs = new HashMap<>();
         Pose initial = new Pose(topology.key(start), Set.copyOf(blocks));
@@ -412,7 +435,10 @@ final class LocalMap {
         costs.put(initial, 0);
         open.add(new Node(initial, 0, heuristic(start, targets, escaping), null, order++));
         int expanded = 0;
-        while (!open.isEmpty() && expanded++ < MAX_SEARCH_NODES && System.nanoTime() < deadline && searchBudget.take()) {
+        while (!open.isEmpty()) {
+            if (System.nanoTime() >= deadline) { searchFailure = SearchFailure.DEADLINE; break; }
+            if (expanded++ >= MAX_SEARCH_NODES) { searchFailure = SearchFailure.NODE_LIMIT; break; }
+            if (!searchBudget.take()) { searchFailure = SearchFailure.TURN_BUDGET; break; }
             Node current = open.remove();
             if (current.cost != costs.get(current.pose)) continue;
             Pose pose = current.pose;
@@ -439,6 +465,7 @@ final class LocalMap {
                 }
             }
         }
+        if (searchFailure == SearchFailure.NONE) searchFailure = SearchFailure.NO_PATH;
         return null;
     }
 

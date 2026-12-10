@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "scope": "Final implementation integration and targeted physical engine regressions; one self-play seed is not win-rate validation.",
+  "regressionPrograms": 11,
+  "fullRegressionMatchSteps": 400,
+  "physicalRegressions": [
+    "all-block acceptance barrier",
+    "parallel collection",
+    "reusable couriers",
+    "parallel squads",
+    "retained-root helper replacement",
+    "passive traffic repair",
+    "loaded warning escape",
+    "connected courier detach and escape",
+    "solo block reuse",
+    "ownership and stale messages",
+    "source reservation freshness and map-team boundaries",
+    "map delta bootstrap of unseen old landmarks",
+    "node and wall-clock budgets"
+  ],
+  "releaseMatch": {
+    "seed": 97,
+    "teamSize": 40,
+    "map": [
+      100,
+      100
+    ],
+    "steps": 800,
+    "taskSizes": [
+      2,
+      4
+    ],
+    "blockTypes": 4,
+    "eventChancePercent": 20,
+    "checks": {
+      "completeActionCounts": true,
+      "noLateActions": true,
+      "noOwnPositionErrors": true,
+      "noMapPositionErrors": true,
+      "noSharedTurtleAttachment": true,
+      "withinTurtleCeiling": true,
+      "emptyIntegrityAudit": true,
+      "emptyAttachmentAudit": true
+    },
+    "scores": [
+      810,
+      1090
+    ],
+    "completedTasks": 21,
+    "submissionsBySize": {
+      "4": 8,
+      "3": 2,
+      "2": 11
+    },
+    "peakCombinedPlanningMs": 702,
+    "peakPreparationMs": 62,
+    "peakAgentPlanningMs": 51
+  },
+  "comparison": {
+    "matchedInitialState": true,
+    "baselineCompletedTasks": 3,
+    "baselineLateActions": 135,
+    "caveat": "Baseline was collected concurrently with an exploratory run and missed deadlines. Both sides use the same implementation within each run. The comparison does not establish a controlled score gain or new-versus-old win rate."
+  }
+}

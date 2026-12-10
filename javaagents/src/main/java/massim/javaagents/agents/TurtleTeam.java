@@ -18,6 +18,7 @@ public final class TurtleTeam {
     private final Map<String, Traffic> traffic = new HashMap<>();
     private final Map<String, Customer> customers = new HashMap<>();
     private final Map<String, MapSyncManager.Location> collectionIntents = new HashMap<>();
+    private final Map<String, List<MapSyncManager.Location>> taskSources = new HashMap<>();
     record Distress(MapSyncManager.Location turtle, Point attacker, int energy, int window, boolean attacked) {}
     private final Map<String, Distress> calls = new HashMap<>();
     private final Map<String, String> helpers = new HashMap<>();
@@ -91,7 +92,10 @@ public final class TurtleTeam {
     void publish(Agent owner, Bank bank) {
         owner.mapLocation(bank.target()).ifPresent(l -> reports.put(owner.getName(), new Report(l, bank)));
     }
-    void remove(Agent owner) { reports.remove(owner.getName()); customers.remove(owner.getName()); cancelDistress(owner); }
+    void remove(Agent owner) {
+        reports.remove(owner.getName()); customers.remove(owner.getName()); collectionIntents.remove(owner.getName());
+        releaseTaskSources(owner); cancelDistress(owner);
+    }
     List<Bank> banks(Agent receiver, int step) {
         List<Bank> result = new ArrayList<>();
         for (Report report : reports.values()) {
@@ -206,9 +210,20 @@ public final class TurtleTeam {
     void collecting(Agent owner, Point source) {
         owner.mapLocation(source).ifPresent(l -> collectionIntents.put(owner.getName(), l));
     }
+    void reserveTaskSources(Agent owner, Collection<Point> sources) {
+        List<MapSyncManager.Location> locations = sources.stream().distinct().map(owner::mapLocation)
+                .flatMap(Optional::stream).toList();
+        taskSources.put(owner.getName(), locations);
+    }
+    void releaseTaskSources(Agent owner) { taskSources.remove(owner.getName()); }
     boolean neededByFriendly(Agent owner, LocalMap map, Point target) {
+        for (var entry : taskSources.entrySet()) {
+            if (entry.getKey().equals(owner.getName()) || !maps.sameTeam(owner.getName(), entry.getKey())) continue;
+            if (entry.getValue().stream().anyMatch(location -> owner.localLocation(location, 1)
+                    .filter(p -> map.sameTile(p, target)).isPresent())) return true;
+        }
         for (MapSyncManager.Peer peer : owner.mapPeers(0)) {
-            if (peer.deactivated() || peer.blocks() != 0 || map.distance(peer.position(), target) > 4) continue;
+            if (peer.deactivated() || peer.blocks() != 0) continue;
             MapSyncManager.Location intent = collectionIntents.get(peer.name());
             if (owner.localLocation(intent, 1).filter(p -> map.sameTile(p, target)).isPresent()) return true;
         }

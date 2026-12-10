@@ -18,7 +18,7 @@ public final class MukkiAgentTest {
         hazardsAndDeactivation();
         oneBlockDelivery();
         soloDeliveryTravels();
-        cancelledSoloDeliveryReleasesBlock();
+        cancelledSoloDeliveryReusesBlock();
         System.out.println("MukkiAgent strategy checks passed.");
     }
 
@@ -163,16 +163,17 @@ public final class MukkiAgentTest {
                 thing(1, -2, "dispenser", "b0"), zone("goalZone", 0, 0)), "submit", "task0");
     }
 
-    private static void cancelledSoloDeliveryReleasesBlock() {
+    private static void cancelledSoloDeliveryReusesBlock() {
         Harness h = new Harness("Mukki1");
         Percept old = task("old", 1, 0), replacement = task("replacement", 0, 1);
         Percept dispenser = thing(1, 0, "dispenser", "b0"), block = thing(1, 0, "block", "b0");
         Percept goal = zone("goalZone", 0, 0), attached = zone("attached", 1, 0);
         expect(h.turn(0, 0, "worker", "", "", List.of(), old, dispenser, goal), "request", "e");
         expect(h.turn(1, 1, "worker", "request", "success", List.of("e"), old, dispenser, block, goal), "attach", "e");
-        expect(h.turn(2, 2, "worker", "attach", "success", List.of("e"), replacement, dispenser, block, goal, attached), "detach", "e");
-        expect(h.turn(3, 3, "worker", "detach", "failed_random", List.of("e"), replacement, dispenser, block, goal, attached), "detach", "e");
-        expect(h.turn(4, 4, "worker", "detach", "success", List.of("e"), replacement, dispenser, block, goal), "attach", "e");
+        expect(h.turn(2, 2, "worker", "attach", "success", List.of("e"), replacement, dispenser, block, goal, attached), "rotate", "cw");
+        expect(h.turn(3, 3, "worker", "rotate", "failed_random", List.of("cw"), replacement, dispenser, block, goal, attached), "rotate", "cw");
+        expect(h.turn(4, 4, "worker", "rotate", "success", List.of("cw"), replacement, dispenser,
+                thing(0, 1, "block", "b0"), goal, zone("attached", 0, 1)), "submit", "replacement");
     }
 
     private static Observation observation(Percept... extra) {

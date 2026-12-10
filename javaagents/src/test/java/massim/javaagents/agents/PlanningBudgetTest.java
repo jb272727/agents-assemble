@@ -9,6 +9,8 @@ import static massim.javaagents.agents.MapTeamTest.check;
 public final class PlanningBudgetTest {
     public static void main(String[] args) {
         System.setProperty("mukki.searchNodesPerTurn", "20");
+        check(LocalMap.planningDeadline(35_000_000L) - System.nanoTime() <= 35_000_000L,
+                "A configured node allowance must not disable the live wall-clock allowance");
         LocalMap map = new LocalMap();
         Observation current = observation(0);
         map.observeFootprint(current, Point.ZERO, Set.of());

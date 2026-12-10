@@ -97,6 +97,11 @@ try {
             'javaagents/src/test/java/massim/javaagents/agents/AdaptiveScorer.java', 'scripts/run-mmd-opponent.py', $PolicyFile,
             'javaagents/src/main/java/massim/javaagents/agents/TurtlePolicy.java',
             'javaagents/src/main/java/massim/javaagents/agents/TurtleTeam.java',
+            'javaagents/src/main/java/massim/javaagents/agents/AssemblyCoordinator.java',
+            'javaagents/src/main/java/massim/javaagents/agents/AssemblyPlan.java',
+            'javaagents/src/main/java/massim/javaagents/agents/LocalMap.java',
+            'javaagents/src/main/java/massim/javaagents/agents/MapSyncManager.java',
+            'javaagents/src/main/java/massim/javaagents/agents/StrategyDiagnostics.java',
             'javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java')
         @{
             date = (Get-Date -Format 'yyyy-MM-dd')

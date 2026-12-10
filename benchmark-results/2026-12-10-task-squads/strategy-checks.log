@@ -1,0 +1,113 @@
+[ Mukki1 ]  MukkiAgent loaded; preferred role=worker heading=n
+[ Mukki1 ]  strategy-counters step=0 {turns.EXPLORE=1}
+[ Mukki1 ]  step=0 state=EXPLORE role=worker position=Point[x=0, y=0] action=move(n) last=/ score=0
+[ Mukki2 ]  MukkiAgent loaded; preferred role=worker heading=e
+[ Mukki2 ]  strategy-counters step=0 {turns.EXPLORE=1}
+[ Mukki2 ]  step=0 state=EXPLORE role=worker position=Point[x=0, y=0] action=move(e) last=/ score=0
+[ Mukki3 ]  MukkiAgent loaded; preferred role=worker heading=s
+[ Mukki3 ]  strategy-counters step=0 {turns.EXPLORE=1}
+[ Mukki3 ]  step=0 state=EXPLORE role=worker position=Point[x=0, y=0] action=move(s) last=/ score=0
+[ Mukki4 ]  MukkiAgent loaded; preferred role=worker heading=w
+[ Mukki4 ]  strategy-counters step=0 {turns.EXPLORE=1}
+[ Mukki4 ]  step=0 state=EXPLORE role=worker position=Point[x=0, y=0] action=move(w) last=/ score=0
+[ MG1 ]  MukkiAgent loaded; preferred role=worker heading=n
+[ MG1 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ MG1 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=adopt(worker) last=/ score=0
+[ MG2 ]  MukkiAgent loaded; preferred role=worker heading=e
+[ MG2 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ MG2 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=adopt(worker) last=/ score=0
+[ MG3 ]  MukkiAgent loaded; preferred role=worker heading=s
+[ MG3 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ MG3 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=adopt(worker) last=/ score=0
+[ MG4 ]  MukkiAgent loaded; preferred role=worker heading=w
+[ MG4 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ MG4 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=adopt(worker) last=/ score=0
+[ MG5 ]  MukkiAgent loaded; preferred role=worker heading=n
+[ MG5 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ MG5 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=adopt(worker) last=/ score=0
+[ MG6 ]  MukkiAgent loaded; preferred role=worker heading=e
+[ MG6 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ MG6 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=adopt(worker) last=/ score=0
+[ MG7 ]  MukkiAgent loaded; preferred role=worker heading=s
+[ MG7 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ MG7 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=adopt(worker) last=/ score=0
+[ MG8 ]  MukkiAgent loaded; preferred role=worker heading=w
+[ MG8 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ MG8 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=adopt(worker) last=/ score=0
+[ MG9 ]  MukkiAgent loaded; preferred role=worker heading=n
+[ MG9 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ MG9 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=adopt(worker) last=/ score=0
+[ MG10 ]  MukkiAgent loaded; preferred role=worker heading=e
+[ MG10 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ MG10 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=adopt(worker) last=/ score=0
+[ Mukki9 ]  MukkiAgent loaded; preferred role=worker heading=n
+[ Mukki9 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ Mukki9 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=adopt(worker) last=/ score=0
+[ Mukki1 ]  MukkiAgent loaded; preferred role=worker heading=n
+[ Mukki1 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ Mukki1 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=adopt(worker) last=/ score=0
+[ Mukki1 ]  step=1 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=adopt(worker) last=adopt/failed_random score=0
+[ Mukki1 ]  step=2 state=EXPLORE role=worker position=Point[x=0, y=0] action=move(n) last=adopt/success score=0
+[ Mukki2 ]  MukkiAgent loaded; preferred role=worker heading=e
+[ Mukki2 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ Mukki2 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=move(e) last=/ score=0
+[ Mukki2 ]  step=1 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=move(e) last=move/failed_random score=0
+[ Mukki2 ]  step=2 state=SEEK_ROLE role=default position=Point[x=1, y=0] action=move(e) last=move/success score=0
+[ Mukki2 ]  step=3 state=SEEK_ROLE role=default position=Point[x=2, y=0] action=adopt(worker) last=move/success score=0
+[ Mukki2 ]  step=4 state=SEEK_ROLE role=default position=Point[x=2, y=0] action=adopt(worker) last=adopt/failed_random score=0
+[ Mukki2 ]  simulation ended; score=0
+[ Mukki2 ]  strategy-counters step=0 {turns.EXPLORE=1}
+[ Mukki2 ]  step=0 state=EXPLORE role=worker position=Point[x=0, y=0] action=move(e) last=/ score=0
+[ Mukki2 ]  step=1 state=SEEK_ROLE role=default position=Point[x=1, y=0] action=move(e) last=move/success score=0
+[ Mukki1 ]  MukkiAgent loaded; preferred role=worker heading=n
+[ Mukki1 ]  strategy-counters step=0 {turns.SEEK_ROLE=1}
+[ Mukki1 ]  step=0 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=move(n) last=/ score=0
+[ Mukki1 ]  step=1 state=SEEK_ROLE role=default position=Point[x=0, y=0] action=skip last=move/failed_status score=0
+[ Mukki1 ]  MukkiAgent loaded; preferred role=worker heading=n
+[ Mukki1 ]  strategy-counters step=0 {turns.EXPLORE=1}
+[ Mukki1 ]  step=0 state=EXPLORE role=worker position=Point[x=0, y=0] action=skip last=/ score=0
+[ WorkerTest ]  MukkiAgent loaded; preferred role=worker heading=n
+[ WorkerTest ]  strategy-counters step=0 {turns.GET_BLOCK=1}
+[ WorkerTest ]  step=0 state=GET_BLOCK role=worker position=Point[x=0, y=0] action=request(e) last=/ score=0 task=task0
+[ WorkerTest ]  step=1 state=GET_BLOCK role=worker position=Point[x=0, y=0] action=request(e) last=request/success score=0 task=task0
+[ WorkerTest ]  step=2 state=GET_BLOCK role=worker position=Point[x=0, y=0] action=attach(e) last=request/success score=0 task=task0
+[ WorkerTest ]  step=3 state=GET_BLOCK role=worker position=Point[x=0, y=0] action=attach(e) last=attach/failed_random score=0 task=task0
+[ WorkerTest ]  step=4 state=ORIENT role=worker position=Point[x=0, y=0] action=rotate(cw) last=attach/success score=0 task=task0
+[ WorkerTest ]  step=5 state=ORIENT role=worker position=Point[x=0, y=0] action=rotate(cw) last=rotate/failed_random score=0 task=task0
+[ WorkerTest ]  step=6 state=SUBMIT role=worker position=Point[x=0, y=0] action=submit(task0) last=rotate/success score=0 task=task0
+[ WorkerTest ]  step=7 state=SUBMIT role=worker position=Point[x=0, y=0] action=submit(task0) last=submit/failed_random score=0 task=task0
+[ WorkerTest ]  step=8 state=GET_BLOCK role=worker position=Point[x=0, y=0] action=request(e) last=submit/success score=0 task=task0
+[ Mukki1 ]  MukkiAgent loaded; preferred role=worker heading=n
+[ Mukki1 ]  strategy-counters step=0 {turns.GET_BLOCK=1}
+[ Mukki1 ]  step=0 state=GET_BLOCK role=worker position=Point[x=0, y=0] action=request(e) last=/ score=0 task=task0
+[ Mukki1 ]  step=1 state=GET_BLOCK role=worker position=Point[x=0, y=0] action=attach(e) last=request/success score=0 task=task0
+[ Mukki1 ]  step=2 state=GO_TO_GOAL role=worker position=Point[x=0, y=0] action=move(s) last=attach/success score=0 task=task0
+[ Mukki1 ]  step=3 state=GO_TO_GOAL role=worker position=Point[x=0, y=1] action=move(s) last=move/success score=0 task=task0
+[ Mukki1 ]  step=4 state=SUBMIT role=worker position=Point[x=0, y=2] action=submit(task0) last=move/success score=0 task=task0
+[ Mukki1 ]  MukkiAgent loaded; preferred role=worker heading=n
+[ Mukki1 ]  strategy-counters step=0 {turns.GET_BLOCK=1}
+[ Mukki1 ]  step=0 state=GET_BLOCK role=worker position=Point[x=0, y=0] action=request(e) last=/ score=0 task=old
+[ Mukki1 ]  step=1 state=GET_BLOCK role=worker position=Point[x=0, y=0] action=attach(e) last=request/success score=0 task=old
+[ Mukki1 ]  strategy-event step=2 event=reusedBlocks count=1 task=replacement
+[ Mukki1 ]  step=2 state=ORIENT role=worker position=Point[x=0, y=0] action=rotate(cw) last=attach/success score=0 task=replacement
+[ Mukki1 ]  step=3 state=ORIENT role=worker position=Point[x=0, y=0] action=rotate(cw) last=rotate/failed_random score=0 task=replacement
+[ Mukki1 ]  step=4 state=SUBMIT role=worker position=Point[x=0, y=0] action=submit(replacement) last=rotate/success score=0 task=replacement
+MukkiAgent strategy checks passed.
+[ Mukki1 ]  MukkiAgent loaded; preferred role=worker heading=n
+[ Mukki2 ]  MukkiAgent loaded; preferred role=worker heading=e
+[ Mukki1 ]  strategy-counters step=0 {turns.GET_BLOCK=1}
+[ Mukki1 ]  step=0 state=GET_BLOCK role=worker position=Point[x=0, y=0] action=request(e) last=/ score=0 task=task0
+[ Mukki2 ]  strategy-counters step=0 {turns.GET_BLOCK=1}
+[ Mukki2 ]  step=0 state=GET_BLOCK role=worker position=Point[x=0, y=0] action=request(e) last=/ score=0 task=task0
+Independent worker task checks passed.
+Map coordinate translation checks passed.
+Map discovery, team boundaries, merging, lifecycle, freshness, and wrapping checks passed.
+Real-engine worker/turtle map discovery and movement checks passed.
+Real-engine assembly checks passed: whole-task commitment, parallel collection/squads, helper repair, loaded hazard escape, 2-4 blocks, reusable couriers, failures, stale messages, blocked sites, ownership, expiration and solo fallback.
+Turtle formation, collisions, handoffs, lifecycle, reactive guard, safe baiting, and digger checks passed.
+planningOrder=normal barePickupTurns=6 bankPickupTurns=3 bankDonations=1 assemblyDonations=1
+planningOrder=reversed barePickupTurns=6 bankPickupTurns=3 bankDonations=1 assemblyDonations=1
+Real-engine turtle bank checks passed: collection latency, failed detachment, ownership, refill, and assembly.
+Planning work-budget checks passed: exhaustion, shared planning views, duplicate snapshots, and reset.
+Scheduler roster checks passed: real local status query, 40 controllers, numeric identities, fixed counts and missing-entity rejection.
+Live turtle policy checks passed: 10-40 agents, assembly reserves, late matches, hazards, unknown settings, source protection, reset and action deadlines.

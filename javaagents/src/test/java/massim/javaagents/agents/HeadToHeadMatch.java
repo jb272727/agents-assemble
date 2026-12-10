@@ -135,7 +135,8 @@ public final class HeadToHeadMatch {
                 "oursLateActions", "opponentLateActions")) totals.put(metric, 0);
         JSONArray scoreHistory = new JSONArray(), submissions = new JSONArray(), integrityErrors = new JSONArray();
         JSONArray attachmentErrors = new JSONArray();
-        long maxPlanningMs = 0, maxMmdMs = 0, started = System.nanoTime();
+        long maxPlanningMs = 0, maxPreparationMs = 0, maxAgentPlanningMs = 0, maxMmdMs = 0, started = System.nanoTime();
+        JSONArray slowTurns = new JSONArray();
         int overBudgetTurns = 0;
         String enemySide = ourSide.equals("A") ? "B" : "A";
         MmdClient external = opponent.equals("mmd") ? new MmdClient(directory, enemySide, seed) : null;
@@ -202,6 +203,8 @@ public final class HeadToHeadMatch {
                 mailServices.forEach(m -> m.maps().beginBatch());
                 try { players.stream().filter(p -> p.agent != null).forEach(p -> p.agent.prepareStep()); }
                 finally { mailServices.forEach(m -> m.maps().endBatch()); }
+                long preparationMs = (System.nanoTime() - planningStart) / 1_000_000;
+                maxPreparationMs = Math.max(maxPreparationMs, preparationMs);
                 Set<Point> bankTiles = new HashSet<>();
                 for (Player p : players) if (p.turtle) {
                     for (TurtleTeam.Bank b : p.agent.turtles().banks(p.agent, step)) if (b.owner().equals(p.agent.getName()) && b.donation() != null)
@@ -234,14 +237,19 @@ public final class HeadToHeadMatch {
                 List<Player> planningOrder = new ArrayList<>(players);
                 if (step % 2 == 1) Collections.rotate(planningOrder, TEAM_SIZE);
                 for (Player p : planningOrder) if (p.agent != null) {
+                    long agentStart = System.nanoTime();
                     Action action = p.agent.step();
+                    maxAgentPlanningMs = Math.max(maxAgentPlanningMs, (System.nanoTime() - agentStart) / 1_000_000);
                     if (observations.get(p.identity).actionDeadline > 0
                             && System.currentTimeMillis() > observations.get(p.identity).actionDeadline)
                         increment(totals, p.ours ? "oursLateActions" : "opponentLateActions");
                     require(action != null, "Agent did not answer its request");
                     actions.put(p.identity, new ActionMessage(bridge.actionToJSON(step, action).getJSONObject("content")));
                 }
-                maxPlanningMs = Math.max(maxPlanningMs, (System.nanoTime() - planningStart) / 1_000_000);
+                long planningMs = (System.nanoTime() - planningStart) / 1_000_000;
+                maxPlanningMs = Math.max(maxPlanningMs, planningMs);
+                if (planningMs > 1500 && slowTurns.length() < 100) slowTurns.put(new JSONObject()
+                        .put("step", step).put("preparationMs", preparationMs).put("combinedMs", planningMs));
                 if (external != null) {
                     long elapsed = external.readActions(step, actions);
                     maxMmdMs = Math.max(maxMmdMs, elapsed);
@@ -311,13 +319,25 @@ public final class HeadToHeadMatch {
                 }
                 if ((step + 1) % 100 == 0 || step == executedSteps - 1) scoreHistory.put(new JSONObject()
                         .put("completedSteps", step + 1).put("result", call(simulation, "getResult")));
+                if ((step + 1) % 100 == 0) System.err.println("Engine match: " + (step + 1) + "/" + executedSteps
+                        + " turns, peak preparation=" + maxPreparationMs + "ms, peak combined=" + maxPlanningMs + "ms");
             }
             JSONObject rawResult = (JSONObject) call(simulation, "getResult");
             long ourScore = rawResult.getJSONObject(ourSide).getLong("score"), enemyScore = rawResult.getJSONObject(enemySide).getLong("score");
             JSONArray turtleStats = new JSONArray();
             int adaptiveSwitches = 0;
             JSONArray liveProfiles = new JSONArray();
+            JSONArray strategyMetrics = new JSONArray();
             for (Player p : players) {
+                if (p.agent instanceof MukkiAgent worker) {
+                    // Reflection permits an unchanged baseline controller to run against this recorder.
+                    JSONObject counters = new JSONObject();
+                    try {
+                        var method = worker.getClass().getDeclaredMethod("strategyMetrics"); method.setAccessible(true);
+                        counters = new JSONObject((Map<?, ?>) method.invoke(worker));
+                    } catch (NoSuchMethodException absentInBaseline) { }
+                    strategyMetrics.put(new JSONObject().put("agent", p.agent.getName()).put("team", p.ours ? "ours" : "opponent").put("counters", counters));
+                }
                 if (p.ours && p.agent != null) liveProfiles.put(new JSONObject().put("agent", p.agent.getName())
                         .put("profile", p.agent.turtles().liveProfile(p.agent)));
                 if (p.everTurtle) {
@@ -340,10 +360,12 @@ public final class HeadToHeadMatch {
                     .put("searchNodesPerTurn", Integer.getInteger("mukki.searchNodesPerTurn", -1))
                     .put("seed", seed).put("steps", executedSteps).put("matchHorizon", steps).put("teamSize", TEAM_SIZE)
                     .put("liveMatchProfiles", liveProfiles).put("ourSide", ourSide).put("ourScore", ourScore)
+                    .put("strategyMetrics", strategyMetrics)
                     .put("opponentScore", enemyScore).put("margin", ourScore - enemyScore).put("metrics", totals)
                     .put("turtleMetrics", turtleStats).put("adaptiveSourceSwitches", adaptiveSwitches)
                     .put("initialStateHash", initialHash).put("startPositions", startPositions)
                     .put("maxLocalTeamPlanningMs", maxPlanningMs).put("maxMmdTurnMs", maxMmdMs)
+                    .put("maxPreparationMs", maxPreparationMs).put("maxAgentPlanningMs", maxAgentPlanningMs).put("slowTurns", slowTurns)
                     .put("mmdTurnsOver2000Ms", overBudgetTurns).put("wallSeconds", (System.nanoTime() - started) / 1_000_000_000.0)
                     .put("result", rawResult);
             Files.writeString(directory.resolve("summary.json"), summary.toString(2));
@@ -351,6 +373,7 @@ public final class HeadToHeadMatch {
             Files.writeString(directory.resolve("submissions.json"), submissions.toString(2));
             Files.writeString(directory.resolve("integrity-errors.json"), integrityErrors.toString(2));
             Files.writeString(directory.resolve("attachment-errors.json"), attachmentErrors.toString(2));
+            Files.writeString(directory.resolve("strategy-metrics.json"), strategyMetrics.toString(2));
             return summary;
         } finally { if (external != null) external.close(); }
     }

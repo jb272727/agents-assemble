@@ -1,0 +1,149 @@
+[
+  {
+    "agent": "agentB5",
+    "task": "task1",
+    "blocks": 4,
+    "step": 192,
+    "team": "opponent"
+  },
+  {
+    "agent": "agentA16",
+    "task": "task0",
+    "blocks": 4,
+    "step": 200,
+    "team": "ours"
+  },
+  {
+    "agent": "agentB18",
+    "task": "task1",
+    "blocks": 4,
+    "step": 219,
+    "team": "opponent"
+  },
+  {
+    "agent": "agentA6",
+    "task": "task1",
+    "blocks": 4,
+    "step": 250,
+    "team": "ours"
+  },
+  {
+    "agent": "agentB10",
+    "task": "task0",
+    "blocks": 4,
+    "step": 269,
+    "team": "opponent"
+  },
+  {
+    "agent": "agentA36",
+    "task": "task0",
+    "blocks": 4,
+    "step": 294,
+    "team": "ours"
+  },
+  {
+    "agent": "agentB27",
+    "task": "task0",
+    "blocks": 4,
+    "step": 327,
+    "team": "opponent"
+  },
+  {
+    "agent": "agentB24",
+    "task": "task0",
+    "blocks": 4,
+    "step": 367,
+    "team": "opponent"
+  },
+  {
+    "agent": "agentA21",
+    "task": "task2",
+    "blocks": 3,
+    "step": 413,
+    "team": "ours"
+  },
+  {
+    "agent": "agentB3",
+    "task": "task3",
+    "blocks": 2,
+    "step": 529,
+    "team": "opponent"
+  },
+  {
+    "agent": "agentB35",
+    "task": "task2",
+    "blocks": 3,
+    "step": 532,
+    "team": "opponent"
+  },
+  {
+    "agent": "agentA9",
+    "task": "task3",
+    "blocks": 2,
+    "step": 568,
+    "team": "ours"
+  },
+  {
+    "agent": "agentB27",
+    "task": "task3",
+    "blocks": 2,
+    "step": 578,
+    "team": "opponent"
+  },
+  {
+    "agent": "agentA4",
+    "task": "task3",
+    "blocks": 2,
+    "step": 594,
+    "team": "ours"
+  },
+  {
+    "agent": "agentB19",
+    "task": "task3",
+    "blocks": 2,
+    "step": 606,
+    "team": "opponent"
+  },
+  {
+    "agent": "agentA20",
+    "task": "task3",
+    "blocks": 2,
+    "step": 624,
+    "team": "ours"
+  },
+  {
+    "agent": "agentA35",
+    "task": "task3",
+    "blocks": 2,
+    "step": 656,
+    "team": "ours"
+  },
+  {
+    "agent": "agentA20",
+    "task": "task4",
+    "blocks": 2,
+    "step": 699,
+    "team": "ours"
+  },
+  {
+    "agent": "agentB7",
+    "task": "task4",
+    "blocks": 2,
+    "step": 745,
+    "team": "opponent"
+  },
+  {
+    "agent": "agentB27",
+    "task": "task5",
+    "blocks": 2,
+    "step": 763,
+    "team": "opponent"
+  },
+  {
+    "agent": "agentA34",
+    "task": "task5",
+    "blocks": 2,
+    "step": 781,
+    "team": "ours"
+  }
+]

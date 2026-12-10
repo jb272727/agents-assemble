@@ -20,6 +20,7 @@ public final class LiveTurtlePolicyTest {
         horizonAndHazards();
         honestEvidenceAndReset();
         sourceSafety();
+        committedSourceReservations();
         deadlines();
         System.out.println("Live turtle policy checks passed: 10-40 agents, assembly reserves, late matches, hazards, unknown settings, source protection, reset and action deadlines.");
     }
@@ -113,6 +114,24 @@ public final class LiveTurtlePolicyTest {
         check(bound - System.nanoTime() <= 1_000_000_000L && bound > System.nanoTime(), "Node mode still respects actual action deadlines");
         o.actionDeadline = System.currentTimeMillis() - 1;
         check(o.planningDeadline(35_000_000L) <= System.nanoTime(), "Expired requests cannot consume a fresh planning allowance");
+    }
+
+    private static void committedSourceReservations() throws Exception {
+        MapTeamTest.World world = new MapTeamTest.World();
+        var bank = world.add("Bank", "bank", Point.ZERO);
+        var builder = world.add("Builder", "builder", new Point(2, 0));
+        var unrelated = world.add("Unaligned", "unaligned", new Point(100, 0));
+        world.dispensers.put(new Point(1, 0), "b0"); world.turn(0);
+        builder.position = new Point(20, 0); world.turn(1);
+        TurtleTeam team = world.mail.turtles(); Point source = new Point(1, 0);
+        team.reserveTaskSources(unrelated, List.of(new Point(-99, 0)));
+        check(!team.neededByFriendly(bank, bank.map, source), "An unaligned source claim cannot affect a bank");
+        team.reserveTaskSources(builder, List.of(new Point(-1, 0)));
+        check(team.neededByFriendly(bank, bank.map, source), "A committed future trip protects its source even while the builder is far away");
+        team.releaseTaskSources(builder);
+        check(!team.neededByFriendly(bank, bank.map, source), "Finishing a contract immediately releases its source claims");
+        team.reserveTaskSources(builder, List.of(new Point(-1, 0))); world.turn(3);
+        check(!team.neededByFriendly(bank, bank.map, source), "Unrenewed task-source reservations expire");
     }
 
     private static LiveMatchProfile profile(Observation o) {

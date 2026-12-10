@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-10",
+  "baselineCommit": "de3f7c17672ad1679309eef26bb3dbbaadc48acc",
+  "initialStateHash": "fa55855376d9c67ae944db0a03c80ee3c4a770e14fa66d346af952368704dcbd",
+  "runtime": {
+    "java": "java version \"21.0.6\" 2025-01-21 LTS",
+    "heap": "512m",
+    "activeProcessorCount": 2,
+    "searchNodesPerTurn": 12000,
+    "planningBudgetMs": 35
+  },
+  "sources": [
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/Agent.java",
+      "sha256": "e493b981cfe0924831951b6907f0bfe0122270f8ab7540ef8402bf787def022d"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/AssemblyCoordinator.java",
+      "sha256": "3cbea7afb55173ff1820b06a6682d26d5dc267b457c45f797924c4689674b0dc"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/AssemblyPlan.java",
+      "sha256": "75f8f0064f694ebd476b8093fbd250e2666edaae9c51a0dcc5ac4027aaa702ca"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/BankCollection.java",
+      "sha256": "5f571ff3983fcddd72fb79213c62ca039b1bf747ec9d334f65da233b4942603e"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/BasicAgent.java",
+      "sha256": "b3751dae8cc47e0736818fa27e643d19e61d84ef55fde4e236da622126a63f1d"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/LiveMatchProfile.java",
+      "sha256": "2bf56cb80df8325a2f8917a43f8a66d1fdea596396d3b777d45246530cdb4438"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/LiveTurtlePolicy.java",
+      "sha256": "04c615e09e18255758a9f930c2d8cccab88bc23e867d0b3362bc1a01a507df6d"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/LocalMap.java",
+      "sha256": "dec3d5d31fe688b7a259ae1bfc044b9a94e0e4dd2532c33e22b7e0e0d7fe917f"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/MapSyncManager.java",
+      "sha256": "e1ca350a653b784fc6c20db920c4b5186ca31a7034ad1775cfaf6c6ea0e9e29c"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/MapTopology.java",
+      "sha256": "ab51ea7d34c52f089f22b109ea3efbe8202d1ae2c96ce350d58f7d465e9e5d7b"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/MukkiAgent.java",
+      "sha256": "0fc1eac7fcfa1c4079abfcd05d20c861b4476f02144bc73b8b558837ddfd0e11"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/Observation.java",
+      "sha256": "9ee52682763d915beb92f5f6217e9b03b300437ae99bba067749b621599cdd09"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/PoseAnchor.java",
+      "sha256": "f49c13e7e92d9cb6b491333de6467e54a6d8076d4f04810fb55dc4da77b7bc33"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/StrategyDiagnostics.java",
+      "sha256": "6725cf002ba0083fc28297a3264b3138ba5fb33593ff2fc6115236afba69f9a8"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/TurtleAnt.java",
+      "sha256": "9ff2fda611bb52807efffd9adc6e3df6639846f3ccb1a1807181aed4d712f16e"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/TurtleAntic.java",
+      "sha256": "9afac6a9d9272bdb6a9df37df0b0978087fe3db4925e4358f3e0a9341b3f01a8"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/TurtleAntic2.java",
+      "sha256": "8aa8074cf4d12d2f7caa59a6d35ec5c9694657fe6146a1f7e8e744a318117423"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/TurtleAnticGuard.java",
+      "sha256": "b949830a7cbdd2d7de389fd2a96cdd2d28a04250cf7de222e578be30274bcff0"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/TurtleMessages.java",
+      "sha256": "3f5db180f519e81c989975c8ca1dfc1c4d4468d805f3ce1d3d553427a757b7c2"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/TurtlePolicy.java",
+      "sha256": "055e24111719f7af112f4237cdf6a9e1b8526604c02471d939a73c54ff9f5e10"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/TurtleRebuildPlan.java",
+      "sha256": "bee611dac92f67a6bf3938f6c77c32098d3d2b168e125d89cab4de28128948e7"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/agents/TurtleTeam.java",
+      "sha256": "d2153a94be44b24fbe41795f9515d9d45daa760efa91ec4d5cc7c8b2470874d3"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/MailService.java",
+      "sha256": "09547ef46cdeb6cbab0b4a0320578ad51f362d1d10e54112d8ae212e78612495"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/Main.java",
+      "sha256": "bf83df178532e51955ad5e193001221325b6f03eef0128149df1a0c7ca508fe3"
+    },
+    {
+      "path": "javaagents/src/main/java/massim/javaagents/Scheduler.java",
+      "sha256": "d9b23d5cbd84b84edafdb8625d0ea9d5d457305c88b5b7338740ad1beb74c616"
+    },
+    {
+      "path": "javaagents/src/test/java/massim/javaagents/agents/HeadToHeadMatch.java",
+      "sha256": "2d4cb3d293fcd8d149ddc12166930bcf229c3d66b2132b6e01fc454d8333950b"
+    },
+    {
+      "path": "javaagents/src/test/java/massim/javaagents/agents/AssemblyEngineTest.java",
+      "sha256": "27780a23f327508272fde754c5d3f64b4885c9c10cb691994fad7902ce534909"
+    },
+    {
+      "path": "javaagents/conf/MukkiAgents/javaagentsconfig.json",
+      "sha256": "05ef706abaa6ac99f5e5393ad2c015f4ceae2d087a901e8329c4448f1a6afd62"
+    },
+    {
+      "path": "scripts/test-strategy.ps1",
+      "sha256": "97edd2a788eafbd70b5f3deb6ee0e3854cf80ccbb90399dac5a87505d227df50"
+    },
+    {
+      "path": "scripts/test-head-to-head.ps1",
+      "sha256": "4ecc8c398013fae555cfa15b3e449f7e41b0a0630bc872e9dc7a8796a8e75201"
+    }
+  ],
+  "binaries": {
+    "release": "ff5c4dd2a797a3e5a9e33ab2057df8ca256045e2478188f83987fecc3f275caa",
+    "baselineSupportRuntime": "2d639a474f8bcb97d6287f9a27d6ac08632eb4f6ec502d4e77cb235c9cf33bbb",
+    "server": "a56758ed6e9871edd064d1674f12cc9d83106b256fcc2926e7546613fc5f8dab"
+  },
+  "baselineOverrides": [
+    "AssemblyCoordinator",
+    "AssemblyPlan",
+    "LocalMap",
+    "MukkiAgent",
+    "TurtleTeam"
+  ],
+  "baselineMethod": "Compile the listed unchanged HEAD sources into a classpath override ahead of the frozen pre-map-delta runtime. Both runs use the same engine harness; the release recorder adds timing counters and progress messages. Optional strategy-metrics reflection tolerates the unchanged baseline controller.",
+  "reproduceRelease": ".\\scripts\\test-head-to-head.ps1 -SkipBuild -PolicyStaffing -Turtles 0 -Opponents self -Seeds 97 -Steps 800 -Profiles plentiful -Sides A -MaxParallel 1 -TeamSize 40 -MapSize 100 -MinTaskSize 2 -MaxTaskSize 4 -BlockTypes 4 -EventChance 20 -SearchNodesPerTurn 12000 -Output javaagents/target/task-squad-match",
+  "limitations": [
+    "One seed and one large-map profile.",
+    "Timing and action decisions can vary with CPU scheduling and wall-clock budgets.",
+    "No dynamic turtle activated in the release match; controlled engine suites separately exercise formation and bank collection."
+  ]
+}

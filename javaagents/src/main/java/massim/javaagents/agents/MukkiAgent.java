@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
@@ -31,6 +32,7 @@ public class MukkiAgent extends Agent {
     private final Direction heading;
     private final Random random;
     private final LocalMap map = new LocalMap();
+    private final StrategyDiagnostics diagnostics = new StrategyDiagnostics(this);
     private final AssemblyCoordinator assembly = new AssemblyCoordinator(this, map);
     private final BankCollection bankCollection = new BankCollection(this);
     private final MailService mailbox;
@@ -100,6 +102,8 @@ public class MukkiAgent extends Agent {
     boolean isTurtling() { return turtle != null; }
     Point turtleTarget() { return turtleTarget; }
     List<TurtleEvent> turtleEvents() { return List.copyOf(turtleEvents); }
+    StrategyDiagnostics diagnostics() { return diagnostics; }
+    Map<String, Long> strategyMetrics() { return diagnostics.snapshot(); }
 
     @Override
     public void prepareStep() {
@@ -145,6 +149,7 @@ public class MukkiAgent extends Agent {
 
         Action action = chooseAction(observation);
         previousAction = action;
+        diagnostics.turn(observation.step, turtle != null ? "TURTLE" : assembly.busy() ? assembly.state() : state.name(), footprint().size());
         say("step=" + observation.step + " state=" + (assembly.busy() ? assembly.state() : state) + " role=" + observation.role
                 + " position=" + position + " action=" + action.toProlog()
                 + " last=" + observation.lastAction + "/" + observation.lastResult
@@ -157,6 +162,7 @@ public class MukkiAgent extends Agent {
         prepared = null;
         map.clear();
         assembly.reset();
+        diagnostics.reset();
         bankCollection.reset();
         turtles().remove(this);
         turtle = null; turtleTarget = null; retiring = false; retirement = null;
@@ -329,8 +335,16 @@ public class MukkiAgent extends Agent {
         if (attempt != null && (attempt.task.deadline() < observation.step
                 || observation.tasks.stream().noneMatch(t -> t.equals(attempt.task)))) {
             bankCollection.reset();
+            String type = attempt.task.blockType();
             attempt = null;
             if (carriedBlock != null) {
+                if (retainBlock(observation, carriedBlock, type)) return chooseSoloDelivery(observation);
+                if (assembly.retainSoloBlock(observation, position, carriedBlock, type)) {
+                    carriedBlock = null;
+                    Action recovery = assembly.choose(observation, position, planningDeadline, false);
+                    return recovery == null ? new Action("skip") : recovery;
+                }
+                diagnostics.event(observation.step, "discardedBlocks", "count=1 reason=no feasible replacement solo task type=" + type);
                 droppingSolo = true;
                 return action("detach", Direction.toward(carriedBlock).name);
             }
@@ -357,6 +371,10 @@ public class MukkiAgent extends Agent {
             }
             return action("request", direction);
         }
+        return chooseSoloDelivery(observation);
+    }
+
+    private Action chooseSoloDelivery(Observation observation) {
         Set<Point> goals = map.goals();
         if (goals.contains(position) && observation.goalZones.contains(Point.ZERO)) {
             state = State.ORIENT;
@@ -367,6 +385,27 @@ public class MukkiAgent extends Agent {
         } else state = State.GO_TO_GOAL;
         // Search rotations together with movement; the final pose must match the task.
         return followOrExplore(map.route(position, carriedBlock, goals, attempt.task.offset(), false, planningDeadline), observation);
+    }
+
+    /** Transfer only an explicitly owned assembly block; never infer ownership from percepts. */
+    boolean retainAssemblyBlock(Observation observation, Point block, String type) {
+        return retainBlock(observation, block, type);
+    }
+
+    private boolean retainBlock(Observation observation, Point block, String type) {
+        Attempt replacement = null;
+        LocalMap estimates = map.decisionView(3000);
+        for (Observation.Task task : observation.tasks) {
+            if (!task.solo() || !task.blockType().equals(type)) continue;
+            Route route = estimates.route(position, block, estimates.goals(), task.offset(), false, planningDeadline);
+            if (route == null || observation.step + route.distance() + 1 > observation.taskDeadline(task)) continue;
+            if (replacement == null || route.distance() < replacement.distance)
+                replacement = new Attempt(task, position.add(block), position, route.distance());
+        }
+        if (replacement == null) return false;
+        attempt = replacement; carriedBlock = block; droppingSolo = false;
+        diagnostics.event(observation.step, "reusedBlocks", "count=1 task=" + attempt.task.name());
+        return true;
     }
 
     private boolean scoringAfterRetirement(Observation observation) {

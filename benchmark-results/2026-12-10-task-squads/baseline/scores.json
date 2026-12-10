@@ -1,0 +1,58 @@
+[
+  {
+    "completedSteps": 100,
+    "result": {
+      "A": {"score": 0},
+      "B": {"score": 0}
+    }
+  },
+  {
+    "completedSteps": 200,
+    "result": {
+      "A": {"score": 0},
+      "B": {"score": 0}
+    }
+  },
+  {
+    "completedSteps": 300,
+    "result": {
+      "A": {"score": 0},
+      "B": {"score": 0}
+    }
+  },
+  {
+    "completedSteps": 400,
+    "result": {
+      "A": {"score": 0},
+      "B": {"score": 0}
+    }
+  },
+  {
+    "completedSteps": 500,
+    "result": {
+      "A": {"score": 40},
+      "B": {"score": 0}
+    }
+  },
+  {
+    "completedSteps": 600,
+    "result": {
+      "A": {"score": 80},
+      "B": {"score": 0}
+    }
+  },
+  {
+    "completedSteps": 700,
+    "result": {
+      "A": {"score": 120},
+      "B": {"score": 0}
+    }
+  },
+  {
+    "completedSteps": 800,
+    "result": {
+      "A": {"score": 120},
+      "B": {"score": 0}
+    }
+  }
+]

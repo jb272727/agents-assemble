@@ -163,6 +163,10 @@ public final class MapTeamMatchTest {
                     .put("builderAttempts", metrics.builderAttempts).put("builderFinishes", new JSONObject(metrics.finishes))
                     .put("successfulConnectActions", successfulConnects).put("taskFirstAppearances", new JSONObject(taskTimeline))
                     .put("result", result);
+            JSONArray strategyMetrics = new JSONArray();
+            for (Agent agent : agents) if (agent instanceof MukkiAgent worker)
+                strategyMetrics.put(new JSONObject().put("agent", agent.getName()).put("counters", new JSONObject(worker.strategyMetrics())));
+            summary.put("strategyMetrics", strategyMetrics);
             Files.writeString(directory.resolve("summary.json"), summary.toString(2));
             Files.writeString(directory.resolve("assembly-events.json"), new JSONArray(metrics.events).toString(2));
         }
@@ -175,6 +179,15 @@ public final class MapTeamMatchTest {
         final Map<String, Integer> taskSizes = new HashMap<>(), finishes = new TreeMap<>();
         final List<JSONObject> events = new ArrayList<>();
         void record(String agent, String message) {
+            if (message.startsWith("strategy-event ")) {
+                events.add(new JSONObject().put("step", step).put("agent", agent).put("message", message));
+                if (message.contains(" event=proposals ")) builderAttempts++;
+                int reason = message.indexOf(" reason=");
+                if (message.contains(" event=cancel.builder ") && reason >= 0)
+                    finishes.merge(message.substring(reason + 8).split(" retainedBlocks=", 2)[0], 1, Integer::sum);
+                if (message.contains(" event=completedBuilds ")) finishes.merge("complete", 1, Integer::sum);
+                return;
+            }
             if (!message.startsWith("assembly=")) return;
             JSONObject event = new JSONObject().put("step", step).put("agent", agent).put("message", message);
             int start = message.indexOf(" builder task=");

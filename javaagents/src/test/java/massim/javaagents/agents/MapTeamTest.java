@@ -104,18 +104,21 @@ public final class MapTeamTest {
         Probe b = world.add("B", "b", new Point(2, 0));
         Probe c = world.add("C", "c", new Point(20, 0));
         Probe d = world.add("D", "d", new Point(20, 3));
+        world.dispensers.put(new Point(22, 4), "b1");
         world.turn(0);
         check(a.mapTeamMembers().equals(Set.of("A", "B")), "The horizontal pair must form its own team");
         check(c.mapTeamMembers().equals(Set.of("C", "D")), "The vertical pair must form its own team");
         MapSyncManager.Location oldFrame = d.mapLocation(new Point(1, 0)).orElseThrow();
-        world.dispensers.put(new Point(22, 4), "b1");
+        d.position = new Point(0, 10); // The old landmark is now outside every current view.
         b.position = new Point(17, 0); // Bridge B at world (19,0), beside C and D.
         world.turn(1);
         for (Probe probe : world.agents) {
             check(probe.mapTeamMembers().equals(Set.of("A", "B", "C", "D")), "Join every member of both components, including unseen agents");
         }
         check(a.localLocation(oldFrame, 2).orElseThrow().equals(new Point(21, 3)), "A private frame ID must stay valid after a transitive team merge");
-        check(a.map.dispensers("b1").contains(new Point(22, 4)), "A distant component's explored terrain must reach all joined members");
+        check(a.map.dispensers("b1").contains(new Point(22, 4)), "Joining must bootstrap old terrain that neither component currently sees");
+        check(a.map.observedTiles().size() < a.map.snapshot().size() && a.map.observedTiles().stream().allMatch(t -> t.step() == 1),
+                "Established-team payloads must contain current direct observations rather than echoing imported history");
     }
 
     private static void ambiguityAndIncompleteRoster() throws Exception {
@@ -259,7 +262,10 @@ public final class MapTeamTest {
         map.observe(observation(7, 4, List.of(thing(3, 0, "entity", "Other"), thing(2, 0, "marker", "ci")), new Point(4, 0)), Point.ZERO, null);
         map.observe(observation(13, 1, List.of(), null), new Point(30, 0), null);
         check(map.fits(new Point(3, 0), null, false) && !map.marked(new Point(2, 0), null), "Unseen occupancy and markers must expire");
-        check(map.goals().isEmpty(), "Moving goals must not become permanent remembered destinations");
+        check(!map.goals().isEmpty(), "An unseen goal must remain an uncertain destination during a collection trip");
+        map.observe(observation(14, 4, List.of(), null), Point.ZERO, null);
+        map.merge(old, Point.ZERO);
+        check(map.goals().isEmpty(), "A fresh empty observation must remove a moved goal, even after old map sharing");
         LocalMap donor = new LocalMap();
         donor.observeFootprint(observation(0, 4, List.of(thing(1, 0, "block", "b0")), null), Point.ZERO, Set.of(new Point(1, 0)));
         LocalMap receiver = new LocalMap();

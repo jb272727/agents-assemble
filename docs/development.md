@@ -167,21 +167,33 @@ previous result, score, task, and assembly assignment/release events.
 ### Multi-block assembly
 
 The task parser retains every required offset and type, deadline, and reward.
-Available workers advertise only inside their verified map team. A builder is
-elected by current goal proximity and name; recruitment also checks current
-positions, action capabilities, carrying state, energy, feasible routes, and the
-remaining deadline. Workers carrying a solo delivery are unavailable. All block
-types must have known sources before starting a squad.
+Available workers advertise only inside their verified map team. Builders propose
+complete feasible schedules, rather than yielding to a goal-near worker that may
+have no feasible plan. Expiring site claims arbitrate overlapping proposals by
+commitment, expected finish, and name. Separate sites can run concurrent squads.
+Workers carrying an active solo delivery remain unavailable.
 
-The builder fetches an adjacent base block, orients it, and takes its assigned
-goal cell. One active courier fetches the next block and takes a reserved standing
-pose beside an existing part of the structure. The builder announces a future
+Each proposal assigns every remaining block to a named courier, with a typed
+requirement, source, pickup, delivery pose, staging pose, dependency, and arrival
+estimate. Every participant receives the complete manifest and accepts the same
+revision. Nobody collects until all assigned couriers accept and the builder
+commits. One courier can own multiple explicitly planned trips; future trips use
+that courier's preceding delivery position and availability. Loaded routes through
+staging and the final delivery pose are checked during admission. Admission has
+an independent bounded node allowance, preserving the worker's navigation budget.
+Configured node allowances supplement the live time allowance; they no longer
+disable the per-agent wall-clock budget. Search diagnostics distinguish an
+exhausted time or node allowance from a route that does not exist.
+
+After commitment, the builder collects its base while different couriers collect
+in parallel. Future deliveries wait outside the complete structure in assigned
+staging poses. Only the active delivery enters the rendezvous. The builder announces a future
 connection turn; the courier acknowledges and holds position. Both use the
 partner's observed server entity name and their own local block coordinates in
 matching `connect` actions. A successful connect establishes ownership; visible
 attachments alone never do. The courier detaches, confirms the result, and reports
-release. The builder confirms that the peer is unloaded before advancing. A new
-delivery can reuse that courier or recruit another available worker.
+release. The builder confirms that the peer is unloaded before advancing. A courier
+with another assigned trip remains reserved; a finished courier leaves the site.
 
 This repeats for larger connected shapes. The structure is assembled in the
 task's final orientation at the goal, so a worker need not move after acquiring
@@ -190,19 +202,55 @@ before submitting. Disconnected or inaccessible shapes are skipped. This is a
 bounded assembly order and fresh route search, with no reusable route/plan cache.
 
 Offers, readiness, connection turns, releases, and locations carry simulation,
-sender-frame, step, and per-delivery tokens. Helpers hold one commitment at a
-time. Assembly sites use expiring spatial claims. A dispenser pickup is announced
-one turn before use, with oldest reservation/name ordering and a three-step
+sender-frame, step, contract identity, revision, and delivery index. Helpers hold
+one task agreement at a time; changed manifests require a new revision and fresh
+acceptance. Stale revisions and retired contracts cannot restart collection.
+A dispenser pickup is announced one turn before use, with oldest
+reservation/name ordering and a three-step
 expiry; solo workers use the same protocol. This prevents two friendly workers
 from simultaneously attaching the same newly requested block.
 
-Control messages have an eight-step lease, recruitment/connection checks use
-current or at most two-step-old peer observations, and eighteen turns without
-movement or assembly progress cancel the attempt. Failed actions retry without
-advancing confirmed state. Lost blocks, changed roles, hazards, deactivation,
-expired/disappeared tasks, missing helpers, and blocked rendezvous points release
-the squad and its attachments. Failed sites are avoided for thirty steps; workers
-can resume solo scoring or form another squad. A new simulation resets all state.
+Control messages have an eight-step lease. Delayed or missing couriers and blocked
+routes trigger bounded repair of the remaining schedule while retaining completed
+work and compatible carried deliveries. Repairs require a new complete agreement.
+Actual movement/assembly progress is tracked separately from lease renewal. A
+repair with no feasible crew for eighteen turns cancels the agreement.
+
+Hazard warnings suspend connection timing and attempt escape with the entire
+owned footprint. Couriers detach a shared connection before escaping. Unmovable
+stock can still require emergency release. Permanent obstacles or a confirmed
+moved goal relocate the build; temporary occupancy does not invalidate the site.
+Failed sites cool down for twelve turns. Cancelled solo and assembly stock first
+tries another compatible solo delivery or assembly agreement; unusable stock has
+a bounded salvage period and an explicit discard reason. A new simulation resets
+contracts, ownership, diagnostics and cooldowns.
+
+`strategy-event` logs proposals, commitments, revisions, blocked deliveries,
+expected/actual delivery times, completions, reuse and discards. Periodic
+`strategy-counters` include admission rejection reasons, route failure categories,
+carrying turns, discarded block counts and time in each behavior. Engine match
+summaries export the same counters in `strategyMetrics`; head-to-head runs also
+write `strategy-metrics.json`. Logging does not grant access to hidden engine state.
+
+To run the large self-play validation with the authoritative policy:
+
+```powershell
+.\scripts\test-head-to-head.ps1 -SkipBuild -PolicyStaffing -Turtles 0 `
+    -Opponents self -Seeds 97 -Steps 800 -Profiles plentiful -Sides A -MaxParallel 1 `
+    -TeamSize 40 -MapSize 100 -MinTaskSize 2 -MaxTaskSize 4 -BlockTypes 4 `
+    -EventChance 20 -SearchNodesPerTurn 12000 -Output javaagents/target/task-squad-match
+```
+
+The [December 10 validation](../benchmark-results/2026-12-10-task-squads/validation.json)
+records eleven passing regression programs, a full 400-turn worker match, and
+an 800-turn 40-agent-per-team self-play run on a 100x100 map. The large run completed
+21 tasks across both teams (eight four-block, two three-block and eleven two-block),
+with zero late actions or pose/ownership audit errors. Peak combined planning for
+both teams was 702 ms, including 62 ms peak preparation. The archived baseline
+has matching initial state but missed deadlines and was run concurrently with an
+exploratory test; it does not establish a controlled score gain. This single-seed
+validation also does not establish a win rate. Source hashes and reproduction
+settings are in the neighboring manifest.
 
 Run the dependency-free regression checks in PowerShell:
 
@@ -220,7 +268,10 @@ check two-block scoring, reversed action ordering, injected action failures,
 three-block repeated-type tasks, a different final orientation, four blocks with
 three deliveries by one courier, conflicting/stale offers, blocked-site recovery,
 root loss, expiration during connection, unavailable helpers, and isolated solo
-scoring. It runs with the other regression suites by default. Use
+scoring. It also withholds acceptance to check the collection barrier, exercises
+parallel couriers and separate squads, replaces a missing courier without losing
+the root, and verifies loaded hazard escape without task cancellation.
+It runs with the other regression suites by default. Use
 `-Dassembly.tests.verbose=true` with its Java main class to inspect action logs.
 
 To exercise larger tasks throughout a full ten-worker cave match, run:

@@ -12,6 +12,10 @@ vary from 10 to 40 independently of that maximum connection capacity.
 within a faction each agent starts in a singleton map team. The scheduler calls
 `prepareStep()` on every updated agent before any of them chooses an action,
 batching map sharing so each resulting group is merged once before selection.
+Joining components exchange their accumulated maps, including landmarks no
+participant currently sees. Established groups then exchange current direct
+observations, avoiding repeated copies of already shared history. Each receiver
+retains its previous map and applies the same freshness and conflict rules.
 Workers/turtles reconcile the previous server result, observe their private map,
 and publish their current view, private position, and confirmed owned footprint.
 Direct calls to `step()` also prepare the current request, once.
@@ -84,10 +88,12 @@ Every observed cell carries its simulation step. A newer observation replaces
 older evidence, including an explicit empty cell replacing an old obstacle.
 Out-of-order shared snapshots cannot resurrect cleared terrain. Same-step
 terrain disagreements block that cell until a fresh direct observation resolves
-them. Occupancy and clear markers are actionable only for the current step;
-moving goal-zone memories expire after five unseen steps. Role zones and
-dispensers remain remembered. A static obstacle last seen elsewhere remains a
-belief until newer evidence observes its removal.
+them. Occupancy and clear markers are actionable only for the current step.
+Unseen goal zones remain uncertain navigation targets instead of disappearing
+during a collection trip. Planning prefers more recently observed zones; a fresh
+empty observation removes a moved zone, and submission still requires currently
+observed goal terrain. Role zones and dispensers remain remembered. A static
+obstacle last seen elsewhere remains a belief until newer evidence observes its removal.
 
 Shared snapshots include the observer's body and owned blocks as occupied cells.
 Only the receiving agent's own **confirmed current** footprint is ignored by its

@@ -1,0 +1,236 @@
+{
+  "absolutePosition": false,
+  "clearEnergyCost": 2,
+  "clearDamage": [
+    32,
+    16,
+    8,
+    4,
+    2,
+    1
+  ],
+  "roles": [
+    {
+      "vision": 5,
+      "name": "default",
+      "clear": {
+        "chance": 0.3,
+        "maxDistance": 1
+      },
+      "actions": [
+        "skip",
+        "move",
+        "rotate",
+        "adopt",
+        "detach",
+        "clear"
+      ],
+      "speed": [1]
+    },
+    {
+      "name": "worker",
+      "actions": [
+        "request",
+        "attach",
+        "connect",
+        "disconnect",
+        "submit"
+      ],
+      "speed": [
+        2,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "constructor",
+      "actions": [
+        "request",
+        "attach",
+        "connect",
+        "disconnect",
+        "submit"
+      ],
+      "speed": [1]
+    },
+    {
+      "vision": 7,
+      "name": "explorer",
+      "actions": [
+        "attach",
+        "survey"
+      ],
+      "speed": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "digger",
+      "clear": {
+        "chance": 1,
+        "maxDistance": 5
+      },
+      "speed": [
+        1,
+        0
+      ]
+    }
+  ],
+  "deactivatedDuration": 10,
+  "steps": 800,
+  "refreshEnergy": 50,
+  "randomSeed": 97,
+  "maxEnergy": 100,
+  "attachLimit": 10,
+  "regulation": {
+    "chance": 15,
+    "simultaneous": 1,
+    "subjects": [
+      {
+        "duration": [
+          3,
+          10
+        ],
+        "punishment": [
+          10,
+          15
+        ],
+        "name": "Carry",
+        "weight": 10,
+        "optional": {"quantity": [
+          0,
+          1
+        ]},
+        "announcement": [
+          5,
+          10
+        ]
+      },
+      {
+        "duration": [
+          10,
+          30
+        ],
+        "punishment": [
+          2,
+          3
+        ],
+        "name": "Carry",
+        "weight": 15,
+        "optional": {"quantity": [
+          2,
+          5
+        ]},
+        "announcement": [
+          10,
+          15
+        ]
+      },
+      {
+        "duration": [
+          10,
+          30
+        ],
+        "punishment": [
+          1,
+          3
+        ],
+        "name": "Adopt",
+        "weight": 5,
+        "optional": {"playing": 0},
+        "announcement": [
+          40,
+          50
+        ]
+      },
+      {
+        "duration": [
+          20,
+          40
+        ],
+        "punishment": [
+          2,
+          3
+        ],
+        "name": "Adopt",
+        "weight": 15,
+        "optional": {"playing": 50},
+        "announcement": [
+          40,
+          50
+        ]
+      }
+    ]
+  },
+  "entities": {"standard": 40},
+  "stepRecharge": 1,
+  "grid": {
+    "instructions": [[
+      "cave",
+      0.5,
+      2,
+      5,
+      4
+    ]],
+    "width": 100,
+    "height": 100,
+    "goals": {
+      "number": 4,
+      "size": [
+        1,
+        3
+      ],
+      "moveProbability": 0.1
+    },
+    "roleZones": {
+      "number": 4,
+      "size": [
+        3,
+        5
+      ]
+    }
+  },
+  "blockTypes": [
+    4,
+    4
+  ],
+  "clusterBounds": [
+    1,
+    3
+  ],
+  "dispensers": [
+    8,
+    12
+  ],
+  "tasks": {
+    "size": [
+      2,
+      4
+    ],
+    "concurrent": 2,
+    "iterations": [
+      5,
+      10
+    ],
+    "maxDuration": [
+      300,
+      400
+    ]
+  },
+  "events": {
+    "chance": 20,
+    "perimeter": 2,
+    "warning": 5,
+    "create": [
+      -3,
+      1
+    ],
+    "radius": [
+      3,
+      5
+    ]
+  },
+  "randomFail": 1
+}

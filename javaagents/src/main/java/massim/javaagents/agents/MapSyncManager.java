@@ -27,6 +27,7 @@ public final class MapSyncManager {
 
     private static final class Group {
         final Set<Member> members = new LinkedHashSet<>();
+        boolean bootstrap = true;
         MapTopology topology = MapTopology.UNKNOWN;
         int exactWidth, exactHeight;
     }
@@ -212,7 +213,7 @@ public final class MapSyncManager {
         }
         member.map = map; member.position = position; member.blocks = blocks.size();
         member.view = new View(observation);
-        member.tiles = List.copyOf(map.snapshot());
+        member.tiles = map.observedTiles();
         Faction faction = member.faction;
         List<Member> roster = completeRoster(faction, observation.step);
         if (!roster.isEmpty() && faction.rejectedStep != observation.step) {
@@ -349,6 +350,7 @@ public final class MapSyncManager {
             target.members.add(member);
         }
         target.topology = next;
+        target.bootstrap = true;
         target.exactWidth = Math.max(target.exactWidth, incoming.exactWidth);
         target.exactHeight = Math.max(target.exactHeight, incoming.exactHeight);
         return true;
@@ -451,13 +453,17 @@ public final class MapSyncManager {
         if (group.members.size() < 2) return;
         LocalMap shared = new LocalMap();
         shared.setTopology(group.topology);
-        for (Member member : group.members) shared.merge(member.tiles, member.offset);
+        for (Member member : group.members) {
+            List<LocalMap.Tile> incoming = group.bootstrap && member.map != null ? member.map.snapshot() : member.tiles;
+            shared.merge(incoming, member.offset);
+        }
         List<LocalMap.Tile> tiles = shared.snapshot();
         for (Member member : group.members) {
             if (member.map == null) continue;
             member.map.setTopology(group.topology);
             member.map.merge(tiles, Point.ZERO.subtract(member.offset));
         }
+        group.bootstrap = false;
     }
 
     Optional<Location> location(String owner, Point point) {
